@@ -35,6 +35,7 @@ const KYCVerification = () => {
   const [phoneVerifyLoading, setPhoneVerifyLoading] = useState(false);
   const [phoneResendTimer, setPhoneResendTimer] = useState(0);
   const [whatsappLink, setWhatsappLink] = useState('');
+  const phoneOtpChannel = 'WHATSAPP';
 
   // ----------------------------------------------------
   // 2. IDENTITY / AADHAAR STATE
@@ -653,7 +654,7 @@ const KYCVerification = () => {
                   <div>
                     <h3 className="text-sm font-black text-white">Mobile Phone Verified</h3>
                     <p className="text-xs text-emerald-300 font-mono mt-0.5">
-                      {summary.phone.phone || phone} • Safe Indian Telecom Auth
+                      {summary?.phone?.phone || phone} • Safe Indian Telecom Auth
                     </p>
                   </div>
                 </div>
@@ -704,11 +705,7 @@ const KYCVerification = () => {
                           handleSendPhoneOtp();
                         }}
                         disabled={phoneOtpLoading || phone.length < 10}
-                        className={`px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0 transition flex items-center gap-1.5 shadow-lg ${
-                          phoneOtpChannel === 'WHATSAPP'
-                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/50'
-                            : 'btn-netflix'
-                        }`}
+                        className={`px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0 transition flex items-center gap-1.5 shadow-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/50`}
                       >
                         {phoneOtpLoading ? <Loader2 size={14} className="animate-spin" /> : <span>Send WhatsApp OTP</span>}
                       </button>
@@ -807,7 +804,7 @@ const KYCVerification = () => {
                   <div>
                     <h3 className="text-sm font-black text-white">Government Identity Authenticated</h3>
                     <p className="text-xs text-emerald-300 font-mono mt-0.5">
-                      {summary.identity.docType} • Masked ID: {summary.identity.maskedId || 'XXXX-XXXX-VERIFIED'} • Name Matched
+                      {summary?.identity?.docType || 'AADHAAR'} • Masked ID: {summary?.identity?.maskedId || 'XXXX-XXXX-VERIFIED'} • Name Matched
                     </p>
                   </div>
                 </div>
@@ -968,7 +965,7 @@ const KYCVerification = () => {
                   <div>
                     <h3 className="text-sm font-black text-white">Live Liveness &amp; Selfie Verified</h3>
                     <p className="text-xs text-emerald-300 font-mono mt-0.5">
-                      Liveness Score: {summary.selfie.livenessScore || 98}% • Anti-Impersonation Cleared
+                      Liveness Score: {summary?.selfie?.livenessScore || 98}% • Anti-Impersonation Cleared
                     </p>
                   </div>
                 </div>
@@ -1092,7 +1089,7 @@ const KYCVerification = () => {
                   <div>
                     <h3 className="text-sm font-black text-white">Emergency Contact Verified</h3>
                     <p className="text-xs text-emerald-300 font-mono mt-0.5">
-                      {summary.emergencyContact.name} ({summary.emergencyContact.relation}) • {summary.emergencyContact.phone}
+                      {summary?.emergencyContact?.name} ({summary?.emergencyContact?.relation}) • {summary?.emergencyContact?.phone}
                     </p>
                   </div>
                 </div>
@@ -1235,11 +1232,11 @@ const KYCVerification = () => {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-white">
-                      {summary.studentOrWork.category === 'STUDENT' ? 'Student Verified 🎓' : 'Working Professional Verified 💼'}
+                      {summary?.studentOrWork?.category === 'STUDENT' ? 'Student Verified 🎓' : 'Working Professional Verified 💼'}
                     </h3>
                     <p className="text-xs text-emerald-300 font-mono mt-0.5">
-                      {summary.studentOrWork.organizationName}
-                      {summary.studentOrWork.workEmail ? ` • ${summary.studentOrWork.workEmail}` : ''}
+                      {summary?.studentOrWork?.organizationName}
+                      {summary?.studentOrWork?.workEmail ? ` • ${summary.studentOrWork.workEmail}` : ''}
                     </p>
                   </div>
                 </div>

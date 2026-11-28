@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Wrench, MessageSquare, X, Info } from 'lucide-react';
 // src/components/HelpBubble.jsx
 const HelpBubble = () => {
   const [isOpen, setIsOpen] = useState(false);

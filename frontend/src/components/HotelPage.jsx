@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { 
   Building2, MapPin, Search, CalendarDays, Users, Star, 
   Wifi, Zap, Shield, Image, Share2, ChevronLeft, ChevronRight, 
-  Tv, AirVent, ParkingCircle, Water, Crosshair, Phone, Languages, UserCircle
+  Tv, AirVent, ParkingCircle, Water, Crosshair, Phone, Languages, UserCircle,
+  CheckCircle2, ShieldCheck
 } from 'lucide-react';
 
 const HotelPage = () => {

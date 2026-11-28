@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ShieldAlert, Landmark, Building, Gavel, Trash2, CheckCircle } from 'lucide-react';
 
 const PlatformAdminConsole = () => {

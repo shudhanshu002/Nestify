@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import API from '../../api/client';
+import { Star, X } from 'lucide-react';
 // src/components/modals/ReviewModal.jsx
 const ReviewModal = ({ booking, onClose }) => {
   const [review, setReview] = useState({

@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import API from '../../api/client';
+import { X, FileText } from 'lucide-react';
 const ResubmitDocsModal = ({ property, onClose, onSuccess }) => {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);

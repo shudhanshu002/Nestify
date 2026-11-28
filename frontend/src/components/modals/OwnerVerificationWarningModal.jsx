@@ -151,29 +151,52 @@ const OwnerVerificationWarningModal = ({
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="space-y-2 pt-2 border-t border-[#232535]">
-          <button
-            type="button"
-            onClick={handleGoToVerification}
-            className="w-full btn-netflix py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-950/50 cursor-pointer"
-          >
-            <span>Complete Verification in Hub</span>
-            <ArrowRight size={14} />
-          </button>
-
+        {/* Action Options */}
+        <div className="space-y-3 pt-2 border-t border-[#232535]">
           {onProceedToOnboarding && (
+            <div className="p-3.5 bg-[#1b1c25] border border-amber-500/30 rounded-2xl space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded-full border border-amber-800/50">
+                  Recommended • All-in-One Setup
+                </span>
+                <span className="text-[10px] text-gray-400 font-mono font-bold">Fast-Track</span>
+              </div>
+              <p className="text-xs text-gray-300 leading-relaxed">
+                Provide your Bank Details for rent payouts, PAN number for tax compliance, and upload your ID document directly to switch immediately.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onProceedToOnboarding();
+                }}
+                className="w-full btn-netflix py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-950/50 cursor-pointer"
+              >
+                <span>Fill Onboarding Form &amp; Upload ID Directly</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          )}
+
+          <div className="p-3.5 bg-[#14151b] border border-[#2b2d3c] rounded-2xl space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black uppercase tracking-wider text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-800/40">
+                Alternative • Platform Security Hub
+              </span>
+              <span className="text-[10px] text-gray-400 font-mono font-bold">5-Pillar KYC</span>
+            </div>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Verify your personal account with WhatsApp OTP, Aadhaar, and Live Selfie on the trust hub first before adding banking details.
+            </p>
             <button
               type="button"
-              onClick={() => {
-                onClose();
-                onProceedToOnboarding();
-              }}
-              className="w-full py-2.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white bg-[#1c1d26] hover:bg-[#252733] border border-[#2e3040] transition cursor-pointer"
+              onClick={handleGoToVerification}
+              className="w-full py-2.5 rounded-xl text-xs font-bold text-gray-200 hover:text-white bg-[#1f202b] hover:bg-[#282a39] border border-[#34374b] transition flex items-center justify-center gap-2 cursor-pointer"
             >
-              Fill Onboarding Form &amp; Upload ID Directly
+              <span>Complete Verification in Hub</span>
+              <ArrowRight size={14} />
             </button>
-          )}
+          </div>
 
           <button
             type="button"
