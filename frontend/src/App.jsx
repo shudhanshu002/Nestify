@@ -23,6 +23,7 @@ import NotFound from './pages/NotFound';
 import Profile from './pages/Profile';
 import KYCVerification from './pages/KYCVerification';
 import MyBookings from './pages/MyBookings';
+import TenantDashboard from './pages/TenantDashboard';
 import BookingConfirmation from './pages/BookingConfirmation';
 import PaymentSuccess from './pages/PaymentSuccess';
 import AgreementDetail from './pages/AgreementDetail';
@@ -91,6 +92,21 @@ function App() {
                 <Route path="/admin/verify-users" element={<AdminKYC />} />
                 <Route path="/verify-users" element={<Navigate to="/admin/verify-users" replace />} />
               </Route>
+
+                            {/* Resilient Aliases & Safe Persona Routing */}
+              <Route path="/dashboard" element={<Navigate to={user?.role === 'OWNER' ? "/owner/dashboard" : "/my-bookings"} replace />} />
+              <Route path="/tenant/dashboard" element={<ProtectedRoute allowedRoles={['TENANT', 'OWNER']}><TenantDashboard /></ProtectedRoute>} />
+              <Route path="/tenant-dashboard" element={<Navigate to="/my-bookings" replace />} />
+              <Route path="/resident/dashboard" element={<Navigate to="/my-bookings" replace />} />
+              <Route path="/owner" element={<Navigate to="/owner/dashboard" replace />} />
+              <Route path="/tenant" element={<Navigate to="/" replace />} />
+              <Route path="/resident" element={<Navigate to="/" replace />} />
+              <Route path="/bookings" element={<Navigate to="/my-bookings" replace />} />
+              <Route path="/my-stays" element={<Navigate to="/my-bookings" replace />} />
+              <Route path="/owner/properties" element={<Navigate to="/owner/my-properties" replace />} />
+              <Route path="/owner/console" element={<Navigate to="/owner/dashboard" replace />} />
+              <Route path="/kyc" element={<Navigate to="/verify-identity" replace />} />
+              <Route path="/wishlist" element={<Navigate to="/profile?tab=wishlist" replace />} />
 
               <Route path="/404" element={<NotFound />} />
               <Route path="*" element={<Navigate to="/404" replace />} />

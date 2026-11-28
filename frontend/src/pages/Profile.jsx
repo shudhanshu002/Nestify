@@ -29,7 +29,8 @@ const Profile = () => {
         if (res.success) {
           setRoleNotice('Persona switched to Resident / Tenant!');
           setTimeout(() => setRoleNotice(''), 4000);
-          navigate('/');
+          navigate('/', { replace: true });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }
         return;
       }
@@ -56,7 +57,8 @@ const Profile = () => {
       if (res.success) {
         setRoleNotice(`Persona switched to ${nextRole === 'OWNER' ? 'Landlord / PG Owner' : 'Resident / Tenant'}!`);
         setTimeout(() => setRoleNotice(''), 4000);
-        navigate('/owner/dashboard');
+        navigate('/owner/dashboard', { replace: true });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       } else {
         alert(res.error || "Failed to switch role.");
       }
@@ -726,7 +728,8 @@ const Profile = () => {
           onSuccess={() => {
             setRoleNotice('Landlord verification complete! Welcome to your Owner Portal.');
             setTimeout(() => setRoleNotice(''), 4000);
-            navigate('/owner/dashboard');
+            navigate('/owner/dashboard', { replace: true });
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
           }}
         />
       </div>

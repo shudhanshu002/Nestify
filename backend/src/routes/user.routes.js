@@ -31,6 +31,8 @@ router.get('/profile', protect, getUserProfile);
 router.put('/kyc', protect, updateKYC);
 router.patch('/switch-role', protect, switchRole);
 router.post('/switch-role', protect, switchRole);
+router.put('/switch-role', protect, switchRole);
+router.get('/switch-role', protect, switchRole);
 
 // ==========================================
 // Comprehensive User Verification Endpoints

@@ -101,7 +101,10 @@ const Navbar = () => {
     try {
       if (user.role === 'OWNER') {
         const res = await switchRole('TENANT');
-        if (res.success) navigate('/');
+        if (res.success) {
+          navigate('/', { replace: true });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
         return;
       }
       // Verification Warning: User must be verified before switching to Owner
@@ -125,10 +128,11 @@ const Navbar = () => {
       const res = await switchRole(nextRole);
       if (res.success) {
         if (nextRole === 'OWNER') {
-          navigate('/owner/dashboard');
+          navigate('/owner/dashboard', { replace: true });
         } else {
-          navigate('/search');
+          navigate('/', { replace: true });
         }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
     } finally {
       setSwitchingRole(false);
@@ -633,7 +637,7 @@ const Navbar = () => {
         user={user}
         switchRole={switchRole}
         onSuccess={() => {
-          navigate('/owner/dashboard');
+          navigate('/owner/dashboard', { replace: true });
         }}
       />
     </header>

@@ -8,11 +8,11 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [wishlistIds, setWishlistIds] = useState(new Set());
   const [activeMode, setActiveModeState] = useState(() => {
-    return localStorage.getItem('nestify_active_mode') || 'OWNER';
+    return localStorage.getItem('nestify_active_mode') || 'TENANT';
   });
 
   const setActiveMode = useCallback((mode) => {
-    const validMode = mode === 'TENANT' ? 'TENANT' : 'OWNER';
+    const validMode = mode === 'OWNER' ? 'OWNER' : 'TENANT';
     setActiveModeState(validMode);
     localStorage.setItem('nestify_active_mode', validMode);
   }, []);
@@ -48,11 +48,18 @@ export const AuthProvider = ({ children }) => {
         const { data } = await API.get('/users/profile'); 
         const userData = data.data || data;
         setUser(userData);
+        if (userData?.role === 'OWNER') {
+          setActiveMode('OWNER');
+        } else if (userData?.role === 'TENANT') {
+          setActiveMode('TENANT');
+        }
         fetchWishlistIds();
       } catch (err) {
         localStorage.removeItem('token');
-        setUser(null);
-        setWishlistIds(new Set());
+    localStorage.removeItem('nestify_active_mode');
+    setUser(null);
+    setActiveModeState('TENANT');
+    setWishlistIds(new Set());
       } finally {
         setLoading(false);
       }
@@ -60,16 +67,21 @@ export const AuthProvider = ({ children }) => {
 
     if (localStorage.getItem('token')) checkUser();
     else setLoading(false);
-  }, [fetchWishlistIds]);
+  }, [fetchWishlistIds, setActiveMode]);
 
   const login = useCallback(async (email, password) => {
     const { data } = await API.post('/auth/login', { email, password });
     localStorage.setItem('token', data.token);
     const userData = data.user || data;
     setUser(userData);
+    if (userData?.role === 'OWNER') {
+      setActiveMode('OWNER');
+    } else if (userData?.role === 'TENANT') {
+      setActiveMode('TENANT');
+    }
     fetchWishlistIds();
     return userData;
-  }, [fetchWishlistIds]);
+  }, [fetchWishlistIds, setActiveMode]);
 
   const googleLogin = useCallback(async (credentialOrToken, role = 'TENANT') => {
     const payload = typeof credentialOrToken === 'string'
@@ -79,9 +91,14 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('token', data.token);
     const userData = data.user || data;
     setUser(userData);
+    if (userData?.role === 'OWNER') {
+      setActiveMode('OWNER');
+    } else if (userData?.role === 'TENANT') {
+      setActiveMode('TENANT');
+    }
     fetchWishlistIds();
     return userData;
-  }, [fetchWishlistIds]);
+  }, [fetchWishlistIds, setActiveMode]);
 
   const logout = useCallback(() => {
     localStorage.removeItem('token');

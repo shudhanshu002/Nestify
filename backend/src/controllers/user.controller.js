@@ -367,7 +367,8 @@ export const switchRole = async (req, res, next) => {
       });
     }
 
-    const desiredRole = req.body?.role ? req.body.role.toUpperCase() : null;
+    const rawDesiredRole = req.body?.role || req.query?.role;
+    const desiredRole = rawDesiredRole ? String(rawDesiredRole).toUpperCase() : null;
     let nextRole;
     if (desiredRole && ['TENANT', 'OWNER'].includes(desiredRole)) {
       nextRole = desiredRole;

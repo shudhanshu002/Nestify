@@ -83,6 +83,7 @@ app.get('/', (req, res) => res.send('PG-Finder API is running at Industry Grade.
 // Register Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/user', userRoutes); // Alias singular for resilient client routing
 app.use('/api/v1/properties', propertyRoutes);
 app.use('/api/v1/bookings', bookingRoutes);
 app.use('/api/v1/chat', chatRoutes);
