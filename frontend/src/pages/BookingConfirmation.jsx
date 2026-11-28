@@ -4,7 +4,9 @@ import {
   AlertTriangle, RefreshCw, BookmarkCheck, ExternalLink, Sparkles 
 } from 'lucide-react';
 import API from '../api/client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useContext } from 'react';
+import { AuthContext } from '../context/AuthContext';
+import { launchRazorpayCheckout } from '../utils/razorpay';
 import { toast } from '../context/ToastContext';
 
 const BookingConfirmation = () => {
@@ -13,6 +15,7 @@ const BookingConfirmation = () => {
   const navigate = useNavigate();
   const [isProcessing, setIsProcessing] = useState(false);
   const [conflictData, setConflictData] = useState(null);
+  const { user } = useContext(AuthContext);
 
   // Generate persistent idempotency key per checkout session
   const idempotencyKeyRef = useRef(

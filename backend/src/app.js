@@ -13,6 +13,7 @@ import userRoutes from './routes/user.routes.js';
 import propertyRoutes from './routes/property.routes.js';
 import bookingRoutes from './routes/booking.routes.js';
 import chatRoutes from './routes/chat.routes.js';
+import paymentRoutes from './routes/payment.routes.js';
 
 // Industry Grade Routes from ER
 import visitRoutes from './routes/visit.routes.js'; 
@@ -86,6 +87,7 @@ app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/user', userRoutes); // Alias singular for resilient client routing
 app.use('/api/v1/properties', propertyRoutes);
 app.use('/api/v1/bookings', bookingRoutes);
+app.use('/api/v1/payments', paymentRoutes);
 app.use('/api/v1/chat', chatRoutes);
 
 // Plug in the O2O and Governance layers

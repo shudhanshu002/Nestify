@@ -7,6 +7,7 @@ import { sendOTP, verifyOTP } from '../services/otp.service.js';
 import { normalizeIndianPhone, maskPhone, sendSmsOTP, sendEmergencyContactOTP } from '../services/sms.service.js';
 import { sendVerificationEmail } from '../services/email.service.js';
 import { sendWhatsAppOTP as dispatchWhatsAppOTP } from '../services/whatsapp.service.js';
+import { verifyRazorpayPayment } from '../services/razorpay.service.js';
 
 
 // @desc    Get user profile
@@ -282,6 +283,23 @@ export const selectOwnerDeal = async (req, res, next) => {
     const tokenAmount = user.deal?.annualTokenAmount || 9999;
     const commission = user.deal?.commissionRate || 6;
 
+    // Optional Razorpay cryptographic signature verification for ANNUAL_TOKEN payments
+    if (dealType === 'ANNUAL_TOKEN' && req.body.razorpay_payment_id && req.body.razorpay_order_id) {
+      const isSignatureValid = verifyRazorpayPayment({
+        razorpay_order_id: req.body.razorpay_order_id,
+        razorpay_payment_id: req.body.razorpay_payment_id,
+        razorpay_signature: req.body.razorpay_signature
+      });
+      if (!isSignatureValid) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid payment signature. Commercial agreement token payment failed.'
+        });
+      }
+    }
+
+    const tokenTransactionId = req.body.razorpay_payment_id || req.body.transactionId || (dealType === 'ANNUAL_TOKEN' ? `TXN-TOKEN-${Date.now().toString(36).toUpperCase()}` : '');
+
     user.deal = {
       status: 'ACTIVE',
       dealType,
@@ -293,6 +311,7 @@ export const selectOwnerDeal = async (req, res, next) => {
       termsAccepted: true,
       signatureName: (signatureName || `${user.firstName} ${user.lastName || ''}`).trim(),
       paymentStatus: dealType === 'ANNUAL_TOKEN' ? 'PAID' : 'NOT_APPLICABLE',
+      transactionId: tokenTransactionId,
       adminNotes: user.deal?.adminNotes || ''
     };
 

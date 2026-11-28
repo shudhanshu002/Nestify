@@ -88,6 +88,7 @@ const ownerDealSchema = new mongoose.Schema({
     enum: ['NOT_APPLICABLE', 'PENDING', 'PAID'], 
     default: 'NOT_APPLICABLE' 
   },
+  transactionId: { type: String, default: '' },
   adminNotes: { type: String, default: '' },
   updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, { _id: false });

@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext';
+import { launchRazorpayCheckout } from '../../utils/razorpay';
 import { 
   X, Calendar, Clock, AlertCircle, CheckCircle, 
   CreditCard, Loader2, Sparkles, Bed, ArrowRight 
@@ -8,6 +10,7 @@ import CustomDatePicker from '../common/CustomDatePicker';
 import { toast } from '../../context/ToastContext';
 
 const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
+  const { user } = useContext(AuthContext);
   const currentCheckOut = new Date(booking.checkOutDate);
   const minDate = new Date(currentCheckOut.getTime() + 86400000); // at least +1 day
   const minDateStr = minDate.toISOString().split('T')[0];

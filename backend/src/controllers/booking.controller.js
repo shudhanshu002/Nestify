@@ -4,6 +4,7 @@ import Property from '../models/property.model.js';
 import Notification from '../models/notification.model.js';
 import Payment from '../models/payment.model.js';
 import User from '../models/user.model.js';
+import { verifyRazorpayPayment } from '../services/razorpay.service.js';
 import { 
   roomMutex, 
   checkUserDualBookingConflict, 
@@ -199,6 +200,21 @@ export const createBooking = async (req, res, next) => {
         };
       }
 
+      // 2.3.1 Razorpay Verification Check (if order/payment provided)
+      if (req.body.razorpay_payment_id && req.body.razorpay_order_id) {
+        const isSignatureValid = verifyRazorpayPayment({
+          razorpay_order_id: req.body.razorpay_order_id,
+          razorpay_payment_id: req.body.razorpay_payment_id,
+          razorpay_signature: req.body.razorpay_signature
+        });
+        if (!isSignatureValid) {
+          return {
+            status: 400,
+            body: { success: false, message: 'Invalid payment signature. Booking cannot be confirmed.' }
+          };
+        }
+      }
+
       // 2.4 Create Booking atomically
       const booking = await Booking.create({
         tenant: req.user._id,
@@ -213,7 +229,7 @@ export const createBooking = async (req, res, next) => {
 
       // 2.5 Record Initial Ledger Payment Transaction
       try {
-        const initTxnId = `TXN-INIT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
+        const initTxnId = req.body.razorpay_payment_id || req.body.transactionId || `TXN-INIT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
         const platformFee = Math.round(totalAmount * 0.10);
         await Payment.create({
           booking: booking._id,
@@ -419,8 +435,23 @@ export const extendStay = async (req, res, next) => {
         };
       }
 
+      // 4.1 Razorpay Verification Check for Stay Extension
+      if (req.body.razorpay_payment_id && req.body.razorpay_order_id) {
+        const isSignatureValid = verifyRazorpayPayment({
+          razorpay_order_id: req.body.razorpay_order_id,
+          razorpay_payment_id: req.body.razorpay_payment_id,
+          razorpay_signature: req.body.razorpay_signature
+        });
+        if (!isSignatureValid) {
+          return {
+            status: 400,
+            body: { success: false, message: 'Invalid payment signature. Extension cannot be confirmed.' }
+          };
+        }
+      }
+
       // 5. Generate Extension Ledger Transaction
-      const extTransactionId = `TXN-EXT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
+      const extTransactionId = req.body.razorpay_payment_id || req.body.transactionId || `TXN-EXT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
       const platformFee = Math.round(additionalAmount * 0.10);
       try {
         await Payment.create({
