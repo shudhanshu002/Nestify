@@ -131,15 +131,15 @@ export const createBooking = async (req, res, next) => {
       const resident = await User.findById(req.user._id);
       if (resident && resident.role === 'TENANT') {
         const missing = [];
-        if (!resident.isPhoneVerified) missing.push('Mobile OTP Verification');
-        if (resident.kycStatus !== 'VERIFIED') missing.push('Identity / Aadhaar Verification');
+        if (!resident.isPhoneVerified) missing.push('Mobile OTP Verification (WhatsApp)');
+        if (resident.kycStatus !== 'VERIFIED') missing.push('Government ID (Aadhaar / Passport) Verification');
 
         if (missing.length > 0) {
           if (idempotencyKey) releaseIdempotencyLock(idempotencyKey);
           return res.status(403).json({
             success: false,
             code: 'MANDATORY_VERIFICATION_REQUIRED',
-            message: `Mandatory resident verification required before booking: ${missing.join(', ')}. Please complete your verification.`,
+            message: `Mandatory resident verification required before booking: ${missing.join(' and ')}. Please complete your verification in the Resident Hub.`,
             missingChecks: missing,
             verificationUrl: '/verify-identity'
           });

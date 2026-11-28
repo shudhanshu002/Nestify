@@ -2,6 +2,7 @@ import { useState, useEffect, useContext, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
+import { toast } from '../context/ToastContext';
 import API from '../api/client';
 import { 
   Star, MapPin, Loader2, Check, Users, Shield, 
@@ -164,7 +165,7 @@ const PropertyDetail = () => {
 
   const handleBookingInit = async () => {
     if (!user) return navigate('/login', { state: { from: `/property/${id}` } });
-    if (!selectedRoom) return alert("Please select a room type");
+    if (!selectedRoom) return toast.warning("Please select a room type before continuing.");
 
     setCheckingAvailability(true);
     try {
@@ -178,7 +179,7 @@ const PropertyDetail = () => {
         state: { property, room: selectedRoom, checkIn: dates.checkIn, checkOut: dates.checkOut, days: stayDays } 
       });
     } catch (err) {
-      alert(err.response?.data?.message || "Selected dates are no longer available.");
+      toast.error(err.response?.data?.message || "Selected room or dates are no longer available. Please choose different dates.");
       fetchPropertyData();
     } finally {
       setCheckingAvailability(false);
@@ -188,8 +189,8 @@ const PropertyDetail = () => {
   const handleChatWithOwner = async () => {
     if (!user) return navigate('/login', { state: { from: `/property/${id}` } });
     const ownerId = property?.owner?._id || property?.owner;
-    if (!ownerId) return alert("Owner details are not available yet.");
-    if (ownerId.toString() === user._id.toString()) return alert("You are the manager/owner of this property.");
+    if (!ownerId) return toast.warning("Owner details are not available yet.");
+    if (ownerId.toString() === user._id.toString()) return toast.info("You are the manager/owner of this property.");
 
     try {
       const { data } = await API.post('/chat/access', { 
@@ -199,7 +200,7 @@ const PropertyDetail = () => {
       setSelectedChat(data.data);
       setIsChatOpen(true);
     } catch (err) {
-      alert(err.response?.data?.message || "Could not start chat with owner.");
+      toast.error(err.response?.data?.message || "Could not start chat with property manager.");
     }
   };
 

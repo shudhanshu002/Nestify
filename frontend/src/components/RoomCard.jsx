@@ -1,6 +1,7 @@
 import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import { toast } from '../context/ToastContext';
 import API from '../api/client';
 import { Users, CreditCard, ChevronRight, Loader2 } from 'lucide-react';
 
@@ -23,7 +24,7 @@ const RoomCard = ({ room, propertyId }) => {
       // If success, move to payment/confirmation with the lock active
       navigate(`/booking/confirm/${data.data._id}`);
     } catch (err) {
-      alert(err.response?.data?.message || "Room is currently being locked by someone else.");
+      toast.warning(err.response?.data?.message || "This room is currently reserved or being booked by another resident. Please try again shortly.");
     } finally {
       setIsBooking(false);
     }

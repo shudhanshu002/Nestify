@@ -4,6 +4,7 @@ import {
   getRazorpayKeyId, 
   isRazorpayConfigured 
 } from '../services/razorpay.service.js';
+import User from '../models/user.model.js';
 
 // @desc    Get public Razorpay configuration for client checkout
 // @route   GET /api/v1/payments/config
@@ -35,6 +36,26 @@ export const createPaymentOrder = async (req, res, next) => {
         success: false,
         message: 'Valid payment amount is required.'
       });
+    }
+
+    // Check mandatory resident verification before creating booking payment order
+    if (purpose === 'BOOKING' && req.user?._id) {
+      const user = await User.findById(req.user._id);
+      if (user && user.role === 'TENANT') {
+        const missing = [];
+        if (!user.isPhoneVerified) missing.push('Mobile OTP Verification (WhatsApp)');
+        if (user.kycStatus !== 'VERIFIED') missing.push('Government ID (Aadhaar / Passport) Verification');
+
+        if (missing.length > 0) {
+          return res.status(403).json({
+            success: false,
+            code: 'MANDATORY_VERIFICATION_REQUIRED',
+            message: `Mandatory resident verification required before booking: ${missing.join(' and ')}. Please complete your verification to proceed.`,
+            missingChecks: missing,
+            verificationUrl: '/verify-identity'
+          });
+        }
+      }
     }
 
     const receipt = `RCPT-${purpose.slice(0, 4)}-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
