@@ -620,7 +620,7 @@ const AdminHome = ({ user }) => {
                               >
                                 <div className="flex gap-4 items-start">
                                   <img 
-                                    src={pg.images?.[0]?.url || 'https://via.placeholder.com/200?text=No+Photo'} 
+                                    src={pg.images?.[0]?.url || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=400&q=80'} 
                                     alt={pg.title}
                                     className="w-24 h-24 rounded-2xl object-cover shrink-0 border border-[#333]"
                                   />

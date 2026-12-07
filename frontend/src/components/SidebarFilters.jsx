@@ -208,8 +208,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
           {[
             { id: 'all', label: 'All Types' },
             { id: 'PG', label: 'PG / Co-Living' },
-            { id: 'Hostel', label: 'Hostel' },
-            { id: 'Hotel', label: 'Hotel / Suite' }
+            { id: 'Hostel', label: 'Student Hostel' },
+            { id: 'Guest House', label: 'Guest House' },
+            { id: 'Hotel', label: 'Business Hotel' },
+            { id: 'Motel', label: 'Highway Motel' }
           ].map(c => (
             <button
               key={c.id}

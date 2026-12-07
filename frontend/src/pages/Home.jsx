@@ -21,38 +21,40 @@ import AdminHome from '../components/home/AdminHome';
 const CITY_VIDEOS = [
   {
     city: 'Gurugram',
-    tag: 'Cyber City & DLF Skylines',
-    url: 'https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4'
+    tag: 'Cyber City & DLF Executive Suites',
+    url: 'https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_30fps.mp4'
   },
   {
     city: 'Bengaluru',
-    tag: 'Tech Hub Expressways',
-    url: 'https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4'
+    tag: 'Koramangala & Tech Corridors',
+    url: 'https://videos.pexels.com/video-files/7578544/7578544-hd_1920_1080_30fps.mp4'
   },
   {
-    city: 'Delhi NCR',
-    tag: 'Capital Architecture',
-    url: 'https://videos.pexels.com/video-files/5752729/5752729-hd_1920_1080_30fps.mp4'
+    city: 'Mumbai',
+    tag: 'Powai & BKC Business Residences',
+    url: 'https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4'
   },
   {
-    city: 'Noida',
-    tag: 'Expressway Corridors',
+    city: 'Hyderabad',
+    tag: 'HITEC City & Financial District',
     url: 'https://videos.pexels.com/video-files/10433645/10433645-hd_1920_1080_25fps.mp4'
   },
   {
     city: 'Pune',
-    tag: 'Metropolitan Dusk',
-    url: 'https://videos.pexels.com/video-files/2098989/2098989-hd_1920_1080_30fps.mp4'
+    tag: 'Hinjewadi & Viman Nagar Hubs',
+    url: 'https://videos.pexels.com/video-files/3121459/3121459-hd_1920_1080_24fps.mp4'
   }
 ];
 
 const POPULAR_HUBS = [
-  { city: 'Noida', label: 'Sector 62, 125 & IT Hubs', avgPrice: '₹7,200', tag: 'Tech & Media', image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=600' },
-  { city: 'Delhi NCR', label: 'North & South Campuses', avgPrice: '₹8,500', tag: 'University Hub', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600' },
-  { city: 'Gurugram', label: 'Cyber City, Golf Course & DLF', avgPrice: '₹11,500', tag: 'Fortune 500', image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600' },
-  { city: 'Bengaluru', label: 'Koramangala, HSR & Indiranagar', avgPrice: '₹10,500', tag: 'Startup Capital', image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=600' },
-  { city: 'Pune', label: 'Hinjewadi IT & Viman Nagar', avgPrice: '₹7,800', tag: 'Automobile & IT', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600' },
-  { city: 'Kota', label: 'Landmark City & Allen Campus', avgPrice: '₹6,500', tag: 'Medical & JEE', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600' },
+  { city: 'Gurugram', label: 'Cyber City, Golf Course & DLF', avgPrice: '₹11,500', tag: 'NCR Corporate', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Noida', label: 'Sector 62, 125 & Expressway', avgPrice: '₹7,500', tag: 'NCR Tech & Campus', image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Bengaluru', label: 'Koramangala, HSR & Whitefield', avgPrice: '₹10,500', tag: 'South Tech Hub', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Hyderabad', label: 'HITEC City & Gachibowli', avgPrice: '₹9,200', tag: 'Deccan Cyber Hub', image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Mumbai', label: 'Powai, BKC & Andheri East', avgPrice: '₹15,500', tag: 'West Financial Hub', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Pune', label: 'Hinjewadi IT & Viman Nagar', avgPrice: '₹8,200', tag: 'West Education & IT', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Kolkata', label: 'Salt Lake Sector V & New Town', avgPrice: '₹7,200', tag: 'East IT & Academic', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80' },
+  { city: 'Kota', label: 'Landmark City & Talwandi', avgPrice: '₹6,400', tag: 'JEE & Medical Hub', image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80' },
 ];
 
 const RESIDENT_REVIEWS = [
@@ -285,7 +287,7 @@ const TenantDiscoveryHome = ({ user }) => {
                     {/* Quick City Hubs Bar */}
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                         <span className="text-xs font-medium text-gray-400">Popular hubs:</span>
-                        {['Noida', 'Delhi NCR', 'Gurugram', 'Bengaluru', 'Pune', 'Kota'].map(c => (
+                        {['Gurugram', 'Noida', 'Bengaluru', 'Hyderabad', 'Mumbai', 'Pune', 'Kolkata', 'Kota'].map(c => (
                             <button
                                 key={c}
                                 onClick={() => handleQuickCity(c)}
@@ -604,7 +606,7 @@ const TenantDiscoveryHome = ({ user }) => {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                             {POPULAR_HUBS.map((hub) => (
                                 <div
                                     key={hub.city}

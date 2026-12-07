@@ -52,7 +52,7 @@ const TenantDashboard = () => {
               <div key={booking._id} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
                 <div className="flex justify-between items-start">
                   <div className="flex gap-4">
-                    <img src={booking.property?.images?.[0]?.url || 'https://via.placeholder.com/150'} className="w-16 h-16 rounded-xl object-cover" alt="" />
+                    <img src={booking.property?.images?.[0]?.url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=80'} className="w-16 h-16 rounded-xl object-cover" alt="" />
                     <div>
                       <h4 className="font-bold text-gray-900">{booking.property?.title}</h4>
                       <p className="text-xs text-gray-500">{booking.room?.roomType} • ₹{booking.totalAmount?.toLocaleString() || booking.totalPrice}</p>

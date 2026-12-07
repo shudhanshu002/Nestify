@@ -11,8 +11,9 @@ import {
 } from 'lucide-react';
 
 const POPULAR_CITIES = [
-  'All Cities', 'Noida', 'Delhi NCR', 'Gurugram', 
-  'Bengaluru', 'Pune', 'Mumbai', 'Hyderabad', 'Kota'
+  'All Cities', 'Gurugram', 'Noida', 'Delhi NCR', 'Bengaluru', 
+  'Hyderabad', 'Chennai', 'Mumbai', 'Pune', 'Kolkata', 
+  'Kota', 'Chandigarh', 'Ahmedabad'
 ];
 
 const SearchResults = () => {

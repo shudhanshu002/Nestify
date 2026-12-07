@@ -1,10 +1,12 @@
-import { Home, Building2, Car, Map as MapIcon } from 'lucide-react';
+import { Home, Building2, BedDouble, Landmark, Car, Map as MapIcon } from 'lucide-react';
 
 const categories = [
   { id: 'all', name: 'All Stays', icon: MapIcon },
-  { id: 'PG', name: 'Student PG', icon: Home },
+  { id: 'PG', name: 'PG & Co-Living', icon: Home },
+  { id: 'Hostel', name: 'Student Hostels', icon: BedDouble },
+  { id: 'Guest House', name: 'Guest Houses', icon: Landmark },
   { id: 'Hotel', name: 'Hotels', icon: Building2 },
-  { id: 'Motel', name: 'Motels', icon: Car },
+  { id: 'Motel', name: 'Highway Motels', icon: Car },
 ];
 
 const CategoryFilter = ({ active, onChange }) => {

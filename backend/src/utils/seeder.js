@@ -8,6 +8,7 @@ import User from '../models/user.model.js';
 import Property from '../models/property.model.js';
 import Room from '../models/room.model.js';
 import Company from '../models/company.model.js';
+import { CURATED_PROPERTIES } from './curatedDataset.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,107 +24,93 @@ const seedData = async () => {
   try {
     console.log("🛠️  Connecting to Database...");
     await mongoose.connect(process.env.MONGODB_URI);
-    
-    console.log("🗑️  Wiping existing data...");
+
+    console.log("🗑️  Wiping existing seed collections...");
     await User.deleteMany();
     await Property.deleteMany();
     await Room.deleteMany();
     await Company.deleteMany();
-    
-    console.log("🏗️  Building Industry-Scale Ecosystem...");
+
+    console.log("🏗️  Building Pan-India Hospitality & Co-Living Ecosystem...");
 
     // 1. CREATE USERS
-    const platformAdmin = await User.create({
+    await User.create({
       firstName: "Shudhanshu", lastName: "Singh",
       email: "admin@pgfinder.com", password: "password123",
-      role: "ADMIN", isSuperAdmin: true, isEmailVerified: true
+      role: "ADMIN", isSuperAdmin: true, isEmailVerified: true,
+      isPhoneVerified: true, kycStatus: "VERIFIED"
     });
 
     const individualOwner = await User.create({
       firstName: "Ananya", lastName: "Iyer",
       email: "ananya@pgowner.com", password: "password123",
-      role: "OWNER", kycStatus: "VERIFIED", isEmailVerified: true
+      role: "OWNER", kycStatus: "VERIFIED", isEmailVerified: true,
+      isPhoneVerified: true, isOwnerOnboarded: true
     });
 
     const companyAdmin = await User.create({
       firstName: "Vikram", lastName: "Aditya",
       email: "owner@royalhotels.com", password: "password123",
-      role: "COMPANY_ADMIN", isEmailVerified: true
+      role: "COMPANY_ADMIN", kycStatus: "VERIFIED", isEmailVerified: true,
+      isPhoneVerified: true, isOwnerOnboarded: true
     });
 
     const rajeshManager = await User.create({
       firstName: "Rajesh", lastName: "Reddy",
       email: "motel_owner@test.com", password: "password123",
-      role: "COMPANY_MANAGER", isEmailVerified: true
+      role: "COMPANY_MANAGER", kycStatus: "VERIFIED", isEmailVerified: true,
+      isPhoneVerified: true
     });
 
-    const sudhaTenant = await User.create({
+    await User.create({
       firstName: "Sudha", lastName: "Singh",
       email: "sudha@test.com", password: "password123",
-      role: "TENANT", isEmailVerified: true
+      role: "TENANT", kycStatus: "VERIFIED", isEmailVerified: true,
+      isPhoneVerified: true
     });
 
-    console.log("👥 Users Created: Admin, Individual Owner, Company Admin, Manager, Tenant.");
+    console.log("👥 Core accounts initialized.");
 
-    // 2. CREATE THE COMPANY
+    // 2. CREATE CORPORATE HOSPITALITY GROUP
     const royalCompany = await Company.create({
-      name: "Royal Hotel Series",
+      name: "Meridian Urban Residences",
       admin: companyAdmin._id,
       managers: [rajeshManager._id],
       isVerified: true,
       commissionPolicy: { type: 'PERCENTAGE', value: 10 }
     });
 
-    // 3. CREATE PROPERTIES (Fixed with basePrice)
-    const properties = await Property.create([
-      {
-        title: "Royal Residency Phagwara",
-        description: "Premium corporate living for LPU students managed by Royal Series.",
-        category: "PG",
-        basePrice: 9000, // 󾠮 ADDED THIS
-        owner: companyAdmin._id,
-        company: royalCompany._id,
-        manager: rajeshManager._id, 
-        isVerified: true,
-        location: {
-          address: "LPU Gate 1", city: "Phagwara", state: "Punjab",
-          coordinates: { type: "Point", coordinates: [75.7033, 31.2555] }
-        },
-        images: [{ url: "https://images.unsplash.com/photo-1555854817-5b2247a8175f", public_id: "corp_pg" }]
-      },
-      {
-        title: "Ananya's Luxury PG",
-        description: "Home-style PG with personal care, healthy meals, and high security.",
-        category: "PG",
-        basePrice: 12000, // 󾠯 ADDED THIS
-        owner: individualOwner._id,
-        company: null, 
-        manager: null, 
-        isVerified: true,
-        location: {
-          address: "Law Gate Road", city: "Phagwara", state: "Punjab",
-          coordinates: { type: "Point", coordinates: [75.7050, 31.2520] }
-        },
-        images: [{ url: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf", public_id: "indie_pg" }]
-      }
-    ]);
+    // 3. SEED CURATED PAN-INDIA PROPERTIES & ROOMS
+    let totalRooms = 0;
 
-    // 4. CREATE ROOMS
-    await Room.create([
-      { 
-        property: properties[0]._id, roomType: "CLASSIC", 
-        roomNumber: "R-101", capacity: 2, basePrice: 9000,
-        amenities: ["WiFi", "AC"], isAvailable: true 
-      },
-      { 
-        property: properties[1]._id, roomType: "DELUXE", 
-        roomNumber: "A-01", capacity: 1, basePrice: 12000,
-        amenities: ["TV", "Home Food"], isAvailable: true 
-      }
-    ]);
+    for (let i = 0; i < CURATED_PROPERTIES.length; i++) {
+      const item = CURATED_PROPERTIES[i];
+      const { rooms: roomSpecs, ...propFields } = item;
+      const lowestPrice = Math.min(...roomSpecs.map(r => r.basePrice));
+      const isCorporate = ['Hotel', 'Motel', 'Guest House'].includes(item.category) || i % 2 === 0;
 
-    console.log("🏢 Database Seeded: Corporate & Individual Models Live.");
-    console.log("✅ SUCCESS: Ready for testing.");
+      const createdProp = await Property.create({
+        ...propFields,
+        basePrice: lowestPrice,
+        owner: isCorporate ? companyAdmin._id : individualOwner._id,
+        company: isCorporate ? royalCompany._id : null,
+        manager: isCorporate ? rajeshManager._id : null
+      });
+
+      const roomDocs = roomSpecs.map(r => ({
+        ...r,
+        property: createdProp._id,
+        availableInventory: r.totalInventory
+      }));
+
+      await Room.insertMany(roomDocs);
+      totalRooms += roomDocs.length;
+    }
+
+    await Property.collection.createIndex({ "location.coordinates": "2dsphere" });
+
+    console.log(`🏢 Seeded ${CURATED_PROPERTIES.length} properties & ${totalRooms} room configurations across India.`);
+    console.log("✅ SUCCESS: Ready for production showcase.");
     process.exit(0);
   } catch (error) {
     console.error("❌ Seeding Failed:", error);
