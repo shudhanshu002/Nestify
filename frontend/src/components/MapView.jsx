@@ -7,7 +7,7 @@ const MapView = ({ properties }) => {
   const center = properties[0]?.location?.coordinates?.coordinates?.reverse() || [20.5937, 78.9629];
 
   return (
-    <div className="h-[500px] w-full rounded-3xl overflow-hidden shadow-inner border border-gray-100 mb-10">
+    <div className="h-[500px] w-full rounded-2xl overflow-hidden shadow-inner border border-gray-100 mb-10">
       <MapContainer center={center} zoom={13} style={{ height: '100%', width: '100%' }}>
         <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         {properties.map(pg => (

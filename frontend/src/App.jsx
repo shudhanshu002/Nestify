@@ -40,10 +40,10 @@ function App() {
   const { loading, user } = useContext(AuthContext);
 
   if (loading) return (
-    <div className="h-screen w-full flex flex-col items-center justify-center bg-[#141414]">
-      <div className="relative w-16 h-16">
-        <div className="absolute top-0 left-0 w-full h-full border-4 border-primary/20 rounded-full"></div>
-        <div className="absolute top-0 left-0 w-full h-full border-4 border-t-primary rounded-full animate-spin"></div>
+    <div className="h-screen w-full flex flex-col items-center justify-center bg-[#0E1014]">
+      <div className="relative w-12 h-12">
+        <div className="absolute top-0 left-0 w-full h-full border-2 border-white/10 rounded-full"></div>
+        <div className="absolute top-0 left-0 w-full h-full border-2 border-t-primary rounded-full animate-spin"></div>
       </div>
     </div>
   );
@@ -52,7 +52,7 @@ function App() {
     <ToastProvider>
       <ChatProvider>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col justify-between bg-[#141414] text-white font-sans antialiased selection:bg-primary selection:text-white">
+        <div className="min-h-screen flex flex-col justify-between bg-[#0E1014] text-gray-100 font-sans antialiased selection:bg-primary selection:text-white">
           <Navbar />
           <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
             <Routes>

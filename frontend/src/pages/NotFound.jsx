@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
-import { Ghost, Home } from 'lucide-react';
+import { Compass, Home } from 'lucide-react';
 
 const NotFound = () => (
-  <div className="h-[70vh] flex flex-col items-center justify-center text-center px-4">
-    <div className="text-gray-200 mb-6">
-      <Ghost size={120} />
+  <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+    <div className="w-16 h-16 rounded-2xl bg-[#15181E] border border-white/[0.08] flex items-center justify-center text-gray-400 mb-6">
+      <Compass size={32} />
     </div>
-    <h1 className="text-4xl font-black text-gray-900 mb-2">404 - Lost in the City?</h1>
-    <p className="text-gray-500 max-w-sm mb-8">
-      The property or page you are looking for doesn't exist or has moved.
+    <p className="text-xs font-semibold uppercase tracking-wider text-[#E63946] mb-1">404 Error</p>
+    <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">Page Not Found</h1>
+    <p className="text-gray-400 text-sm max-w-sm mb-8 leading-relaxed">
+      The residence or page you are looking for does not exist or has been relocated.
     </p>
-    <Link to="/" className="bg-primary text-white px-8 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-700 transition">
-      <Home size={18} /> Take Me Home
+    <Link to="/" className="btn-executive px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2">
+      <Home size={16} /> Return Home
     </Link>
   </div>
 );

@@ -47,15 +47,15 @@ const KYCSection = ({ user }) => {
   ];
 
   return (
-    <section className="bg-[#181818] rounded-2xl p-6 sm:p-8 border border-[#2a2a2a] text-white shadow-xl space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-[#262626]">
+    <section className="bg-[#15181E] rounded-2xl p-6 sm:p-8 border border-white/[0.08] text-white shadow-xl space-y-6">
+      <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
         <div>
-          <span className="text-[10px] font-black uppercase text-red-500 tracking-wider block">5-Pillar Verification</span>
-          <h3 className="text-xl sm:text-2xl font-black italic tracking-tight text-white">Trust &amp; Verification Center</h3>
+          <span className="text-[10px] font-semibold uppercase text-red-500 tracking-wider block">5-Pillar Verification</span>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">Trust &amp; Verification Center</h3>
         </div>
         <Link
           to="/verify-identity"
-          className="btn-netflix px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5"
+          className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5"
         >
           <span>Open Verification Hub</span>
           <ArrowRight size={14} />
@@ -80,13 +80,13 @@ const KYCSection = ({ user }) => {
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-black text-white truncate">{item.label}</span>
+                <span className="text-xs font-semibold text-white truncate">{item.label}</span>
                 {item.verified ? (
-                  <span className="text-[10px] font-black text-emerald-400 flex items-center gap-1">
+                  <span className="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
                     <CheckCircle2 size={11} /> Verified
                   </span>
                 ) : (
-                  <span className="text-[9px] font-bold text-red-400 uppercase">Action Req</span>
+                  <span className="text-[11px] font-bold text-red-400 uppercase">Action Req</span>
                 )}
               </div>
               <p className="text-[11px] text-gray-400 truncate mt-0.5">{item.desc}</p>

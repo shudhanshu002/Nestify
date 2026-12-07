@@ -1,24 +1,29 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle, ArrowRight, Calendar, Receipt } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Receipt } from 'lucide-react';
 
 const PaymentSuccess = () => {
   return (
-    <div className="h-[75vh] flex flex-col items-center justify-center text-center px-6">
-      <div className="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6 animate-bounce">
-        <CheckCircle size={48} />
-      </div>
-      <h1 className="text-4xl font-black text-gray-900 mb-2 italic tracking-tighter">Stay Confirmed!</h1>
-      <p className="text-gray-500 font-medium max-w-sm mb-8">
-        Your room is booked, payment settled, and the host has been notified. Your official tax receipt is ready.
-      </p>
-      
-      <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
-        <Link to="/my-bookings" className="flex-1 bg-gray-900 text-white py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-primary transition shadow-xl">
-          <Receipt size={18}/> View Receipt
-        </Link>
-        <Link to="/" className="flex-1 bg-white text-gray-900 border border-gray-100 py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-gray-50 transition shadow-sm">
-          Home <ArrowRight size={18}/>
-        </Link>
+    <div className="min-h-[75vh] flex flex-col items-center justify-center text-center px-6">
+      <div className="w-full max-w-md bg-[#15181E] border border-white/[0.08] rounded-2xl p-8 sm:p-10 shadow-2xl space-y-6">
+        <div className="w-16 h-16 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto">
+          <CheckCircle2 size={34} />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Booking Confirmed</p>
+          <h1 className="text-3xl font-bold text-white tracking-tight">Your stay is reserved</h1>
+          <p className="text-gray-400 text-sm leading-relaxed">
+            Your room allocation is locked, payment has been settled, and your property manager has been notified. Your itemized GST receipt is ready.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <Link to="/my-bookings" className="flex-1 btn-executive py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+            <Receipt size={16} /> View Receipt
+          </Link>
+          <Link to="/" className="flex-1 btn-executive-secondary py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+            Return Home <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
     </div>
   );

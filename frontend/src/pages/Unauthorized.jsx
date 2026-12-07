@@ -6,7 +6,7 @@ const Unauthorized = () => (
     <div className="p-6 bg-red-50 text-red-500 rounded-full mb-6">
       <ShieldAlert size={64} />
     </div>
-    <h1 className="text-3xl font-black text-gray-900 mb-2">Access Denied</h1>
+    <h1 className="text-3xl font-bold text-gray-900 mb-2">Access Denied</h1>
     <p className="text-gray-500 max-w-sm mb-8">
       You don't have the required permissions to view this page. This incident has been logged for security.
     </p>

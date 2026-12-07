@@ -107,7 +107,7 @@ const SocialAuthButtons = ({ role = 'TENANT', onSuccess, onError }) => {
         type="button"
         onClick={handleGooglePopup}
         disabled={loading}
-        className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl bg-[#202020] hover:bg-[#282828] border border-[#333333] hover:border-gray-500/50 text-gray-200 hover:text-white font-bold text-xs sm:text-sm transition-all duration-150 active:scale-98 cursor-pointer disabled:opacity-60 shadow-sm"
+        className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl bg-[#1B1F27] hover:bg-[#282828] border border-white/[0.1] hover:border-gray-500/50 text-gray-200 hover:text-white font-bold text-xs sm:text-sm transition-all duration-150 active:scale-98 cursor-pointer disabled:opacity-60 shadow-sm"
         title="Sign in with Google OAuth 2.0"
       >
         {loading ? (

@@ -194,7 +194,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
   const modalContent = (
     <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#16161a] border border-[#262838] rounded-3xl p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-[#16161a] border border-[#262838] rounded-2xl p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
         
         {/* Accent Bar */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-500 rounded-t-3xl"></div>
@@ -215,10 +215,10 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
             <Building2 size={24} />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-semibold uppercase tracking-wider mb-1">
               <ShieldCheck size={12} /> Host Identity &amp; Business Verification
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               Convert to Landlord Account
             </h3>
             <p className="text-xs sm:text-sm text-gray-400 mt-1">
@@ -240,7 +240,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
           <div className="mb-5 p-4 bg-amber-950/40 border border-amber-600/50 rounded-2xl flex items-start gap-3 text-amber-200">
             <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
             <div className="text-xs leading-relaxed">
-              <span className="font-black uppercase tracking-wider block text-amber-300 mb-0.5">
+              <span className="font-semibold uppercase tracking-wider block text-amber-300 mb-0.5">
                 Warning: Verification Required Before Landlord Switch
               </span>
               You must verify your resident details (Email, Phone Number, and Government Identity) before switching to a Landlord account. Complete the required fields below or visit the <a href="/verify-identity" className="underline font-bold text-amber-300 hover:text-white">Verification Hub</a>.
@@ -253,7 +253,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
           {/* Section 1: User Level Verification Checklist & Identity */}
           <div className="p-4 bg-[#111218] border border-[#232635] rounded-2xl space-y-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
                 <UserCheck size={14} className="text-emerald-400" />
                 Step 1: User Identity &amp; Contact Verification
               </span>
@@ -399,7 +399,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
           {/* Section 2: Entity & Operations */}
           <div className="space-y-3.5 pt-1">
-            <div className="flex items-center gap-2 text-xs font-black uppercase text-gray-400 tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-gray-400 tracking-wider">
               <Building2 size={14} className="text-emerald-400" />
               <span>Step 2: Landlord &amp; Business Profile</span>
             </div>
@@ -450,7 +450,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
           {/* Section 3: Legal Tax (PAN) & Escrow Banking */}
           <div className="space-y-3.5 pt-2 border-t border-[#232535]">
-            <div className="flex items-center gap-2 text-xs font-black uppercase text-gray-400 tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-gray-400 tracking-wider">
               <Landmark size={14} className="text-emerald-400" />
               <span>Step 3: Legal Tax (PAN) &amp; Escrow Payout Banking</span>
             </div>
@@ -585,7 +585,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                 required
                 checked={formData.ownershipDeclaration}
                 onChange={(e) => setFormData({ ...formData, ownershipDeclaration: e.target.checked })}
-                className="w-4 h-4 mt-0.5 rounded border-[#333333] bg-[#222222] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
+                className="w-4 h-4 mt-0.5 rounded border-white/[0.1] bg-[#0E1014] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
               />
               <span className="leading-relaxed">
                 I confirm and declare that I hold legal property title ownership or authorized leasehold power of attorney for all co-living rooms and units I will list on Nestify.
@@ -598,7 +598,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                 required
                 checked={formData.legalAgreementAccepted}
                 onChange={(e) => setFormData({ ...formData, legalAgreementAccepted: e.target.checked })}
-                className="w-4 h-4 mt-0.5 rounded border-[#333333] bg-[#222222] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
+                className="w-4 h-4 mt-0.5 rounded border-white/[0.1] bg-[#0E1014] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
               />
               <span className="leading-relaxed">
                 I accept the Nestify Landlord Code of Conduct, Escrow Settlement Guidelines (6% fee or Annual Plan), and Tenant Anti-Discrimination Policy.
@@ -620,7 +620,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
             <button
               type="submit"
               disabled={loading || !canSubmit}
-              className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-emerald-950/40 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg cursor-pointer"
             >
               {loading ? <Loader2 size={15} className="animate-spin" /> : <ShieldCheck size={15} />}
               <span>Verify All Details &amp; Activate Landlord</span>

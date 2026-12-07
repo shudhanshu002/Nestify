@@ -205,25 +205,20 @@ const PropertyDetail = () => {
   };
 
   if (loading) return (
-    <div className="h-screen flex flex-col items-center justify-center bg-[#141414]">
-      <div className="relative">
-        <div className="w-16 h-16 rounded-full border-4 border-[#262626] border-t-primary animate-spin" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full bg-primary/20 blur-sm" />
-        </div>
-      </div>
-      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-400 mt-6 animate-pulse">
-        Syncing Real-Time Inventory & Amenities
+    <div className="h-screen flex flex-col items-center justify-center bg-[#0E1014]">
+      <div className="w-10 h-10 rounded-full border-2 border-white/10 border-t-[#D91E2A] animate-spin" />
+      <p className="text-xs font-medium text-gray-400 mt-4">
+        Loading real-time inventory & amenities...
       </p>
     </div>
   );
 
   if (!property) return (
-    <div className="h-screen flex flex-col items-center justify-center bg-[#141414] text-white px-4 text-center">
-      <AlertCircle size={48} className="text-primary mb-4" />
-      <h2 className="text-2xl font-black italic mb-2">Property Not Found</h2>
-      <p className="text-gray-400 text-sm mb-6">The stay you are looking for does not exist or is no longer listed.</p>
-      <Link to="/" className="btn-netflix px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-wider">
+    <div className="h-screen flex flex-col items-center justify-center bg-[#0E1014] text-white px-4 text-center">
+      <AlertCircle size={44} className="text-[#D91E2A] mb-4" />
+      <h2 className="text-2xl font-bold mb-2">Property Not Found</h2>
+      <p className="text-gray-400 text-sm mb-6">The residence you are looking for does not exist or is no longer listed.</p>
+      <Link to="/" className="btn-executive px-5 py-2.5 rounded-xl text-xs font-semibold">
         Explore Properties
       </Link>
     </div>
@@ -250,29 +245,29 @@ const PropertyDetail = () => {
     : ['High-Speed WiFi', 'Air Conditioned', 'Power Backup', 'Daily Housekeeping', 'RO Water Purifier', 'CCTV Security', 'Attached Bath'];
 
   return (
-    <div className="bg-[#141414] text-white min-h-screen pb-24 selection:bg-primary selection:text-white">
+    <div className="bg-[#0E1014] text-gray-100 min-h-screen pb-24 selection:bg-[#D91E2A] selection:text-white">
       {/* TOP SUB-NAV / BREADCRUMB */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex items-center justify-between text-xs text-gray-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between text-xs text-gray-400">
         <button 
           onClick={() => navigate(-1)} 
           className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer group"
         >
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-          <span className="font-bold uppercase tracking-wider text-[11px]">Back to stays</span>
+          <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
+          <span className="font-medium">Back to stays</span>
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="bg-[#202020] border border-[#2e2e2e] text-gray-300 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-            {property.category || 'PG / Coliving'}
+          <span className="bg-[#15181E] border border-white/[0.08] text-gray-300 px-3 py-1 rounded-md text-xs font-medium">
+            {property.category || 'PG / Co-Living'}
           </span>
-          <span className="hidden sm:inline text-gray-500">•</span>
-          <span className="hidden sm:inline text-gray-400 font-semibold">{property.location?.city}</span>
+          <span className="hidden sm:inline text-gray-600">•</span>
+          <span className="hidden sm:inline text-gray-400 font-medium">{property.location?.city}</span>
         </div>
       </div>
 
       {/* HERO SECTION WITH MULTI-PHOTO SLIDING CAROUSEL */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative h-[55vh] sm:h-[65vh] w-full overflow-hidden rounded-[2.5rem] border border-[#262626] shadow-2xl bg-[#181818] group">
+        <div className="relative h-[52vh] sm:h-[60vh] w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl bg-[#15181E] group">
           {/* Main Slide Image */}
           <img 
             key={currentHeroIdx}
@@ -286,20 +281,20 @@ const PropertyDetail = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30 pointer-events-none" />
 
           {/* Top Controls: Badges & Action Buttons */}
-          <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-20">
+          <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
             {/* Tier & Gender Badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="bg-primary/90 backdrop-blur-md text-white border border-primary/40 px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-950/40 flex items-center gap-1.5">
-                <Award size={12} /> {property.tier || 'FLAGSHIP'}
+              <span className="bg-[#D91E2A] text-white px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                <Award size={12} /> {property.tier || 'Flagship'}
               </span>
 
-              <span className="bg-black/70 backdrop-blur-md text-gray-200 border border-white/10 px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest">
-                {property.genderPreference === 'MALE' ? 'Boys PG' : property.genderPreference === 'FEMALE' ? 'Girls Only PG' : 'Unisex Coliving'}
+              <span className="bg-black/75 backdrop-blur-md text-gray-200 border border-white/15 px-3 py-1 rounded-md text-xs font-medium">
+                {property.genderPreference === 'MALE' ? 'Boys Residence' : property.genderPreference === 'FEMALE' ? 'Girls Residence' : 'Unisex Co-Living'}
               </span>
 
               {property.verificationStatus === 'VERIFIED' && (
-                <span className="bg-emerald-950/80 backdrop-blur-md text-emerald-400 border border-emerald-800/50 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
-                  <VerifiedIcon size={12} /> Audited Stay
+                <span className="bg-emerald-950/85 backdrop-blur-md text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1">
+                  <VerifiedIcon size={12} /> Audited Residence
                 </span>
               )}
             </div>
@@ -324,7 +319,7 @@ const PropertyDetail = () => {
               >
                 {copiedShare ? <CheckCircle2 size={16} className="text-emerald-400" /> : <Share2 size={16} />}
                 {copiedShare && (
-                  <span className="absolute -bottom-8 bg-[#202020] text-emerald-400 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-lg border border-[#333]">
+                  <span className="absolute -bottom-8 bg-[#15181E] text-emerald-400 text-[11px] font-medium px-2 py-0.5 rounded shadow-lg border border-white/15">
                     Copied!
                   </span>
                 )}
@@ -336,10 +331,10 @@ const PropertyDetail = () => {
                   if (!user) return navigate('/login', { state: { from: `/property/${id}` } });
                   toggleWishlist(property._id);
                 }}
-                className={`w-10 h-10 rounded-xl backdrop-blur-md transition-all flex items-center justify-center shadow-2xl cursor-pointer ${
+                className={`w-10 h-10 rounded-xl backdrop-blur-md transition-all flex items-center justify-center cursor-pointer ${
                   isWishlisted(property._id)
-                    ? 'btn-netflix shadow-red-950/60'
-                    : 'bg-black/70 hover:bg-white hover:text-primary text-white border border-white/15'
+                    ? 'btn-executive'
+                    : 'bg-black/70 hover:bg-white hover:text-[#D91E2A] text-white border border-white/15'
                 }`}
                 title={isWishlisted(property._id) ? 'Saved to Wishlist' : 'Add to Wishlist'}
               >
@@ -374,20 +369,20 @@ const PropertyDetail = () => {
           <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 text-amber-400 bg-black/60 backdrop-blur-md border border-amber-500/30 px-2.5 py-1 rounded-lg text-xs font-black">
+                <div className="flex items-center gap-1 text-amber-400 bg-black/70 backdrop-blur-md border border-amber-500/30 px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums">
                   <Star size={13} fill="currentColor" /> {property.averageRating ? property.averageRating.toFixed(1) : "4.8"}
                 </div>
-                <span className="text-[11px] font-bold text-gray-300">
+                <span className="text-xs font-medium text-gray-300">
                   ({reviews.length} Verified {reviews.length === 1 ? 'Review' : 'Reviews'})
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black italic tracking-tighter leading-tight drop-shadow-md">
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white drop-shadow-md">
                 {property.title}
               </h1>
 
-              <p className="flex items-center gap-2 text-sm font-semibold text-gray-300">
-                <MapPin size={16} className="text-primary shrink-0" /> 
+              <p className="flex items-center gap-2 text-sm font-medium text-gray-300">
+                <MapPin size={15} className="text-[#D91E2A] shrink-0" /> 
                 <span>{property.location?.address}, {property.location?.city}, {property.location?.state}</span>
               </p>
             </div>
@@ -417,88 +412,88 @@ const PropertyDetail = () => {
       {/* TRUST METRICS BAR */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-6">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
-            <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-[#E50914] flex items-center justify-center shrink-0">
-              <Award size={18} />
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-xl p-4 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0E1014] border border-white/[0.08] text-[#D91E2A] flex items-center justify-center shrink-0">
+              <Award size={17} />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase text-white block">1% BROKERAGE</span>
-              <span className="text-[10px] text-neutral-400 block">Direct Landlord Lease</span>
+              <span className="text-xs font-semibold text-white block">Zero Brokerage</span>
+              <span className="text-[11px] text-gray-400 block">Direct Landlord Lease</span>
             </div>
           </div>
 
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
-            <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-emerald-400 flex items-center justify-center shrink-0">
-              <ShieldCheck size={18} />
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-xl p-4 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0E1014] border border-white/[0.08] text-emerald-400 flex items-center justify-center shrink-0">
+              <ShieldCheck size={17} />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase text-white block">ESCROW PROTECTED</span>
-              <span className="text-[10px] text-neutral-400 block">100% Move-in Peace of Mind</span>
+              <span className="text-xs font-semibold text-white block">Escrow Protected</span>
+              <span className="text-[11px] text-gray-400 block">Verified Move-In Guarantee</span>
             </div>
           </div>
 
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
-            <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-amber-400 flex items-center justify-center shrink-0">
-              <Zap size={18} />
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-xl p-4 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0E1014] border border-white/[0.08] text-amber-400 flex items-center justify-center shrink-0">
+              <Zap size={17} />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase text-white block">24/7 POWER BACKUP</span>
-              <span className="text-[10px] text-neutral-400 block">Uninterrupted Work</span>
+              <span className="text-xs font-semibold text-white block">24/7 Power Backup</span>
+              <span className="text-[11px] text-gray-400 block">Uninterrupted Remote Work</span>
             </div>
           </div>
 
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex items-center gap-3 shadow-xl">
-            <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-sky-400 flex items-center justify-center shrink-0">
-              <Sparkles size={18} />
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-xl p-4 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0E1014] border border-white/[0.08] text-sky-400 flex items-center justify-center shrink-0">
+              <Sparkles size={17} />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase text-white block">AUDITED HYGIENE</span>
-              <span className="text-[10px] text-neutral-400 block">Daily Housekeeping</span>
+              <span className="text-xs font-semibold text-white block">Audited Hygiene</span>
+              <span className="text-[11px] text-gray-400 block">Daily Housekeeping</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* MAIN TWO-COLUMN LAYOUT */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr,390px] gap-10 mt-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr,390px] gap-8 mt-8">
         {/* LEFT COLUMN: ABOUT, AMENITIES, SAFETY, ROOM MATRIX, REVIEWS */}
-        <div className="space-y-10">
+        <div className="space-y-8">
           
           {/* ABOUT THIS STAY */}
-          <section className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+          <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-7 space-y-6 shadow-lg relative overflow-hidden">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
               <div className="space-y-2 max-w-xl">
-                <span className="text-[#E50914] text-[10px] font-black uppercase tracking-widest block">NESTIFY VERIFIED RESIDENCE</span>
-                <h2 className="text-2xl font-black text-white italic tracking-wide">About this stay</h2>
-                <p className="text-neutral-400 font-medium text-xs sm:text-sm leading-relaxed">
+                <span className="executive-eyebrow block">Nestify Verified Residence</span>
+                <h2 className="text-2xl font-bold text-white">About this residence</h2>
+                <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
                   {property.description}
                 </p>
               </div>
 
               {/* Rating Card */}
-              <div className="text-center bg-black/60 p-5 rounded-2xl border border-neutral-800 shrink-0 min-w-[130px] self-start sm:self-auto">
-                <div className="flex items-center justify-center gap-1 text-amber-400 font-black text-2xl italic">
-                  <Star size={20} fill="currentColor"/> {property.averageRating ? property.averageRating.toFixed(1) : "4.8"}
+              <div className="text-center bg-[#0E1014] p-4 rounded-xl border border-white/[0.08] shrink-0 min-w-[130px] self-start sm:self-auto">
+                <div className="flex items-center justify-center gap-1.5 text-amber-400 font-bold text-2xl tabular-nums">
+                  <Star size={19} fill="currentColor"/> {property.averageRating ? property.averageRating.toFixed(1) : "4.8"}
                 </div>
-                <p className="text-[9px] font-black uppercase text-neutral-400 mt-1 tracking-widest">Global Rating</p>
-                <p className="text-[10px] text-neutral-500 font-bold mt-0.5">{reviews.length} audits logged</p>
+                <p className="text-[11px] font-semibold uppercase text-gray-400 mt-1 tracking-wider">Overall Rating</p>
+                <p className="text-[11px] text-gray-500 mt-0.5 tabular-nums">{reviews.length} verified reviews</p>
               </div>
             </div>
 
             {/* Host / Owner Info Banner */}
             {property.owner && (
-              <div className="bg-black/40 border border-neutral-800 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-4">
+              <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-4 flex items-center justify-between flex-wrap gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#E50914] text-white flex items-center justify-center font-black text-base shadow">
+                  <div className="w-10 h-10 rounded-lg bg-[#D91E2A] text-white flex items-center justify-center font-semibold text-base">
                     {property.owner.firstName?.[0] || 'H'}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                      Hosted by {property.owner.firstName} {property.owner.lastName || ''}
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#46D369]"></span>
+                    <p className="text-xs font-semibold text-white flex items-center gap-1.5">
+                      Managed by {property.owner.firstName} {property.owner.lastName || ''}
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     </p>
-                    <p className="text-[10px] font-bold text-neutral-400 tracking-wider">
-                      Senior Building Manager • Responds within 15 mins
+                    <p className="text-[11px] text-gray-400">
+                      Verified Property Host • Typical response under 15 mins
                     </p>
                   </div>
                 </div>
@@ -506,7 +501,7 @@ const PropertyDetail = () => {
                 {!isOwner && (
                   <button 
                     onClick={handleChatWithOwner}
-                    className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700 text-xs font-bold uppercase px-4 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
+                    className="bg-[#1C2028] hover:bg-[#252A34] text-gray-200 hover:text-white border border-white/[0.1] text-xs font-medium px-4 py-2 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <MessageSquare size={13} /> Contact Host
                   </button>
@@ -516,13 +511,13 @@ const PropertyDetail = () => {
           </section>
 
           {/* AMENITIES & CONVENIENCES */}
-          <section className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+          <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-7 space-y-5 shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[#E50914] text-[10px] font-black uppercase tracking-widest block">INCLUDED PRIVILEGES</span>
-                <h2 className="text-xl font-black italic tracking-wide text-white mt-0.5">Coliving Amenities</h2>
+                <span className="executive-eyebrow block">Included Privileges</span>
+                <h2 className="text-xl font-bold text-white mt-0.5">Residence Amenities</h2>
               </div>
-              <span className="text-[11px] text-neutral-400 font-bold bg-neutral-900 px-3 py-1 rounded-full border border-neutral-800">
+              <span className="text-xs text-gray-400 font-medium bg-[#0E1014] px-3 py-1 rounded-md border border-white/[0.08]">
                 {defaultAmenities.length} Facilities
               </span>
             </div>
@@ -531,12 +526,12 @@ const PropertyDetail = () => {
               {defaultAmenities.map((amenity, idx) => (
                 <div 
                   key={idx}
-                  className="bg-black/50 border border-neutral-800 rounded-xl p-3 flex items-center gap-2.5 text-xs text-neutral-200"
+                  className="bg-[#0E1014] border border-white/[0.06] rounded-xl p-3 flex items-center gap-2.5 text-xs text-gray-200"
                 >
-                  <div className="text-[#E50914]">
+                  <div className="text-[#D91E2A]">
                     {getAmenityIcon(amenity)}
                   </div>
-                  <span className="font-bold text-xs">{amenity}</span>
+                  <span className="font-medium text-xs">{amenity}</span>
                 </div>
               ))}
             </div>
@@ -544,43 +539,43 @@ const PropertyDetail = () => {
 
           {/* SAFETY & ATMOSPHERE AUDIT */}
           {property.safetyMetrics && (
-            <section className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+            <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-7 space-y-5 shadow-lg">
               <div>
-                <span className="text-[#E50914] text-[10px] font-black uppercase tracking-widest block">PHYSICAL AUDIT MATRIX</span>
-                <h2 className="text-xl font-black italic tracking-wide text-white mt-0.5">Safety & Living Standards</h2>
+                <span className="executive-eyebrow block">Physical Audit Summary</span>
+                <h2 className="text-xl font-bold text-white mt-0.5">Safety & Living Standards</h2>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                <div className="bg-black/50 border border-neutral-800 rounded-xl p-3.5 space-y-1">
-                  <div className="flex items-center gap-1.5 text-neutral-400 text-[9px] font-extrabold uppercase">
-                    <Volume2 size={12} className="text-[#E50914]" /> NOISE LEVEL
+                <div className="bg-[#0E1014] border border-white/[0.06] rounded-xl p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                    <Volume2 size={12} className="text-[#D91E2A]" /> Noise Level
                   </div>
-                  <p className="text-sm font-black text-white italic">{property.safetyMetrics.noiseLevel || 'Low'}</p>
-                  <p className="text-[10px] text-neutral-500">Study Friendly</p>
+                  <p className="text-sm font-semibold text-white">{property.safetyMetrics.noiseLevel || 'Low'}</p>
+                  <p className="text-[11px] text-gray-500">Study Friendly</p>
                 </div>
 
-                <div className="bg-black/50 border border-neutral-800 rounded-xl p-3.5 space-y-1">
-                  <div className="flex items-center gap-1.5 text-neutral-400 text-[9px] font-extrabold uppercase">
-                    <Wifi size={12} className="text-[#E50914]" /> FIBER SPEED
+                <div className="bg-[#0E1014] border border-white/[0.06] rounded-xl p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                    <Wifi size={12} className="text-[#D91E2A]" /> Fiber Speed
                   </div>
-                  <p className="text-sm font-black text-white italic">{property.safetyMetrics.internetSpeed || '100 Mbps'}</p>
-                  <p className="text-[10px] text-neutral-500">Dual Optical Leased</p>
+                  <p className="text-sm font-semibold text-white tabular-nums">{property.safetyMetrics.internetSpeed || '100 Mbps'}</p>
+                  <p className="text-[11px] text-gray-500">Dual Optical Leased</p>
                 </div>
 
-                <div className="bg-black/50 border border-neutral-800 rounded-xl p-3.5 space-y-1">
-                  <div className="flex items-center gap-1.5 text-neutral-400 text-[9px] font-extrabold uppercase">
-                    <Zap size={12} className="text-[#E50914]" /> POWER BACKUP
+                <div className="bg-[#0E1014] border border-white/[0.06] rounded-xl p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                    <Zap size={12} className="text-[#D91E2A]" /> Power Backup
                   </div>
-                  <p className="text-sm font-black text-white italic">{property.safetyMetrics.powerBackup ? '100% Inverter' : 'Partial'}</p>
-                  <p className="text-[10px] text-neutral-500">Automatic Switch</p>
+                  <p className="text-sm font-semibold text-white">{property.safetyMetrics.powerBackup ? '100% Inverter' : 'Partial'}</p>
+                  <p className="text-[11px] text-gray-500">Automatic Switch</p>
                 </div>
 
-                <div className="bg-black/50 border border-neutral-800 rounded-xl p-3.5 space-y-1">
-                  <div className="flex items-center gap-1.5 text-neutral-400 text-[9px] font-extrabold uppercase">
-                    <ShieldCheck size={12} className="text-[#E50914]" /> SURVEILLANCE
+                <div className="bg-[#0E1014] border border-white/[0.06] rounded-xl p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                    <ShieldCheck size={12} className="text-[#D91E2A]" /> Surveillance
                   </div>
-                  <p className="text-sm font-black text-white italic">{property.safetyMetrics.cctv ? '24/7 CCTV' : 'Guard on Duty'}</p>
-                  <p className="text-[10px] text-neutral-500">Biometric Entry</p>
+                  <p className="text-sm font-semibold text-white">{property.safetyMetrics.cctv ? '24/7 CCTV' : 'Guard on Duty'}</p>
+                  <p className="text-[11px] text-gray-500">Biometric Entry</p>
                 </div>
               </div>
             </section>
@@ -590,10 +585,10 @@ const PropertyDetail = () => {
           <section className="space-y-4">
             <div className="flex items-center justify-between px-1">
               <div>
-                <span className="text-[#E50914] text-[10px] font-black uppercase tracking-widest block">FLOORPLAN & INVENTORY</span>
-                <h2 className="text-xl font-black italic tracking-wide text-white mt-0.5">Available Units</h2>
+                <span className="executive-eyebrow block">Floorplan & Inventory</span>
+                <h2 className="text-xl font-bold text-white mt-0.5">Available Units</h2>
               </div>
-              <span className="text-xs text-neutral-400 font-bold">
+              <span className="text-xs text-gray-400 font-medium">
                 {property.rooms?.length || 0} Room Categories
               </span>
             </div>
@@ -609,12 +604,12 @@ const PropertyDetail = () => {
                   <div 
                     key={room._id} 
                     onClick={() => !isSoldOut && setSelectedRoom(room)}
-                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer bg-[#141414] relative group shadow-2xl ${
+                    className={`p-4 sm:p-5 rounded-xl border transition-all cursor-pointer bg-[#15181E] relative group shadow-lg ${
                       isSoldOut 
-                        ? 'opacity-40 grayscale cursor-not-allowed bg-[#141414] border-neutral-800' 
+                        ? 'opacity-40 grayscale cursor-not-allowed bg-[#15181E] border-white/[0.06]' 
                         : isSelected 
                         ? 'room-card-selected' 
-                        : 'border-neutral-800 hover:border-neutral-700'
+                        : 'border-white/[0.08] hover:border-white/20'
                     }`}
                   >
                     <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -652,7 +647,7 @@ const PropertyDetail = () => {
                               </button>
 
                               {/* Room photo counter */}
-                              <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-md text-[9px] font-black text-gray-300 z-10 border border-white/10">
+                              <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-md text-[11px] font-medium text-gray-300 z-10 border border-white/10 tabular-nums">
                                 {activeRoomImgIdx + 1}/{roomImgs.length}
                               </span>
 
@@ -674,32 +669,32 @@ const PropertyDetail = () => {
                         {/* Room Info */}
                         <div className="space-y-2">
                           <div className="flex items-center gap-2">
-                            <h4 className="text-xl font-black text-white italic tracking-tight">{room.roomType}</h4>
+                            <h4 className="text-lg font-semibold text-white">{room.roomType}</h4>
                             {isSelected && (
-                              <span className="bg-primary/20 text-primary border border-primary/30 px-2.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider flex items-center gap-1">
+                              <span className="bg-[#D91E2A]/15 text-[#E63946] border border-[#D91E2A]/30 px-2 py-0.5 rounded-md text-[10px] font-semibold flex items-center gap-1">
                                 <Check size={10} /> Selected
                               </span>
                             )}
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2 text-xs">
-                            <span className="text-[10px] font-bold text-gray-300 uppercase flex items-center gap-1 bg-[#202020] px-2.5 py-1 rounded-lg border border-[#2e2e2e]">
-                              <Users size={12} className="text-primary" /> Max {room.capacity} Guests
+                            <span className="text-[11px] font-medium text-gray-300 flex items-center gap-1 bg-[#0E1014] px-2.5 py-1 rounded-md border border-white/[0.08]">
+                              <Users size={12} className="text-[#D91E2A]" /> Max {room.capacity} Guests
                             </span>
 
-                            <span className="text-[10px] font-bold text-gray-300 uppercase bg-[#202020] px-2.5 py-1 rounded-lg border border-[#2e2e2e]">
+                            <span className="text-[11px] font-medium text-gray-300 bg-[#0E1014] px-2.5 py-1 rounded-md border border-white/[0.08]">
                               {room.roomSize || '180 sq.ft'}
                             </span>
 
                             {isSoldOut ? (
-                              <span className="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-[9px] font-black uppercase flex items-center gap-1">
+                              <span className="bg-[#D91E2A]/15 text-[#E63946] border border-[#D91E2A]/30 px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1">
                                 <AlertCircle size={10}/> Sold Out
                               </span>
                             ) : (
-                              <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase border ${
+                              <span className={`px-2.5 py-1 rounded-md text-[11px] font-medium border tabular-nums ${
                                 room.availableUnitsForDates < 3 
-                                  ? 'bg-amber-950/50 text-amber-400 border-amber-800/50' 
-                                  : 'bg-emerald-950/50 text-emerald-400 border-emerald-800/50'
+                                  ? 'bg-amber-950/50 text-amber-300 border-amber-500/30' 
+                                  : 'bg-emerald-950/50 text-emerald-300 border-emerald-500/30'
                               }`}>
                                 {room.availableUnitsForDates} of {room.totalInventory || 1} Beds Available
                               </span>
@@ -722,19 +717,19 @@ const PropertyDetail = () => {
                       {/* Right: Pricing & Select button */}
                       <div className="flex md:flex-col items-center md:items-end justify-between w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#262626]">
                         <div className="text-left md:text-right">
-                          <p className="text-2xl font-black text-white font-mono tracking-tight">₹{room.basePrice.toLocaleString()}</p>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">per 24 hrs</p>
+                          <p className="text-2xl font-bold text-white tabular-nums tracking-tight">₹{room.basePrice.toLocaleString()}</p>
+                          <p className="text-[11px] font-medium text-gray-400">per 24 hrs</p>
                         </div>
 
                         <button 
                           type="button"
                           disabled={isSoldOut}
-                          className={`mt-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-                            isSoldOut 
-                              ? 'bg-neutral-800 text-neutral-500 cursor-not-allowed'
-                              : isSelected 
-                              ? 'btn-red-glow text-white shadow' 
-                              : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700'
+                          className={`mt-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                            isSoldOut
+                              ? 'bg-[#1C2028] text-gray-500 cursor-not-allowed'
+                              : isSelected
+                              ? 'btn-executive text-white'
+                              : 'bg-[#0E1014] hover:bg-[#1C2028] text-gray-200 border border-white/[0.1]'
                           }`}
                         >
                           {isSoldOut ? 'Sold Out' : isSelected ? 'Selected' : 'Select Room'}
@@ -748,39 +743,39 @@ const PropertyDetail = () => {
           </section>
 
           {/* VERIFIED RESIDENT REVIEWS SECTION */}
-          <section className="space-y-6 pt-4">
-            <div className="flex items-center justify-between px-2">
+          <section className="space-y-5 pt-4">
+            <div className="flex items-center justify-between px-1">
               <div>
-                <span className="text-primary text-[10px] font-black uppercase tracking-[0.25em]">Community Authenticity</span>
-                <h3 className="text-3xl font-black italic tracking-tighter text-white mt-1">Resident Reviews</h3>
+                <span className="executive-eyebrow">Community Authenticity</span>
+                <h3 className="text-2xl font-bold text-white mt-0.5">Resident Reviews</h3>
               </div>
-              <span className="text-xs text-gray-400 font-bold">{reviews.length} Audited Reviews</span>
+              <span className="text-xs text-gray-400 font-medium tabular-nums">{reviews.length} Audited Reviews</span>
             </div>
 
             <div className="grid grid-cols-1 gap-4">
               {reviews.length > 0 ? reviews.map((review) => (
-                <div key={review._id} className="bg-[#181818] p-7 sm:p-8 rounded-[2.5rem] border border-[#262626] shadow-xl relative group">
+                <div key={review._id} className="bg-[#15181E] p-6 rounded-2xl border border-white/[0.08] shadow-lg relative group">
                   <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center font-black text-primary border border-primary/30">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-10 h-10 bg-[#D91E2A]/15 rounded-xl flex items-center justify-center font-semibold text-[#E63946] border border-[#D91E2A]/25">
                         {review.user?.firstName?.[0] || 'R'}
                       </div>
                       <div>
-                        <p className="font-black text-white flex items-center gap-2">
+                        <p className="font-semibold text-white text-sm flex items-center gap-2">
                           {review.user?.firstName} {review.user?.lastName || ''}
                           {review.isVerifiedStay && (
-                            <span className="bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider flex items-center gap-1">
+                            <span className="bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md text-[10px] font-medium flex items-center gap-1">
                               <VerifiedIcon size={11} /> Verified Stay
                             </span>
                           )}
                         </p>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                        <p className="text-xs text-gray-400">
                           {new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex gap-1 text-amber-400 bg-[#202020] px-2.5 py-1 rounded-xl border border-[#2e2e2e]">
+                    <div className="flex gap-1 text-amber-400 bg-[#0E1014] px-2.5 py-1 rounded-lg border border-white/[0.08]">
                       {[1,2,3,4,5].map(s => {
                         const avg = review.ratings 
                           ? (review.ratings.cleanliness + review.ratings.maintenance + review.ratings.safety + review.ratings.services) / 4 
@@ -790,7 +785,7 @@ const PropertyDetail = () => {
                     </div>
                   </div>
 
-                  <p className="text-gray-300 font-medium text-sm leading-relaxed italic bg-[#202020]/50 p-4 rounded-2xl border border-white/5">
+                  <p className="text-gray-300 text-sm leading-relaxed bg-[#0E1014] p-4 rounded-xl border border-white/[0.06]">
                     "{review.comment}"
                   </p>
                   
@@ -798,17 +793,17 @@ const PropertyDetail = () => {
                   {user?._id === review.user?._id && (
                     <button 
                       onClick={() => navigate('/my-bookings')} 
-                      className="mt-4 flex items-center gap-2 text-primary font-black text-[10px] uppercase hover:underline cursor-pointer"
+                      className="mt-3.5 flex items-center gap-1.5 text-[#E63946] font-medium text-xs hover:underline cursor-pointer"
                     >
                       <Edit3 size={13}/> Edit My Review
                     </button>
                   )}
                 </div>
               )) : (
-                <div className="text-center py-16 bg-[#181818] rounded-[2.5rem] border border-[#262626]">
-                  <MessageSquare size={44} className="mx-auto text-gray-600 mb-3" />
-                  <p className="text-gray-300 font-black uppercase text-xs tracking-widest">No reviews for this property yet</p>
-                  <p className="text-gray-500 text-xs mt-1">Be the first verified resident to complete a stay and leave an audit!</p>
+                <div className="text-center py-14 bg-[#15181E] rounded-2xl border border-white/[0.08]">
+                  <MessageSquare size={38} className="mx-auto text-gray-600 mb-3" />
+                  <p className="text-gray-300 font-semibold text-sm">No reviews for this property yet</p>
+                  <p className="text-gray-500 text-xs mt-1">Be the first verified resident to complete a stay and leave a review.</p>
                 </div>
               )}
             </div>
@@ -818,17 +813,17 @@ const PropertyDetail = () => {
         {/* RIGHT COLUMN: STICKY BOOKING CONSOLE */}
         <aside>
           {!isOwner ? (
-            <div className="sticky top-24 bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl text-white">
+            <div className="sticky top-24 bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-7 space-y-6 shadow-xl text-white">
               <div>
-                <span className="text-[#E50914] text-[10px] font-black uppercase tracking-widest block">RESERVE YOUR SPOT</span>
-                <h3 className="text-2xl font-black italic tracking-wide text-white mt-0.5">Booking Console</h3>
+                <span className="executive-eyebrow block">Reserve Your Stay</span>
+                <h3 className="text-xl font-bold text-white mt-0.5">Booking Console</h3>
               </div>
 
               {/* DATES PICKER */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-neutral-400">
-                  <span className="uppercase tracking-wider text-[10px]">Stay Duration</span>
-                  <span className="text-[#E50914] bg-red-950/40 px-2.5 py-0.5 rounded-full border border-[#E50914]/30 text-[10px] font-black">
+                <div className="flex items-center justify-between text-xs font-medium text-gray-400">
+                  <span>Stay Duration</span>
+                  <span className="text-[#E63946] bg-[#D91E2A]/10 px-2.5 py-0.5 rounded-md border border-[#D91E2A]/25 text-xs font-semibold tabular-nums">
                     {stayDays} {stayDays === 1 ? 'Night' : 'Nights'}
                   </span>
                 </div>
@@ -862,99 +857,98 @@ const PropertyDetail = () => {
 
               {/* SELECTED ROOM PRICING BREAKDOWN */}
               {selectedRoom ? (
-                <div className="space-y-4 pt-3 border-t border-neutral-800">
+                <div className="space-y-4 pt-3 border-t border-white/[0.08]">
                   {/* Selected room tag */}
-                  <div className="flex items-center justify-between p-3.5 bg-black/50 rounded-2xl border border-neutral-800">
+                  <div className="flex items-center justify-between p-3.5 bg-[#0E1014] rounded-xl border border-white/[0.08]">
                     <div className="flex items-center gap-2.5">
-                      <Bed size={16} className="text-[#E50914]" />
+                      <Bed size={16} className="text-[#D91E2A]" />
                       <div>
-                        <p className="text-xs font-black text-white">{selectedRoom.roomType}</p>
-                        <p className="text-[10px] text-neutral-400 font-semibold">{stayDays} nights × ₹{selectedRoom.basePrice.toLocaleString()}</p>
+                        <p className="text-xs font-semibold text-white">{selectedRoom.roomType}</p>
+                        <p className="text-[11px] text-gray-400 tabular-nums">{stayDays} nights × ₹{selectedRoom.basePrice.toLocaleString()}</p>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-black text-white">
+                    <span className="text-xs font-semibold tabular-nums text-white">
                       ₹{(selectedRoom.basePrice * stayDays).toLocaleString()}
                     </span>
                   </div>
 
                   {/* Fee calculation breakdown */}
-                  <div className="space-y-2 text-xs text-neutral-400 px-1">
+                  <div className="space-y-2 text-xs text-gray-400 px-1">
                     <div className="flex justify-between items-center">
                       <span>Zero Brokerage Fee</span>
-                      <span className="text-emerald-400 font-black">₹0 (FREE)</span>
+                      <span className="text-emerald-400 font-semibold">₹0 (Free)</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span>Move-In Escrow Protection</span>
-                      <span className="text-neutral-300 font-bold">Included</span>
+                      <span className="text-gray-200 font-medium">Included</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span>Resident Care & Support</span>
-                      <span className="text-neutral-300 font-bold">24/7 Free</span>
+                      <span className="text-gray-200 font-medium">24/7 Free</span>
                     </div>
                   </div>
 
                   {/* Total Amount */}
-                  <div className="pt-3 border-t border-neutral-800 flex justify-between items-baseline">
+                  <div className="pt-3 border-t border-white/[0.08] flex justify-between items-baseline">
                     <div>
-                      <p className="text-[10px] font-black text-neutral-400 uppercase tracking-wider">Total Payable</p>
-                      <p className={`text-3xl font-black italic font-mono tracking-tight ${selectedRoom.availableUnitsForDates <= 0 ? 'text-neutral-500' : 'text-white'}`}>
+                      <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">Total Payable</p>
+                      <p className={`text-3xl font-bold tabular-nums tracking-tight ${selectedRoom.availableUnitsForDates <= 0 ? 'text-gray-500' : 'text-white'}`}>
                         ₹{(selectedRoom.basePrice * stayDays).toLocaleString()}
                       </p>
                     </div>
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider">All Taxes Inc.</span>
+                    <span className="text-[11px] text-gray-400 font-medium">All Taxes Inc.</span>
                   </div>
 
                   {/* Instant Booking Trigger Button */}
                   <button 
                     disabled={checkingAvailability || selectedRoom.availableUnitsForDates <= 0}
                     onClick={handleBookingInit} 
-                    className="w-full btn-red-glow py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition shadow-2xl active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full btn-executive py-3.5 rounded-xl font-semibold text-xs transition active:scale-[0.985] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     {checkingAvailability ? <Loader className="animate-spin" size={16}/> : <ShieldCheck size={16}/>}
                     {selectedRoom.availableUnitsForDates <= 0 
                       ? 'Room Sold Out For Dates' 
                       : checkingAvailability 
                       ? 'Verifying Allocation...' 
-                      : 'Instant Move-in Reserve'}
+                      : 'Proceed to Reserve'}
                   </button>
 
                   {/* Chat With Owner */}
                   <button 
                     type="button"
                     onClick={handleChatWithOwner}
-                    className="w-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#0E1014] hover:bg-[#1C2028] text-gray-200 hover:text-white border border-white/[0.1] py-3 rounded-xl font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <MessageSquare size={14} /> Chat with Building Owner
+                    <MessageSquare size={14} /> Message Property Host
                   </button>
 
                   {/* Trust guarantees badge */}
-                  <div className="pt-2 text-[10px] text-neutral-500 space-y-1 font-semibold text-center">
+                  <div className="pt-1 text-[11px] text-gray-500 space-y-1 text-center">
                     <p className="flex items-center justify-center gap-1.5">
-                      <Shield size={12} className="text-[#E50914]" /> 100% Escrow safe • Refund if not as described
+                      <Shield size={12} className="text-[#D91E2A]" /> 100% Escrow Protected • Direct Owner Agreement
                     </p>
-                    <p>No brokerage fees • Direct owner agreement</p>
                   </div>
                 </div>
               ) : (
-                <div className="p-6 bg-black/50 rounded-2xl text-center border border-neutral-800 space-y-2">
-                  <Bed size={32} className="mx-auto text-neutral-500 mb-1" />
-                  <p className="text-xs font-black uppercase text-neutral-300">Select a room unit above</p>
-                  <p className="text-[10px] text-neutral-500">Pick from Classic, Deluxe, Premium or Suite units to review pricing.</p>
+                <div className="p-6 bg-[#0E1014] rounded-xl text-center border border-white/[0.08] space-y-2">
+                  <Bed size={28} className="mx-auto text-gray-500 mb-1" />
+                  <p className="text-xs font-semibold text-gray-200">Select a room unit above</p>
+                  <p className="text-[11px] text-gray-500">Pick from available room types to review pricing.</p>
                 </div>
               )}
             </div>
           ) : (
-            <div className="sticky top-28 bg-[#181818] text-white p-10 rounded-[3rem] border border-[#2a2a2a] text-center space-y-6 shadow-2xl">
-              <ShieldCheck size={48} className="text-primary mx-auto"/>
-              <h4 className="text-2xl font-black italic">Owner Dashboard</h4>
-              <p className="text-gray-400 text-xs font-bold leading-relaxed px-2">
-                You are registered as the manager/owner of this property. Access your management suite to review bookings, update inventories, and adjust rates.
+            <div className="sticky top-28 bg-[#15181E] text-white p-8 rounded-2xl border border-white/[0.08] text-center space-y-5 shadow-xl">
+              <ShieldCheck size={42} className="text-[#D91E2A] mx-auto"/>
+              <h4 className="text-xl font-bold">Owner Dashboard</h4>
+              <p className="text-gray-400 text-xs leading-relaxed">
+                You are registered as the manager/owner of this property. Access your management console to review bookings, update inventories, and adjust rates.
               </p>
               <button 
                 onClick={() => navigate('/owner/dashboard')} 
-                className="w-full btn-netflix py-4 rounded-2xl font-black text-xs uppercase tracking-wider cursor-pointer"
+                className="w-full btn-executive py-3 rounded-xl font-semibold text-xs cursor-pointer"
               >
-                Open Analytics & Management
+                Open Management Console
               </button>
             </div>
           )}
@@ -967,8 +961,8 @@ const PropertyDetail = () => {
           {/* Lightbox Header */}
           <div className="flex items-center justify-between text-white z-10 max-w-7xl mx-auto w-full">
             <div>
-              <p className="text-xs font-black uppercase tracking-widest text-primary">Fullscreen Gallery</p>
-              <h3 className="text-xl font-black italic">{property.title}</h3>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#E63946]">Property Gallery</p>
+              <h3 className="text-xl font-bold">{property.title}</h3>
             </div>
 
             <div className="flex items-center gap-3">

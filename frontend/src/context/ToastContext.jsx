@@ -91,18 +91,18 @@ const ToastItem = ({ toast: t, onRemove }) => {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className={`relative overflow-hidden rounded-2xl bg-[#181818]/95 backdrop-blur-md border ${config.border} shadow-2xl shadow-black/80 p-4 text-white transition-all duration-300 animate-in fade-in slide-in-from-top-4 flex items-start gap-3 w-full group pointer-events-auto`}
+      className={`relative overflow-hidden rounded-xl bg-[#15181E]/95 backdrop-blur-md border ${config.border} shadow-2xl shadow-black/70 p-4 text-gray-100 transition-all duration-300 animate-in fade-in slide-in-from-top-4 flex items-start gap-3 w-full group pointer-events-auto`}
       role="alert"
     >
       <div className="pt-0.5">{config.icon}</div>
 
       <div className="flex-1 min-w-0 pr-2">
         {title && (
-          <p className="text-xs font-black tracking-tight text-white leading-snug mb-0.5">
+          <p className="text-xs font-semibold tracking-tight text-white leading-snug mb-0.5">
             {title}
           </p>
         )}
-        <p className={`text-xs ${title ? 'text-gray-300 font-medium' : 'text-white font-bold'} leading-relaxed whitespace-pre-line`}>
+        <p className={`text-xs ${title ? 'text-gray-300 font-normal' : 'text-gray-100 font-medium'} leading-relaxed whitespace-pre-line`}>
           {body}
         </p>
       </div>

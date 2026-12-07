@@ -39,7 +39,7 @@ const RoomCard = ({ room, propertyId }) => {
             <Users size={12} /> Capacity: {room.capacity}
           </p>
         </div>
-        <span className="text-lg font-black text-primary">₹{room.basePrice}</span>
+        <span className="text-lg font-semibold text-primary">₹{room.basePrice}</span>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">

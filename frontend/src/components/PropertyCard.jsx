@@ -50,33 +50,33 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
   return (
     <div 
       onClick={() => navigate(`/property/${property._id}`)} 
-      className="netflix-card cursor-pointer group bg-[#141414] rounded-2xl overflow-hidden border border-neutral-800 text-white flex flex-col justify-between shadow-2xl transition duration-300"
+      className="executive-card cursor-pointer group bg-[#15181E] rounded-xl overflow-hidden border border-white/[0.08] text-gray-100 flex flex-col justify-between shadow-lg transition duration-200"
     >
       <div>
         {/* 1. IMAGE & BADGES */}
-        <div className="relative h-48 w-full overflow-hidden bg-neutral-900">
+        <div className="relative h-48 w-full overflow-hidden bg-[#1B1F27]">
           <img 
             src={images[0]?.url} 
             alt={property.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014]/90 via-transparent to-black/30 pointer-events-none"></div>
 
           {/* Top Badges */}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span className="bg-[#E50914] text-white text-[9px] font-black uppercase px-2 py-0.5 rounded shadow">
-              {matchScore}% MATCH
+            <span className="bg-[#D91E2A] text-white text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md shadow-sm">
+              {property.verificationStatus === 'VERIFIED' ? 'Verified' : `${matchScore}% Rated`}
             </span>
-            <span className="bg-black/70 backdrop-blur text-white text-[9px] font-extrabold px-2 py-0.5 rounded border border-white/20 uppercase">
-              {property.tier || 'FLAGSHIP'}
+            <span className="bg-black/75 backdrop-blur-md text-gray-200 text-[10px] font-medium px-2 py-0.5 rounded-md border border-white/15 uppercase tracking-wide">
+              {property.tier || 'Flagship'}
             </span>
           </div>
 
           {/* Wishlist Heart */}
           <button 
             onClick={handleHeartClick}
-            className={`absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-md transition flex items-center justify-center shadow z-10 cursor-pointer ${
-              isLiked ? 'bg-[#E50914] text-white' : 'bg-black/60 text-white hover:bg-[#E50914]'
+            className={`absolute top-3 right-3 w-8 h-8 rounded-lg backdrop-blur-md transition flex items-center justify-center z-10 cursor-pointer border ${
+              isLiked ? 'bg-[#D91E2A] border-[#D91E2A] text-white' : 'bg-black/60 border-white/15 text-white hover:bg-[#D91E2A] hover:border-[#D91E2A]'
             }`}
             title={isLiked ? "Remove from Saved Stays" : "Save to Wishlist"}
           >
@@ -85,11 +85,11 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
 
           {/* Bottom Overlay: Rating and Beds left */}
           <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs z-10">
-            <span className="text-amber-400 font-bold flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded backdrop-blur">
+            <span className="text-amber-400 font-semibold flex items-center gap-1 bg-black/75 px-2 py-0.5 rounded-md backdrop-blur-md tabular-nums">
               <Star size={11} fill="currentColor" /> {rating.toFixed(1)} ({reviewCount})
             </span>
-            <span className="bg-emerald-950/80 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-500/30">
-              {totalBedsLeft} Beds Left
+            <span className="bg-emerald-950/85 text-emerald-300 text-[11px] font-medium px-2 py-0.5 rounded-md border border-emerald-500/30 tabular-nums">
+              {totalBedsLeft} beds left
             </span>
           </div>
         </div>
@@ -97,33 +97,33 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
         {/* 2. BODY CONTENT */}
         <div className="p-4 space-y-2.5">
           <div>
-            <h3 className="text-base font-black text-white group-hover:text-[#E50914] transition line-clamp-1">
+            <h3 className="text-base font-semibold text-white group-hover:text-[#E63946] transition line-clamp-1">
               {property.title}
             </h3>
-            <p className="text-xs text-neutral-400 flex items-center gap-1 mt-0.5 line-clamp-1 font-semibold">
-              <MapPin size={13} className="text-[#E50914] shrink-0" />
+            <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 line-clamp-1 font-normal">
+              <MapPin size={13} className="text-[#D91E2A] shrink-0" />
               <span>{property.location?.address || ''} {property.location?.city || 'City'}, {property.location?.state || ''}</span>
             </p>
           </div>
 
           {/* Audit tag banner */}
-          <div className="bg-neutral-900/80 border border-neutral-800/80 rounded-xl p-2.5 text-[11px] text-neutral-300">
+          <div className="bg-[#1B1F27] border border-white/[0.06] rounded-lg px-2.5 py-2 text-[11px] text-gray-300 font-medium">
             <span>{auditTag}</span>
           </div>
         </div>
       </div>
 
       {/* 3. PRICING & ACTIONS */}
-      <div className="p-4 pt-0 border-t border-neutral-900 flex items-center justify-between mt-2">
+      <div className="p-4 pt-3 border-t border-white/[0.06] flex items-center justify-between mt-1">
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] uppercase font-bold text-neutral-500">RENT</span>
-            <span className="text-xs text-neutral-500 line-through">₹{originalPrice.toLocaleString()}</span>
-            <span className="text-[9px] text-[#E50914] font-black">{discountPercent}% OFF</span>
+            <span className="text-[10px] uppercase font-medium text-gray-400 tracking-wide">Rent</span>
+            <span className="text-xs text-gray-500 line-through tabular-nums">₹{originalPrice.toLocaleString()}</span>
+            <span className="text-[10px] text-emerald-400 font-semibold tabular-nums">{discountPercent}% off</span>
           </div>
-          <p className="text-lg font-black text-white italic">
+          <p className="text-lg font-bold text-white tabular-nums">
             ₹{basePrice.toLocaleString()} 
-            <span className="text-xs text-neutral-500 font-normal not-italic">/mo</span>
+            <span className="text-xs text-gray-400 font-normal">/mo</span>
           </p>
         </div>
 
@@ -135,16 +135,16 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
                 e.stopPropagation();
                 onPeek(property);
               }}
-              className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-bold px-2.5 py-1.5 rounded-xl border border-neutral-800 transition cursor-pointer"
+              className="bg-[#1B1F27] hover:bg-[#232833] text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-white/[0.08] transition cursor-pointer"
             >
-              PEEK
+              Preview
             </button>
           )}
           <button 
             type="button"
-            className="btn-red-glow text-white text-xs font-bold uppercase px-3 py-1.5 rounded-xl shadow transition cursor-pointer flex items-center gap-1"
+            className="btn-executive text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1"
           >
-            <span>VIEW STAY</span>
+            <span>Inspect</span>
             <ArrowRight size={12} />
           </button>
         </div>

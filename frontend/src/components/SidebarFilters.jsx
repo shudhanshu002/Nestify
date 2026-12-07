@@ -66,18 +66,18 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
   );
 
   return (
-    <div className="space-y-8 select-none text-white">
+    <div className="space-y-7 select-none text-white">
       
       {/* 1. FILTER HEADER */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#282828]">
+      <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-md">
-            <SlidersHorizontal size={16} />
+          <div className="w-8 h-8 rounded-lg bg-[#D91E2A] text-white flex items-center justify-center">
+            <SlidersHorizontal size={15} />
           </div>
           <div>
-            <h3 className="font-black text-white text-base">Filters</h3>
+            <h3 className="font-semibold text-white text-base">Filters</h3>
             {activeFilterCount > 0 && (
-              <span className="text-[10px] font-black uppercase text-primary">
+              <span className="text-[11px] font-medium text-[#E63946] tabular-nums">
                 {activeFilterCount} active
               </span>
             )}
@@ -87,7 +87,7 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
         {activeFilterCount > 0 && (
           <button 
             onClick={resetAll}
-            className="text-[11px] font-black uppercase tracking-wider text-primary hover:text-white flex items-center gap-1 transition cursor-pointer"
+            className="text-xs font-medium text-[#E63946] hover:text-white flex items-center gap-1 transition cursor-pointer"
           >
             <RotateCcw size={12} /> Clear
           </button>
@@ -97,23 +97,23 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
       {/* 2. COLLECTIONS */}
       <section className="space-y-3">
         <div className="flex items-center gap-1.5">
-          <Sparkles size={14} className="text-amber-400" />
-          <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Collections</h4>
+          <Sparkles size={13} className="text-amber-400" />
+          <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Collections</h4>
         </div>
         <div className="grid grid-cols-2 gap-2">
           {[
             { id: '', label: 'All Stays' },
-            { id: 'FLAGSHIP', label: '⭐ Flagship' },
-            { id: 'LUXURY', label: '💎 Luxury' },
-            { id: 'BUDGET', label: '🎓 Student' }
+            { id: 'FLAGSHIP', label: 'Flagship' },
+            { id: 'LUXURY', label: 'Executive' },
+            { id: 'BUDGET', label: 'Student' }
           ].map((col) => (
             <button
               key={col.id}
               onClick={() => setFilters({ ...filters, collection: col.id })}
-              className={`py-2 px-3 rounded-xl text-xs font-black transition text-center cursor-pointer ${
+              className={`py-2 px-3 rounded-lg text-xs font-medium transition text-center cursor-pointer ${
                 filters.collection === col.id
-                  ? 'btn-netflix shadow-md text-white'
-                  : 'bg-[#242424] text-gray-300 border border-[#333333] hover:bg-[#2c2c2c] hover:text-white'
+                  ? 'bg-[#D91E2A] text-white'
+                  : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:bg-[#1C2028] hover:text-white'
               }`}
             >
               {col.label}
@@ -123,13 +123,13 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
       </section>
 
       {/* 3. PRICE RANGE */}
-      <section className="space-y-4">
+      <section className="space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <DollarSign size={14} className="text-primary" />
-            <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Price Range</h4>
+            <DollarSign size={13} className="text-[#D91E2A]" />
+            <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Price Range</h4>
           </div>
-          <span className="text-xs font-black text-white font-mono">
+          <span className="text-xs font-semibold text-white tabular-nums">
             Up to ₹{(filters.priceRange?.[1] || 50000).toLocaleString()}
           </span>
         </div>
@@ -142,10 +142,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
               <button
                 key={idx}
                 onClick={() => handlePricePreset(p.range)}
-                className={`py-1.5 px-2 rounded-xl text-[10px] font-bold transition text-center cursor-pointer ${
+                className={`py-1.5 px-2 rounded-lg text-[11px] font-medium transition text-center cursor-pointer tabular-nums ${
                   isMatch 
-                    ? 'btn-netflix shadow-sm text-white' 
-                    : 'bg-[#242424] text-gray-300 border border-[#333333] hover:bg-[#2c2c2c] hover:text-white'
+                    ? 'bg-[#D91E2A] text-white' 
+                    : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:bg-[#1C2028] hover:text-white'
                 }`}
               >
                 {p.label}
@@ -160,14 +160,14 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
           max="50000" 
           step="1000"
           value={filters.priceRange?.[1] || 50000}
-          className="w-full h-2 bg-[#2a2a2a] rounded-lg appearance-none cursor-pointer accent-primary"
+          className="w-full h-1.5 bg-[#252A34] rounded-lg appearance-none cursor-pointer accent-[#D91E2A]"
           onChange={(e) => setFilters({
             ...filters, 
             priceRange: [filters.priceRange?.[0] || 0, Number(e.target.value)]
           })}
         />
 
-        <div className="flex justify-between text-[11px] font-bold text-gray-400">
+        <div className="flex justify-between text-[11px] font-medium text-gray-400 tabular-nums">
           <span>₹3,000</span>
           <span>₹25,000</span>
           <span>₹50,000+</span>
@@ -177,8 +177,8 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
       {/* 4. RESIDENT GENDER PREFERENCE */}
       <section className="space-y-3">
         <div className="flex items-center gap-1.5">
-          <UserCheck size={14} className="text-primary" />
-          <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Resident Type</h4>
+          <UserCheck size={13} className="text-[#D91E2A]" />
+          <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Resident Type</h4>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
@@ -189,10 +189,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
             <button
               key={g.id}
               onClick={() => setFilters({ ...filters, gender: g.id })}
-              className={`py-2 px-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition cursor-pointer ${
+              className={`py-2 px-2 rounded-lg text-xs font-medium transition cursor-pointer ${
                 (filters.gender || 'ALL') === g.id
-                  ? 'btn-netflix shadow-md text-white'
-                  : 'bg-[#242424] text-gray-300 border border-[#333333] hover:bg-[#2c2c2c] hover:text-white'
+                  ? 'bg-[#D91E2A] text-white'
+                  : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:bg-[#1C2028] hover:text-white'
               }`}
             >
               {g.label}
@@ -203,7 +203,7 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
 
       {/* 5. PROPERTY CATEGORY */}
       <section className="space-y-3">
-        <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Property Type</h4>
+        <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Property Type</h4>
         <div className="grid grid-cols-2 gap-2">
           {[
             { id: 'all', label: 'All Types' },
@@ -214,10 +214,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
             <button
               key={c.id}
               onClick={() => setFilters({ ...filters, category: c.id })}
-              className={`py-2 px-2.5 rounded-xl text-xs font-black transition text-left truncate cursor-pointer ${
+              className={`py-2 px-2.5 rounded-lg text-xs font-medium transition text-left truncate cursor-pointer ${
                 (filters.category || 'all') === c.id
-                  ? 'btn-netflix shadow-md text-white'
-                  : 'bg-[#242424] text-gray-300 border border-[#333333] hover:bg-[#2c2c2c] hover:text-white'
+                  ? 'bg-[#D91E2A] text-white'
+                  : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:bg-[#1C2028] hover:text-white'
               }`}
             >
               {c.label}
@@ -229,8 +229,8 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
       {/* 6. GUEST RATING */}
       <section className="space-y-3">
         <div className="flex items-center gap-1.5">
-          <Star size={14} className="text-amber-400 fill-amber-400" />
-          <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Guest Rating</h4>
+          <Star size={13} className="text-amber-400 fill-amber-400" />
+          <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Guest Rating</h4>
         </div>
         <div className="flex flex-wrap gap-2">
           {[
@@ -242,10 +242,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
             <button
               key={r.val}
               onClick={() => setFilters({ ...filters, minRating: r.val })}
-              className={`px-3 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                 (filters.minRating || 0) === r.val
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-[#242424] text-gray-300 border border-[#333333] hover:bg-[#2c2c2c] hover:text-white'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:bg-[#1C2028] hover:text-white'
               }`}
             >
               {r.label}
@@ -256,7 +256,7 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
 
       {/* 7. POPULAR AMENITIES CHECKLIST */}
       <section className="space-y-3">
-        <h4 className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Amenities</h4>
+        <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">Amenities</h4>
         <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
           {AMENITIES_LIST.map(item => {
             const isChecked = filters.amenities?.includes(item.name);
@@ -264,10 +264,10 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
               <label 
                 key={item.name} 
                 onClick={() => handleAmenityToggle(item.name)}
-                className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer transition text-xs font-bold ${
+                className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer transition text-xs font-medium ${
                   isChecked 
-                    ? 'border-primary bg-primary/20 text-white' 
-                    : 'border-[#333333] bg-[#222222] hover:bg-[#282828] text-gray-300 hover:text-white'
+                    ? 'border-[#D91E2A] bg-[#D91E2A]/15 text-white' 
+                    : 'border-white/[0.08] bg-[#0E1014] hover:bg-[#1C2028] text-gray-300 hover:text-white'
                 }`}
               >
                 <span>{item.icon}</span>
@@ -279,16 +279,16 @@ const SidebarFilters = ({ filters, setFilters, onReset }) => {
       </section>
 
       {/* 8. TRUST & VERIFICATION */}
-      <section className="pt-2 border-t border-[#282828]">
+      <section className="pt-3 border-t border-white/[0.08]">
         <label className="flex items-center gap-3 cursor-pointer group">
           <input 
             type="checkbox" 
             checked={!!filters.verifiedOnly}
             onChange={(e) => setFilters({ ...filters, verifiedOnly: e.target.checked })}
-            className="w-5 h-5 rounded-lg border-[#333333] text-primary focus:ring-primary accent-primary cursor-pointer"
+            className="w-4 h-4 rounded border-white/20 text-[#D91E2A] focus:ring-[#D91E2A] accent-[#D91E2A] cursor-pointer"
           />
-          <div className="flex items-center gap-1.5 text-xs font-black text-gray-300 group-hover:text-primary transition">
-            <ShieldCheck size={16} className="text-emerald-400" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-300 group-hover:text-white transition">
+            <ShieldCheck size={15} className="text-emerald-400" />
             <span>Verified Properties Only</span>
           </div>
         </label>

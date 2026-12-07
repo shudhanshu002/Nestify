@@ -1,44 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-primary: #E50914;
-  --color-primary-hover: #F40612;
-  --color-primary-dark: #B81D24;
-  --color-netflix-red: #E50914;
-  --color-netflix-black: #141414;
-  --color-netflix-dark: #0B0B0B;
-  --color-netflix-card: #181818;
-  --color-netflix-card-hover: #222222;
-  --color-netflix-border: #2A2A2A;
-  --color-secondary: #10b981;
-  --color-accent: #E50914;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-primary: #D91E2A;
+  --color-primary-hover: #E62936;
+  --color-primary-dark: #B31620;
+  --color-netflix-red: #D91E2A;
+  --color-netflix-black: #0E1014;
+  --color-netflix-dark: #090B0E;
+  --color-netflix-card: #15181E;
+  --color-netflix-card-hover: #1C2028;
+  --color-netflix-border: #252A34;
+  --color-secondary: #10B981;
+  --color-accent: #D91E2A;
 }
 
-/* Global Netflix Dark Base with Plus Jakarta Sans */
-html, body {
-  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #141414;
-  color: #ffffff;
-  color-scheme: dark;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Global Business-Class Obsidian Base with Inter & Manrope */
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #0E1014;
+    color: #F3F4F6;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-style: normal;
+    letter-spacing: -0.02em;
+  }
+
+  /* Crisp financial & numeric alignment across pricing, invoices, and metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-/* Custom Netflix Scrollbars */
+/* Refined Architectural Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #141414;
+  background: #0E1014;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #272B34;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E50914;
+  background: #4B5563;
 }
 
 /* Scrollbar Hiding Utility */
@@ -52,150 +70,156 @@ html, body {
   scrollbar-width: none !important;
 }
 
-/* Netflix Inspired Design System */
+/* Business-Class Executive Design System Utilities */
 @layer utilities {
-  /* Primary Netflix Red Button with Ambient Glow & Tactile Scaling */
-  .btn-netflix {
-    background-color: #E50914;
+  /* Primary Executive Action Button (clean, crisp, no neon bloom) */
+  .btn-netflix,
+  .btn-executive {
+    background-color: #D91E2A;
     color: #ffffff;
-    font-weight: 800;
-    transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
-    box-shadow: 0 4px 18px rgba(229, 9, 20, 0.4);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
   }
   
-  .btn-netflix:hover {
-    background-color: #F40612;
-    transform: scale(1.025) translateY(-1px);
-    box-shadow: 0 8px 26px rgba(229, 9, 20, 0.55);
+  .btn-netflix:hover,
+  .btn-executive:hover {
+    background-color: #E62936;
+    box-shadow: 0 4px 14px rgba(217, 30, 42, 0.28);
   }
 
-  .btn-netflix:active {
-    transform: scale(0.97);
+  .btn-netflix:active,
+  .btn-executive:active {
+    transform: scale(0.985);
   }
 
-  /* Secondary Netflix Frosted Dark Glass Button */
-  .btn-netflix-secondary {
-    background-color: rgba(35, 35, 35, 0.8);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-    font-weight: 700;
-    transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  /* Secondary Executive Surface Button */
+  .btn-netflix-secondary,
+  .btn-executive-secondary {
+    background-color: rgba(28, 32, 40, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
   }
 
-  .btn-netflix-secondary:hover {
-    background-color: rgba(55, 55, 55, 0.95);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(1.02);
+  .btn-netflix-secondary:hover,
+  .btn-executive-secondary:hover {
+    background-color: rgba(38, 43, 54, 0.95);
+    border-color: rgba(255, 255, 255, 0.22);
   }
 
-  .btn-netflix-secondary:active {
-    transform: scale(0.97);
+  .btn-netflix-secondary:active,
+  .btn-executive-secondary:active {
+    transform: scale(0.985);
   }
 
-  /* Netflix Zoom & Red Edge Ambient Glow Card */
-  .netflix-card {
-    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  /* Crisp Executive Card Hover (border & subtle elevation, no cartoon zoom) */
+  .netflix-card,
+  .executive-card {
+    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
-  .netflix-card:hover {
-    transform: scale(1.025) translateY(-4px);
-    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(229, 9, 20, 0.35);
-    border-color: rgba(229, 9, 20, 0.45) !important;
+  .netflix-card:hover,
+  .executive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    border-color: rgba(255, 255, 255, 0.18) !important;
   }
 
-  /* Netflix Ambient Red Glow Backlight */
+  /* Subtle elevation shadows (replaces neon glow blobs) */
   .netflix-glow {
-    box-shadow: 0 0 35px rgba(229, 9, 20, 0.35);
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
   }
 
   .netflix-glow-lg {
-    box-shadow: 0 0 60px rgba(229, 9, 20, 0.45);
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
   }
 
-  /* Red micro-labels matching screenshots */
-  .netflix-subhead {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #e50914;
+  /* Clean Executive Section Eyebrow */
+  .netflix-subhead,
+  .executive-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #E63946;
     text-transform: uppercase;
   }
 
   .section-title {
+    font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    color: #ffffff;
-    font-style: italic;
+    color: #F9FAFB;
+    font-style: normal;
   }
 
-  /* Active room card selection glow */
+  /* Active room card selection */
   .room-card-selected {
-    border-color: #e50914 !important;
-    box-shadow: 0 0 24px -4px rgba(229, 9, 20, 0.35);
-    background-color: rgba(229, 9, 20, 0.04);
+    border-color: #D91E2A !important;
+    box-shadow: 0 0 0 1px rgba(217, 30, 42, 0.4), 0 8px 20px -6px rgba(217, 30, 42, 0.2);
+    background-color: rgba(217, 30, 42, 0.05);
   }
 
-  /* Red button glow matching screenshots */
+  /* Executive Primary Solid CTA */
   .btn-red-glow {
-    background-color: #E50914;
+    background-color: #D91E2A;
     color: #ffffff;
-    box-shadow: 0 0 20px rgba(229, 9, 20, 0.45);
-    transition: all 0.25s ease;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: all 0.2s ease;
   }
   .btn-red-glow:hover {
-    background-color: #F40612;
-    box-shadow: 0 0 28px rgba(244, 6, 18, 0.65);
-    transform: translateY(-1px);
+    background-color: #E62936;
+    box-shadow: 0 6px 18px rgba(217, 30, 42, 0.28);
   }
 
-  /* Rank numbers for trending carousels */
+  /* Architectural index numbers for curated rankings */
   .rank-number {
-    font-family: 'Bebas Neue', 'Plus Jakarta Sans', sans-serif;
-    -webkit-text-stroke: 4px #4a4a4a;
-    color: #141414;
-    line-height: 0.8;
+    font-family: var(--font-display);
+    color: rgba(255, 255, 255, 0.12);
+    line-height: 0.9;
     user-select: none;
-    transition: all 0.3s ease;
+    transition: color 0.25s ease;
   }
   .card-group:hover .rank-number {
-    -webkit-text-stroke: 4px #e50914;
-    color: #1c1c1c;
-    transform: scale(1.05) translateX(-4px);
+    color: rgba(217, 30, 42, 0.55);
   }
 
   /* Gradient overlays */
   .hero-gradient {
-    background: linear-gradient(77deg, rgba(0, 0, 0, 0.85) 0%, rgba(20, 20, 20, 0.4) 60%, rgba(20, 20, 20, 0) 100%),
-                linear-gradient(to top, #141414 0%, rgba(20, 20, 20, 0.2) 40%, rgba(20, 20, 20, 0.8) 100%);
+    background: linear-gradient(80deg, rgba(14, 16, 20, 0.9) 0%, rgba(14, 16, 20, 0.5) 60%, rgba(14, 16, 20, 0.1) 100%),
+                linear-gradient(to top, #0E1014 0%, rgba(14, 16, 20, 0.25) 45%, rgba(14, 16, 20, 0.75) 100%);
   }
 
   .card-fade-bottom {
-    background: linear-gradient(180deg, transparent 40%, rgba(18, 18, 18, 0.98) 100%);
+    background: linear-gradient(180deg, transparent 35%, rgba(14, 16, 20, 0.96) 100%);
   }
 }
 
-/* Keyframes for subtle cinematic glow */
+/* Subtle ambient fade (removed exaggerated pulse) */
 @keyframes netflixPulse {
   0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
+    opacity: 0.35;
   }
   50% {
-    opacity: 0.75;
-    transform: scale(1.03);
+    opacity: 0.5;
   }
 }
 
 .animate-netflix-pulse {
-  animation: netflixPulse 4s infinite ease-in-out;
+  animation: netflixPulse 6s infinite ease-in-out;
 }

@@ -23,14 +23,14 @@ const ReviewModal = ({ booking, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-xl z-[100] flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-2xl rounded-[3.5rem] p-12 overflow-y-auto max-h-[90vh] shadow-2xl">
-        <h2 className="text-4xl font-black italic tracking-tighter mb-8">How was your stay?</h2>
+      <div className="bg-white w-full max-w-2xl rounded-2xl p-12 overflow-y-auto max-h-[90vh] shadow-2xl">
+        <h2 className="text-4xl font-bold tracking-tight mb-8">How was your stay?</h2>
         
         {/* 1. Multi-Point Ratings Grid */}
         <div className="grid grid-cols-2 gap-8 mb-10">
           {Object.keys(review.ratings).map((key) => (
             <div key={key} className="space-y-2">
-              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">{key}</p>
+              <p className="text-[10px] font-semibold uppercase text-gray-400 tracking-widest">{key}</p>
               <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map(star => (
                   <Star 
@@ -46,8 +46,8 @@ const ReviewModal = ({ booking, onClose }) => {
         </div>
 
         {/* 2. Safety Signals (The OYO-Grade Details) */}
-        <div className="bg-gray-50 p-8 rounded-[2.5rem] mb-8 space-y-6">
-           <h4 className="text-xs font-black uppercase tracking-widest text-gray-400">Environment Signals</h4>
+        <div className="bg-gray-50 p-8 rounded-2xl mb-8 space-y-6">
+           <h4 className="text-xs font-semibold uppercase tracking-widest text-gray-400">Environment Signals</h4>
            <div className="flex flex-wrap gap-4">
               <select className="bg-white p-3 rounded-xl font-bold text-xs outline-none border border-gray-100" onChange={(e) => setReview({...review, safetySignals: {...review.safetySignals, noiseLevel: e.target.value}})}>
                 <option>Low Noise</option><option>Moderate</option><option>High Noise</option>
@@ -60,13 +60,13 @@ const ReviewModal = ({ booking, onClose }) => {
         </div>
 
         <textarea 
-          className="w-full bg-gray-50 p-6 rounded-[2rem] text-sm outline-none h-32 border border-transparent focus:border-primary transition"
+          className="w-full bg-gray-50 p-6 rounded-2xl text-sm outline-none h-32 border border-transparent focus:border-primary transition"
           placeholder="What should the next guest know?"
           value={review.comment}
           onChange={(e) => setReview({...review, comment: e.target.value})}
         />
 
-        <button onClick={handleSubmit} className="w-full bg-gray-900 text-white py-6 rounded-3xl font-black text-xl hover:bg-primary transition shadow-xl mt-8">
+        <button onClick={handleSubmit} className="w-full bg-gray-900 text-white py-6 rounded-2xl font-semibold text-xl hover:bg-primary transition shadow-xl mt-8">
           Publish Verified Review
         </button>
       </div>

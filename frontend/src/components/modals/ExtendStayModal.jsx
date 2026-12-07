@@ -78,15 +78,15 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
     >
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#181818] text-white w-full max-w-lg rounded-[2.5rem] p-6 sm:p-8 shadow-2xl border border-[#2e2e2e] space-y-5 animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="bg-[#15181E] text-white w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/[0.1] space-y-5 animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* HEADER */}
-        <div className="flex justify-between items-start pb-3 border-b border-[#282828]">
+        <div className="flex justify-between items-start pb-3 border-b border-white/[0.08]">
           <div>
-            <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-primary tracking-widest mb-1">
+            <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase text-primary tracking-widest mb-1">
               <Sparkles size={12} className="text-amber-400" /> Active Residency Extension
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black italic tracking-tighter text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Extend Your Rent.
             </h3>
             <p className="text-xs font-bold text-gray-400 mt-0.5 truncate max-w-sm">
@@ -95,7 +95,7 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
           </div>
           <button 
             onClick={onClose}
-            className="p-2.5 rounded-2xl bg-[#242424] hover:bg-[#333] text-gray-300 hover:text-white transition cursor-pointer"
+            className="p-2.5 rounded-2xl bg-[#1B1F27] hover:bg-[#333] text-gray-300 hover:text-white transition cursor-pointer"
             aria-label="Close extension modal"
           >
             <X size={18} />
@@ -103,20 +103,20 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
         </div>
 
         {/* CURRENT STAY SUMMARY */}
-        <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#222222] rounded-2xl border border-[#303030] text-xs">
+        <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#0E1014] rounded-2xl border border-[#303030] text-xs">
           <div>
-            <span className="text-[10px] font-black uppercase text-gray-400 block tracking-wider">Scheduled Check-in</span>
-            <p className="font-black text-gray-200 mt-0.5">{new Date(booking.checkInDate).toLocaleDateString()}</p>
+            <span className="text-[10px] font-semibold uppercase text-gray-400 block tracking-wider">Scheduled Check-in</span>
+            <p className="font-semibold text-gray-200 mt-0.5">{new Date(booking.checkInDate).toLocaleDateString()}</p>
           </div>
           <div>
-            <span className="text-[10px] font-black uppercase text-primary block tracking-wider">Current Check-out</span>
-            <p className="font-black text-primary mt-0.5">{currentCheckOut.toLocaleDateString()}</p>
+            <span className="text-[10px] font-semibold uppercase text-primary block tracking-wider">Current Check-out</span>
+            <p className="font-semibold text-primary mt-0.5">{currentCheckOut.toLocaleDateString()}</p>
           </div>
         </div>
 
         {/* EXTENSION OPTIONS */}
         <div className="space-y-2.5">
-          <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest block">
+          <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-widest block">
             Choose Extension Duration
           </label>
           
@@ -134,9 +134,9 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
                   type="button"
                   key={preset.days}
                   onClick={() => handlePresetDays(preset.days)}
-                  className={`py-2 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer ${
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                     isSelected 
-                      ? 'btn-netflix shadow-md text-white' 
+                      ? 'btn-executive shadow-md text-white' 
                       : 'bg-[#222222] text-gray-300 border border-[#303030] hover:bg-[#2c2c2c] hover:text-white'
                   }`}
                 >
@@ -159,24 +159,24 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
         </div>
 
         {/* AVAILABILITY & CONFLICT STATUS BOX */}
-        <div className="p-4 sm:p-5 rounded-2xl border border-[#2e2e2e] bg-[#1a1a1a] transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl border border-white/[0.1] bg-[#1a1a1a] transition-all">
           {checking ? (
             <div className="flex items-center gap-3 py-3 justify-center text-primary">
               <Loader2 size={18} className="animate-spin" />
-              <span className="text-xs font-black uppercase tracking-widest">Checking Room Inventory...</span>
+              <span className="text-xs font-semibold uppercase tracking-widest">Checking Room Inventory...</span>
             </div>
           ) : errorMsg ? (
             <div className="flex items-start gap-3 text-primary bg-primary/10 p-3.5 rounded-xl border border-primary/20">
               <AlertCircle size={18} className="shrink-0 mt-0.5" />
               <div>
-                <p className="font-black text-xs uppercase tracking-wider">Extension Notice</p>
+                <p className="font-semibold text-xs uppercase tracking-wider">Extension Notice</p>
                 <p className="text-xs mt-0.5 font-medium">{errorMsg}</p>
               </div>
             </div>
           ) : availabilityData?.available ? (
             <div className="space-y-3">
-              <div className="flex items-center justify-between pb-2.5 border-b border-[#282828]">
-                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-emerald-400 bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-800/40">
+              <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase text-emerald-400 bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-800/40">
                   <CheckCircle size={13} className="text-emerald-400" />
                   Available ({availabilityData.availableUnits} of {availabilityData.totalInventory} units free)
                 </span>
@@ -197,13 +197,13 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
                 </div>
                 <div className="flex justify-between text-gray-400 font-bold">
                   <span>New Scheduled Check-out</span>
-                  <span className="font-mono text-emerald-400 font-black">
+                  <span className="font-mono text-emerald-400 font-semibold">
                     {new Date(availabilityData.newCheckOutDate).toLocaleDateString()}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2.5 border-t border-[#282828]">
-                  <span className="font-black text-xs text-white uppercase">Extension Rent Due</span>
-                  <span className="text-2xl font-black text-primary font-mono">
+                <div className="flex justify-between items-center pt-2.5 border-t border-white/[0.08]">
+                  <span className="font-semibold text-xs text-white uppercase">Extension Rent Due</span>
+                  <span className="text-2xl font-bold text-primary font-mono">
                     ₹{availabilityData.additionalAmount?.toLocaleString()}
                   </span>
                 </div>
@@ -213,7 +213,7 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
             <div className="flex items-start gap-3 text-primary bg-primary/10 p-3.5 rounded-xl border border-primary/20">
               <AlertCircle size={18} className="shrink-0 mt-0.5" />
               <div>
-                <p className="font-black text-xs uppercase tracking-wider">No Rooms Available</p>
+                <p className="font-semibold text-xs uppercase tracking-wider">No Rooms Available</p>
                 <p className="text-xs mt-0.5 font-medium">
                   All {availabilityData?.totalInventory || 'configured'} units of this room type are booked for those dates. Please select an earlier check-out date.
                 </p>
@@ -226,7 +226,7 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
         <button
           disabled={checking || submitting || !availabilityData?.available}
           onClick={handleConfirmExtension}
-          className="w-full btn-netflix py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 cursor-pointer"
+          className="w-full btn-executive py-3.5 rounded-2xl font-semibold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 cursor-pointer"
         >
           {submitting ? (
             <>

@@ -25,7 +25,7 @@ const VisitScheduler = ({ propertyId }) => {
   );
 
   return (
-    <div className="bg-[#181818] p-5 rounded-2xl border border-[#2a2a2a] space-y-3 text-white">
+    <div className="bg-[#15181E] p-5 rounded-2xl border border-white/[0.08] space-y-3 text-white">
       <h3 className="font-bold text-xs uppercase tracking-wider text-gray-200 flex items-center gap-2">
         <Calendar size={15} className="text-primary" /> Schedule a Physical Visit
       </h3>
@@ -40,7 +40,7 @@ const VisitScheduler = ({ propertyId }) => {
         </div>
         <button 
           onClick={handleSchedule}
-          className="btn-netflix p-2.5 rounded-xl text-white shadow-md cursor-pointer transition active:scale-95 shrink-0"
+          className="btn-executive p-2.5 rounded-xl text-white shadow-md cursor-pointer transition active:scale-95 shrink-0"
           title="Send Visit Request"
         >
           <Send size={15} />

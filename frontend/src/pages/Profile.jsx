@@ -134,15 +134,15 @@ const Profile = () => {
   };
 
   if (loading) return (
-    <div className="flex h-screen w-full items-center justify-center bg-[#0d0d0d]">
+    <div className="flex h-screen w-full items-center justify-center bg-[#0E1014]">
       <Loader2 className="animate-spin text-[#E50914]" size={40} />
     </div>
   );
 
   if (!user) return (
-    <div className="max-w-md mx-auto my-20 p-8 bg-[#141414] border border-neutral-800 rounded-3xl text-center space-y-4 shadow-2xl">
-      <p className="text-lg font-black text-white">Please log in to view your profile</p>
-      <Link to="/login" className="btn-red-glow inline-block px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow">
+    <div className="max-w-md mx-auto my-20 p-8 bg-[#15181E] border border-white/[0.08] rounded-2xl text-center space-y-4 shadow-2xl">
+      <p className="text-lg font-semibold text-white">Please log in to view your profile</p>
+      <Link to="/login" className="btn-red-glow inline-block px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider shadow">
         Sign In
       </Link>
     </div>
@@ -153,7 +153,7 @@ const Profile = () => {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         
         {/* Left Card: Avatar & Quick Protocol */}
-        <aside className="md:col-span-4 bg-[#141414] border border-neutral-800 rounded-3xl p-6 text-center space-y-5 shadow-2xl">
+        <aside className="md:col-span-4 bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 text-center space-y-5 shadow-2xl">
           <div className="relative w-24 h-24 mx-auto">
             {user.avatar ? (
               <img 
@@ -162,7 +162,7 @@ const Profile = () => {
                 className="w-full h-full rounded-2xl object-cover border-2 border-[#E50914]/40 shadow-lg"
               />
             ) : (
-              <div className="w-full h-full rounded-2xl bg-[#E50914] flex items-center justify-center text-white text-3xl font-black shadow-lg">
+              <div className="w-full h-full rounded-2xl bg-[#E50914] flex items-center justify-center text-white text-3xl font-bold shadow-lg">
                 {getInitials()}
               </div>
             )}
@@ -185,14 +185,14 @@ const Profile = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-black text-white italic tracking-wide">
+            <h2 className="text-xl font-semibold text-white tracking-wide">
               {user.firstName} {user.lastName}
             </h2>
             <div className="flex items-center justify-center gap-1.5 mt-2 flex-wrap">
-              <span className="bg-red-950/80 border border-[#E50914]/50 text-[#E50914] text-[9px] font-black uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="bg-red-950/80 border border-[#E50914]/50 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E50914]"></span> {user.role} ACCOUNT
               </span>
-              <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
+              <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full border ${
                 user.kycStatus === 'VERIFIED'
                   ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-400'
                   : 'bg-amber-950/80 border-amber-500/50 text-amber-400'
@@ -208,14 +208,14 @@ const Profile = () => {
                   type="button"
                   onClick={handleRoleSwitch}
                   disabled={switchingRole}
-                  className="w-full text-[11px] font-bold py-2.5 px-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-200 hover:text-white flex items-center justify-between transition cursor-pointer group shadow"
+                  className="w-full text-[11px] font-bold py-2.5 px-3 rounded-xl bg-[#0E1014] border border-white/[0.08] hover:border-white/[0.12] text-neutral-200 hover:text-white flex items-center justify-between transition cursor-pointer group shadow"
                   title={user.role === 'OWNER' ? "Switch to Resident Persona to browse and book stays" : "Switch to Landlord Persona to list properties and manage rooms"}
                 >
                   <div className="flex items-center gap-2">
                     <RefreshCw className={`w-3.5 h-3.5 text-[#E50914] ${switchingRole ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-300'}`} />
                     <span>{switchingRole ? 'Switching...' : user.role === 'OWNER' ? 'Switch to Resident' : 'Switch to Landlord'}</span>
                   </div>
-                  <span className="text-[9px] uppercase font-black px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                  <span className="text-[11px] uppercase font-semibold px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300">
                     {user.role === 'OWNER' ? 'Tenant' : 'Owner'}
                   </span>
                 </button>
@@ -229,7 +229,7 @@ const Profile = () => {
               className={`w-full text-xs uppercase py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer font-extrabold ${
                 activeTab === 'details' 
                   ? 'btn-red-glow text-white shadow' 
-                  : 'bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800'
+                  : 'bg-[#0E1014]/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-white/[0.08]'
               }`}
             >
               <User className="w-4 h-4" /> PROFILE DETAILS
@@ -239,7 +239,7 @@ const Profile = () => {
               className={`w-full text-xs uppercase py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer font-extrabold ${
                 activeTab === 'kyc' 
                   ? 'btn-red-glow text-white shadow' 
-                  : 'bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800'
+                  : 'bg-[#0E1014]/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-white/[0.08]'
               }`}
             >
               <ShieldCheck className="w-4 h-4" /> IDENTITY VERIFICATION
@@ -250,7 +250,7 @@ const Profile = () => {
                 className={`w-full text-xs uppercase py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer font-extrabold ${
                   activeTab === 'wishlist' 
                     ? 'btn-red-glow text-white shadow' 
-                    : 'bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800'
+                    : 'bg-[#0E1014]/80 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-white/[0.08]'
                 }`}
               >
                 <Heart className="w-4 h-4" /> SAVED STAYS
@@ -258,7 +258,7 @@ const Profile = () => {
             )}
           </div>
 
-          <div className="bg-black/50 border border-neutral-800/80 rounded-2xl p-4 text-left flex items-start gap-3">
+          <div className="bg-black/50 border border-white/[0.08]/80 rounded-2xl p-4 text-left flex items-start gap-3">
             <Shield className="w-5 h-5 text-[#E50914] flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-white">Direct Landlord Protocol</h4>
@@ -273,9 +273,9 @@ const Profile = () => {
         <main className="md:col-span-8 space-y-6">
           {/* Dual Persona Protocol Banner */}
           {user.role !== 'ADMIN' && (
-            <div className="bg-gradient-to-r from-neutral-900 via-[#181818] to-neutral-950 border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-150">
+            <div className="bg-gradient-to-r from-neutral-900 via-[#181818] to-neutral-950 border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-150">
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black shrink-0 ${
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-semibold shrink-0 ${
                   user.role === 'OWNER' 
                     ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' 
                     : 'bg-[#E50914]/20 text-[#E50914] border border-[#E50914]/30'
@@ -284,14 +284,14 @@ const Profile = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-neutral-700">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-white/[0.12]">
                       DUAL-PERSONA ENABLED
                     </span>
-                    <span className={`text-[10px] font-black uppercase ${user.role === 'OWNER' ? 'text-amber-400' : 'text-[#E50914]'}`}>
+                    <span className={`text-[10px] font-semibold uppercase ${user.role === 'OWNER' ? 'text-amber-400' : 'text-[#E50914]'}`}>
                       {user.role === 'OWNER' ? '• Currently Landlord Console' : '• Currently Resident Mode'}
                     </span>
                   </div>
-                  <h3 className="text-base font-black text-white italic mt-1">
+                  <h3 className="text-base font-semibold text-white mt-1">
                     {user.role === 'OWNER' ? 'Landlord / Property Owner Persona' : 'Resident / Tenant Persona'}
                   </h3>
                   <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
@@ -310,7 +310,7 @@ const Profile = () => {
                 type="button"
                 onClick={handleRoleSwitch}
                 disabled={switchingRole}
-                className="btn-red-glow text-white text-xs font-black uppercase px-5 py-3 rounded-xl shadow cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center gap-2 transition"
+                className="btn-red-glow text-white text-xs font-semibold uppercase px-5 py-3 rounded-xl shadow cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center gap-2 transition"
               >
                 <RefreshCw size={14} className={switchingRole ? 'animate-spin' : ''} />
                 <span>{switchingRole ? 'Switching...' : user.role === 'OWNER' ? 'Switch to Resident' : 'Switch to Landlord'}</span>
@@ -320,14 +320,14 @@ const Profile = () => {
           
           {/* TAB 1: DETAILS */}
           {activeTab === 'details' && (
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-200">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-200">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-[#E50914] tracking-widest block">RESIDENT PROFILE</span>
-                  <h1 className="text-2xl sm:text-3xl font-black text-white italic tracking-wide mt-0.5">Account Information</h1>
+                  <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-widest block">RESIDENT PROFILE</span>
+                  <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-wide mt-0.5">Account Information</h1>
                   <p className="text-xs text-neutral-400 mt-1">Manage your credentials, trust status, and coliving preferences.</p>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-400 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#0E1014] border border-white/[0.08] text-neutral-400 flex items-center justify-center">
                   <Settings className="w-4 h-4" />
                 </div>
               </div>
@@ -335,14 +335,14 @@ const Profile = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[10px] font-extrabold uppercase text-neutral-400">FIRST NAME</label>
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-[#E50914]" />
                     <span className="font-bold">{user.firstName}</span>
                   </div>
                 </div>
                 <div className="space-y-1">
                   <label className="text-[10px] font-extrabold uppercase text-neutral-400">LAST NAME</label>
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-[#E50914]" />
                     <span className="font-bold">{user.lastName}</span>
                   </div>
@@ -352,12 +352,12 @@ const Profile = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[10px] font-extrabold uppercase text-neutral-400">EMAIL ADDRESS</label>
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-3 text-xs text-white flex items-center justify-between">
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl px-3.5 py-3 text-xs text-white flex items-center justify-between">
                     <div className="flex items-center gap-2 truncate">
                       <Mail className="w-3.5 h-3.5 text-[#E50914] flex-shrink-0" />
                       <span className="truncate">{user.email}</span>
                     </div>
-                    <span className="bg-emerald-950/80 text-emerald-400 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase">ACTIVE</span>
+                    <span className="bg-emerald-950/80 text-emerald-400 text-[11px] font-extrabold px-1.5 py-0.5 rounded uppercase">ACTIVE</span>
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -374,7 +374,7 @@ const Profile = () => {
                     {user.kycStatus !== 'VERIFIED' && (
                       <button 
                         onClick={() => setActiveTab('kyc')} 
-                        className="text-[10px] uppercase font-black underline hover:text-white cursor-pointer"
+                        className="text-[10px] uppercase font-semibold underline hover:text-white cursor-pointer"
                       >
                         Verify Now
                       </button>
@@ -386,7 +386,7 @@ const Profile = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[10px] font-extrabold uppercase text-neutral-400">ACCOUNT ROLE</label>
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-3 text-xs text-white flex items-center justify-between">
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl px-3.5 py-3 text-xs text-white flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-3.5 h-3.5 text-[#E50914]" />
                       <span className="font-bold">{user.role}</span>
@@ -396,7 +396,7 @@ const Profile = () => {
                 </div>
                 <div className="space-y-1">
                   <label className="text-[10px] font-extrabold uppercase text-neutral-400">MEMBER SINCE</label>
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl px-3.5 py-3 text-xs text-white flex items-center gap-2">
                     <Calendar className="w-3.5 h-3.5 text-[#E50914]" />
                     <span>
                       {user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Mar 2026'}
@@ -406,7 +406,7 @@ const Profile = () => {
               </div>
 
               {/* Banner at Bottom of Profile: Active Residency */}
-              <div className="bg-black/50 border border-neutral-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6">
+              <div className="bg-black/50 border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6">
                 <div>
                   <h4 className="text-sm font-bold text-white">Active Residency & Rent Extensions</h4>
                   <p className="text-xs text-neutral-400 mt-0.5">
@@ -426,11 +426,11 @@ const Profile = () => {
 
           {/* TAB 2: KYC & IDENTITY VERIFICATION */}
           {activeTab === 'kyc' && (
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-800 pb-5">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-[#E50914] tracking-widest block">TRUST & COMPLIANCE</span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white italic tracking-wide mt-0.5">
+                  <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-widest block">TRUST & COMPLIANCE</span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide mt-0.5">
                     Identity Verification Center
                   </h2>
                   <p className="text-xs text-neutral-400 mt-1 max-w-xl">
@@ -438,11 +438,11 @@ const Profile = () => {
                   </p>
                 </div>
                 {verificationSummary?.trustScore !== undefined && (
-                  <div className="bg-neutral-900 border border-neutral-800 px-4 py-2 rounded-2xl flex items-center gap-2.5 shrink-0 self-start sm:self-center">
+                  <div className="bg-[#0E1014] border border-white/[0.08] px-4 py-2 rounded-2xl flex items-center gap-2.5 shrink-0 self-start sm:self-center">
                     <Shield className="w-5 h-5 text-emerald-400" />
                     <div>
                       <span className="text-[10px] uppercase font-bold text-neutral-400 block leading-tight">Trust Score</span>
-                      <span className="text-sm font-black text-white">{verificationSummary.trustScore}% Verified</span>
+                      <span className="text-sm font-semibold text-white">{verificationSummary.trustScore}% Verified</span>
                     </div>
                   </div>
                 )}
@@ -453,7 +453,7 @@ const Profile = () => {
                 (user.kycStatus === 'VERIFIED' || verificationSummary?.mandatoryPassed) ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-400' :
                 user.kycStatus === 'PENDING' ? 'bg-amber-950/30 border-amber-500/40 text-amber-400' :
                 user.kycStatus === 'REJECTED' ? 'bg-rose-950/30 border-rose-500/40 text-rose-400' :
-                'bg-neutral-900 border-neutral-800 text-neutral-300'
+                'bg-[#0E1014] border-white/[0.08] text-neutral-300'
               }`}>
                 {(user.kycStatus === 'VERIFIED' || verificationSummary?.mandatoryPassed) ? (
                   <Check className="w-6 h-6 stroke-[3] shrink-0 mt-0.5 text-emerald-400" />
@@ -463,7 +463,7 @@ const Profile = () => {
                   <AlertCircle className="w-6 h-6 shrink-0 mt-0.5 text-amber-400" />
                 )}
                 <div>
-                  <h4 className="font-black text-sm uppercase tracking-wide">
+                  <h4 className="font-semibold text-sm uppercase tracking-wide">
                     {(user.kycStatus === 'VERIFIED' || verificationSummary?.mandatoryPassed)
                       ? 'IDENTITY VERIFIED ✅'
                       : user.kycStatus === 'PENDING'
@@ -487,7 +487,7 @@ const Profile = () => {
               {/* 5-Pillar Verification Breakdown */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase text-neutral-400 tracking-wider">
+                  <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider">
                     5-PILLAR VERIFICATION STATUS
                   </span>
                   <span className="text-[10px] text-neutral-400 font-medium">Real-time instant checks</span>
@@ -495,7 +495,7 @@ const Profile = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Pillar 1: Phone */}
-                  <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[#0E1014]/80 border border-white/[0.08] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-xl bg-neutral-800 flex items-center justify-center shrink-0 text-neutral-300">
                         <Smartphone className="w-4 h-4" />
@@ -508,18 +508,18 @@ const Profile = () => {
                       </div>
                     </div>
                     {(verificationSummary?.phone?.isVerified || user.isPhoneVerified) ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
                         Verified
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-neutral-800 text-neutral-400 border border-neutral-700 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-neutral-800 text-neutral-400 border border-white/[0.12] shrink-0">
                         Required
                       </span>
                     )}
                   </div>
 
                   {/* Pillar 2: Govt ID */}
-                  <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[#0E1014]/80 border border-white/[0.08] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-xl bg-neutral-800 flex items-center justify-center shrink-0 text-neutral-300">
                         <ShieldCheck className="w-4 h-4" />
@@ -532,18 +532,18 @@ const Profile = () => {
                       </div>
                     </div>
                     {(verificationSummary?.identity?.status === 'VERIFIED' || user.kycStatus === 'VERIFIED') ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
                         Verified
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-neutral-800 text-neutral-400 border border-neutral-700 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-neutral-800 text-neutral-400 border border-white/[0.12] shrink-0">
                         Required
                       </span>
                     )}
                   </div>
 
                   {/* Pillar 3: Live Selfie */}
-                  <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[#0E1014]/80 border border-white/[0.08] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-xl bg-neutral-800 flex items-center justify-center shrink-0 text-neutral-300">
                         <UserCheck className="w-4 h-4" />
@@ -554,18 +554,18 @@ const Profile = () => {
                       </div>
                     </div>
                     {(verificationSummary?.selfie?.isVerified || user.selfieVerification?.isVerified) ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
                         Verified
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-neutral-800 text-neutral-400 border border-neutral-700 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-neutral-800 text-neutral-400 border border-white/[0.12] shrink-0">
                         Optional
                       </span>
                     )}
                   </div>
 
                   {/* Pillar 4: Emergency Contact */}
-                  <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[#0E1014]/80 border border-white/[0.08] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-xl bg-neutral-800 flex items-center justify-center shrink-0 text-neutral-300">
                         <PhoneCall className="w-4 h-4" />
@@ -580,18 +580,18 @@ const Profile = () => {
                       </div>
                     </div>
                     {(verificationSummary?.emergencyContact?.isVerified || user.profile?.emergencyContact?.isVerified) ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
                         Verified
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-neutral-800 text-neutral-400 border border-neutral-700 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-neutral-800 text-neutral-400 border border-white/[0.12] shrink-0">
                         Optional
                       </span>
                     )}
                   </div>
 
                   {/* Pillar 5: Student/Work */}
-                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-between gap-3">
+                  <div className="sm:col-span-2 p-3.5 rounded-2xl bg-[#0E1014]/80 border border-white/[0.08] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-xl bg-neutral-800 flex items-center justify-center shrink-0 text-neutral-300">
                         <GraduationCap className="w-4 h-4" />
@@ -604,11 +604,11 @@ const Profile = () => {
                       </div>
                     </div>
                     {verificationSummary?.studentOrWork?.status === 'VERIFIED' ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shrink-0">
                         Verified
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-neutral-800 text-neutral-400 border border-neutral-700 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-neutral-800 text-neutral-400 border border-white/[0.12] shrink-0">
                         Optional Badge
                       </span>
                     )}
@@ -619,10 +619,10 @@ const Profile = () => {
               {/* Main Hub CTA */}
               <div className="bg-gradient-to-r from-red-950/30 via-neutral-900 to-neutral-900 border border-red-500/30 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-red-500 tracking-wider block">
+                  <span className="text-[10px] font-semibold uppercase text-red-500 tracking-wider block">
                     INSTANT 5-PILLAR VERIFICATION
                   </span>
-                  <h4 className="text-sm font-black text-white mt-0.5">Manage Your Identity in the Verification Hub</h4>
+                  <h4 className="text-sm font-semibold text-white mt-0.5">Manage Your Identity in the Verification Hub</h4>
                   <p className="text-xs text-neutral-400 mt-0.5">
                     No waiting 24 hours for manual document audits. Verify your phone, Aadhaar QR, and selfie in real time.
                   </p>
@@ -637,17 +637,17 @@ const Profile = () => {
 
               {/* Uploaded Documents if any exist */}
               {(user.kycDocuments || []).length > 0 && (
-                <div className="pt-4 border-t border-neutral-800 space-y-3">
+                <div className="pt-4 border-t border-white/[0.08] space-y-3">
                   <h4 className="text-[10px] font-extrabold uppercase text-neutral-400 tracking-wider">
                     ATTACHED CREDENTIALS
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {user.kycDocuments.map((doc, idx) => (
-                      <div key={idx} className="relative rounded-xl overflow-hidden border border-neutral-800 h-24 bg-neutral-900 group">
+                      <div key={idx} className="relative rounded-xl overflow-hidden border border-white/[0.08] h-24 bg-[#0E1014] group">
                         <img src={doc.fileUrl} className="w-full h-full object-cover" alt="ID Document" />
                         <div className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition p-2 text-center">
                           <FileText className="w-5 h-5 text-[#E50914] mb-1" />
-                          <span className="text-[9px] font-bold text-white uppercase">{doc.docType}</span>
+                          <span className="text-[11px] font-bold text-white uppercase">{doc.docType}</span>
                         </div>
                       </div>
                     ))}
@@ -660,18 +660,18 @@ const Profile = () => {
           {/* TAB 3: WISHLIST */}
           {activeTab === 'wishlist' && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex items-center justify-between shadow-2xl">
+              <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4 flex items-center justify-between shadow-2xl">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-[#E50914] tracking-wider block">SAVED STAYS</span>
-                  <h2 className="text-xl font-black text-white italic">Your Wishlist</h2>
+                  <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-wider block">SAVED STAYS</span>
+                  <h2 className="text-xl font-semibold text-white">Your Wishlist</h2>
                 </div>
-                <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-xs font-black px-3 py-1 rounded-full flex items-center gap-1.5">
+                <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
                   <Heart className="w-3.5 h-3.5 fill-current" /> {wishlistItems.length} Stays Saved
                 </span>
               </div>
 
               {dataLoading ? (
-                <div className="py-20 text-center bg-[#141414] rounded-2xl border border-neutral-800">
+                <div className="py-20 text-center bg-[#15181E] rounded-2xl border border-white/[0.08]">
                   <Loader2 className="animate-spin text-[#E50914] mx-auto" size={36}/>
                   <p className="text-xs text-neutral-400 mt-2 font-bold">Loading your saved stays...</p>
                 </div>
@@ -690,11 +690,11 @@ const Profile = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-16 bg-[#141414] rounded-3xl border border-neutral-800 space-y-4 px-6 shadow-2xl">
+                <div className="text-center py-16 bg-[#15181E] rounded-2xl border border-white/[0.08] space-y-4 px-6 shadow-2xl">
                   <div className="w-14 h-14 rounded-2xl bg-[#E50914]/10 border border-[#E50914]/20 text-[#E50914] flex items-center justify-center mx-auto">
                     <Heart size={26} />
                   </div>
-                  <h4 className="text-base font-black text-white italic">Your wishlist is empty</h4>
+                  <h4 className="text-base font-semibold text-white">Your wishlist is empty</h4>
                   <p className="text-xs text-neutral-400 max-w-sm mx-auto font-medium leading-relaxed">
                     Explore top audited rooms, student housing, and luxury coliving suites across India and save your favorites.
                   </p>

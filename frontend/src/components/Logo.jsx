@@ -3,9 +3,7 @@ import { Link } from 'react-router-dom';
 
 /**
  * Nestify Brand Logo Component
- * Renders ONLY the isolated 3D red canopy wordmark with transparent background,
- * naturally matching whatever background color the website / navbar has.
- * No photographic background box or border.
+ * Renders the isolated wordmark cleanly with subtle, refined contrast.
  */
 const Logo = ({ 
   size = 'md', 
@@ -13,21 +11,20 @@ const Logo = ({
   className = '',
   imgClassName = ''
 }) => {
-  // Height presets for the wordmark
   const heightClasses = {
     xs: 'h-6',
-    sm: 'h-8',
-    md: 'h-9 sm:h-10',
-    lg: 'h-12 sm:h-14',
-    xl: 'h-16 sm:h-20',
-  }[size] || 'h-9 sm:h-10';
+    sm: 'h-7',
+    md: 'h-8 sm:h-9',
+    lg: 'h-11 sm:h-12',
+    xl: 'h-14 sm:h-16',
+  }[size] || 'h-8 sm:h-9';
 
   const logoContent = (
-    <div className={`relative inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${className}`}>
+    <div className={`relative inline-flex items-center justify-center transition-opacity duration-200 group-hover:opacity-90 ${className}`}>
       <img 
         src="/nestify-wordmark.png" 
         alt="Nestify" 
-        className={`${heightClasses} w-auto object-contain select-none drop-shadow-[0_2px_10px_rgba(229,9,20,0.4)] group-hover:drop-shadow-[0_4px_16px_rgba(229,9,20,0.65)] transition-all ${imgClassName}`}
+        className={`${heightClasses} w-auto object-contain select-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] transition-all ${imgClassName}`}
         loading="eager"
       />
     </div>
@@ -40,7 +37,7 @@ const Logo = ({
   return (
     <Link 
       to={to} 
-      className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+      className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
     >
       {logoContent}
     </Link>

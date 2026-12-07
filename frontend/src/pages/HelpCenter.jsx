@@ -88,12 +88,12 @@ const HelpCenter = () => {
     <div className="pt-2 px-2 sm:px-4 md:px-8 max-w-5xl mx-auto space-y-8 text-white pb-20">
       
       {/* 1. TOP HERO CARD */}
-      <section className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-2xl relative overflow-hidden">
-        <span className="bg-[#E50914]/20 text-[#E50914] border border-[#E50914]/30 text-[10px] font-black uppercase px-2.5 py-0.5 rounded tracking-wider inline-flex items-center gap-1">
+      <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-10 text-center space-y-4 shadow-2xl relative overflow-hidden">
+        <span className="bg-[#E50914]/20 text-[#E50914] border border-[#E50914]/30 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded tracking-wider inline-flex items-center gap-1">
           <Headphones size={12} className="text-[#E50914]" /> NESTIFY CARE & SUPPORT DESK
         </span>
 
-        <h1 className="text-3xl sm:text-5xl font-black text-white italic tracking-wide">
+        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-wide">
           How can we help your stay?
         </h1>
         <p className="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto leading-relaxed">
@@ -108,7 +108,7 @@ const HelpCenter = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search queries e.g. extend rent, refund, maintenance..." 
-            className="w-full bg-black/60 border border-neutral-800 rounded-2xl pl-11 pr-4 py-3 text-xs text-white outline-none focus:border-neutral-600 transition"
+            className="w-full bg-black/60 border border-white/[0.08] rounded-2xl pl-11 pr-4 py-3 text-xs text-white outline-none focus:border-neutral-600 transition"
           />
           {searchQuery && (
             <button 
@@ -130,7 +130,7 @@ const HelpCenter = () => {
           </button>
           <Link 
             to="/my-bookings"
-            className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700 text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer"
+            className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer"
           >
             <Wrench className="w-4 h-4 text-[#E50914]" /> RAISE ISSUE TICKET
           </Link>
@@ -142,10 +142,10 @@ const HelpCenter = () => {
         {/* Card 1 */}
         <div 
           onClick={handleAdminChatClick}
-          className="bg-[#141414] border border-neutral-800 hover:border-neutral-700 rounded-2xl p-5 space-y-2 transition shadow-xl cursor-pointer group"
+          className="bg-[#15181E] border border-white/[0.08] hover:border-white/[0.12] rounded-2xl p-5 space-y-2 transition shadow-xl cursor-pointer group"
         >
-          <Headphones className="w-6 h-6 text-[#E50914] group-hover:scale-110 transition-transform" />
-          <h3 className="text-sm font-black text-white italic">Live Admin Chat</h3>
+          <Headphones className="w-6 h-6 text-[#E50914] group- transition-transform" />
+          <h3 className="text-sm font-semibold text-white">Live Admin Chat</h3>
           <p className="text-xs text-neutral-400 leading-relaxed">
             Connect directly with a dedicated platform administrator for dispute resolution, refunds, and stay assistance.
           </p>
@@ -157,10 +157,10 @@ const HelpCenter = () => {
         {/* Card 2 */}
         <Link 
           to="/my-bookings"
-          className="bg-[#141414] border border-neutral-800 hover:border-neutral-700 rounded-2xl p-5 space-y-2 transition shadow-xl block group"
+          className="bg-[#15181E] border border-white/[0.08] hover:border-white/[0.12] rounded-2xl p-5 space-y-2 transition shadow-xl block group"
         >
-          <Wrench className="w-6 h-6 text-amber-500 group-hover:scale-110 transition-transform" />
-          <h3 className="text-sm font-black text-white italic">Property Issue Hub</h3>
+          <Wrench className="w-6 h-6 text-amber-500 group- transition-transform" />
+          <h3 className="text-sm font-semibold text-white">Property Issue Hub</h3>
           <p className="text-xs text-neutral-400 leading-relaxed">
             Raise maintenance tickets for Wi-Fi, plumbing, cleaning, or electrical repairs directly to building owners.
           </p>
@@ -170,9 +170,9 @@ const HelpCenter = () => {
         </Link>
 
         {/* Card 3 */}
-        <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-5 space-y-2 shadow-xl">
+        <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 space-y-2 shadow-xl">
           <ShieldCheck className="w-6 h-6 text-emerald-400" />
-          <h3 className="text-sm font-black text-white italic">Escrow Protection</h3>
+          <h3 className="text-sm font-semibold text-white">Escrow Protection</h3>
           <p className="text-xs text-neutral-400 leading-relaxed">
             Every booking is protected by zero-brokerage escrow. 100% refund guaranteed if the property does not match descriptions.
           </p>
@@ -186,8 +186,8 @@ const HelpCenter = () => {
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-[10px] font-black uppercase text-[#E50914] tracking-wider block">KNOWLEDGE BASE</span>
-            <h2 className="text-2xl font-black text-white italic">Frequently Asked Questions</h2>
+            <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-wider block">KNOWLEDGE BASE</span>
+            <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
           </div>
           
           {/* Category Chips */}
@@ -199,7 +199,7 @@ const HelpCenter = () => {
                 className={`px-3 py-1 rounded-full transition cursor-pointer shrink-0 ${
                   selectedCategory === cat.id
                     ? 'bg-[#E50914] text-white shadow'
-                    : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                    : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 {cat.label}
@@ -214,11 +214,11 @@ const HelpCenter = () => {
             return (
               <div 
                 key={idx}
-                className="bg-[#141414] border border-neutral-800 rounded-xl overflow-hidden shadow-md"
+                className="bg-[#15181E] border border-white/[0.08] rounded-xl overflow-hidden shadow-md"
               >
                 <div 
                   onClick={() => setExpandedFaq(isOpen ? null : idx)} 
-                  className="p-4 flex items-center justify-between cursor-pointer hover:bg-neutral-900/50 transition"
+                  className="p-4 flex items-center justify-between cursor-pointer hover:bg-[#0E1014]/50 transition"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-[#E50914] shrink-0" />
@@ -232,7 +232,7 @@ const HelpCenter = () => {
                 </div>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-1 text-xs text-neutral-400 leading-relaxed border-t border-neutral-800/60 bg-black/30">
+                  <div className="px-4 pb-4 pt-1 text-xs text-neutral-400 leading-relaxed border-t border-white/[0.08]/60 bg-black/30">
                     {faq.a}
                   </div>
                 )}
@@ -243,10 +243,10 @@ const HelpCenter = () => {
       </section>
 
       {/* 4. BOTTOM DIRECT CHANNELS */}
-      <section className="bg-[#141414] border border-neutral-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
+      <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
         <div className="space-y-1">
-          <span className="text-[10px] font-black uppercase text-[#E50914] tracking-wider block">DIRECT CHANNELS</span>
-          <h3 className="text-lg font-black text-white italic">Still have an unresolved query?</h3>
+          <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-wider block">DIRECT CHANNELS</span>
+          <h3 className="text-lg font-semibold text-white">Still have an unresolved query?</h3>
           <p className="text-xs text-neutral-400 max-w-xl">
             Our platform grievance officers and support team are available 24/7 to resolve disputes, review audits, and guarantee resident safety.
           </p>
@@ -260,7 +260,7 @@ const HelpCenter = () => {
           </button>
           <a 
             href="mailto:care@nestify.com" 
-            className="bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
+            className="bg-[#0E1014] hover:bg-neutral-800 border border-white/[0.12] text-neutral-300 text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
           >
             <Mail className="w-4 h-4" /> CARE@NESTIFY.COM
           </a>

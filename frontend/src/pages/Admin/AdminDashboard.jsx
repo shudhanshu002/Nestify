@@ -418,16 +418,15 @@ const AdminDashboard = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 text-white space-y-6">
       
       {/* 1. MASTER COMMAND CONSOLE HERO BANNER */}
-      <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-red-600/10 rounded-full blur-[90px] pointer-events-none"></div>
+      <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
 
         <div className="relative z-10 space-y-4">
           <div>
-            <span className="bg-red-950/80 border border-red-600/50 text-[#E50914] text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 w-fit mb-2">
+            <span className="bg-red-950/80 border border-red-600/50 text-[#E50914] text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 w-fit mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] animate-pulse"></span>
               MASTER PLATFORM OVERSIGHT • ADMIN COMMAND CENTER
             </span>
-            <h1 className="text-3xl sm:text-4xl font-black text-white italic tracking-wide">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-wide">
               Admin Command Console
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400 mt-1 max-w-2xl">
@@ -490,7 +489,7 @@ const AdminDashboard = () => {
               type="button"
               onClick={fetchData}
               disabled={loading}
-              className="ml-auto bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white border border-neutral-800 p-2.5 rounded-xl transition cursor-pointer"
+              className="ml-auto bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 hover:text-white border border-white/[0.08] p-2.5 rounded-xl transition cursor-pointer"
               title="Refresh Console Data"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#E50914]" : ""}`} />
@@ -499,39 +498,39 @@ const AdminDashboard = () => {
 
           {/* 5 Platform KPI Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 pt-2">
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block tracking-wider">REGISTERED OWNERS</span>
-              <span className="text-2xl sm:text-3xl font-black text-white italic mt-1 block">{totalRegisteredOwners}</span>
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">REGISTERED OWNERS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-white mt-1 block">{totalRegisteredOwners}</span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-[#E50914] block tracking-wider">TOTAL PLATFORM PGS</span>
-              <span className="text-2xl sm:text-3xl font-black text-[#E50914] italic mt-1 block">{totalPlatformProperties}</span>
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-[#E50914] block tracking-wider">TOTAL PLATFORM PGS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-[#E50914] mt-1 block">{totalPlatformProperties}</span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-emerald-400 block tracking-wider">LIVE & VERIFIED PGS</span>
-              <span className="text-2xl sm:text-3xl font-black text-emerald-400 italic mt-1 block">{liveVerifiedProperties}</span>
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-emerald-400 block tracking-wider">LIVE & VERIFIED PGS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">{liveVerifiedProperties}</span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-amber-400 block tracking-wider">PENDING APPROVALS</span>
-              <span className="text-2xl sm:text-3xl font-black text-amber-400 italic mt-1 block">{pendingApprovalsCount}</span>
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-amber-400 block tracking-wider">PENDING APPROVALS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-amber-400 mt-1 block">{pendingApprovalsCount}</span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase font-bold text-amber-400 block tracking-wider">ACTIVE DEALS</span>
+                <span className="text-[11px] uppercase font-bold text-amber-400 block tracking-wider">ACTIVE DEALS</span>
                 <button 
                   type="button" 
                   onClick={() => setActiveTab('deals')}
-                  className="text-[9px] font-extrabold text-neutral-400 hover:text-white uppercase transition cursor-pointer"
+                  className="text-[11px] font-extrabold text-neutral-400 hover:text-white uppercase transition cursor-pointer"
                 >
                   VIEW ALL &gt;
                 </button>
               </div>
-              <span className="text-2xl sm:text-3xl font-black text-amber-400 italic mt-1 block">{activeDealsCount}</span>
-              <span className="text-[9px] text-neutral-500 block">
+              <span className="text-2xl sm:text-3xl font-bold text-amber-400 mt-1 block">{activeDealsCount}</span>
+              <span className="text-[11px] text-neutral-500 block">
                 {tokenDealsCount} Token • {commissionDealsCount} Comm
               </span>
             </div>
@@ -544,10 +543,10 @@ const AdminDashboard = () => {
         <button 
           type="button"
           onClick={() => setActiveTab('owners')} 
-          className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+          className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
             activeTab === 'owners' 
               ? 'btn-red-glow text-white shadow' 
-              : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+              : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
           }`}
         >
           <Building className="w-3.5 h-3.5" />
@@ -557,15 +556,15 @@ const AdminDashboard = () => {
         <button 
           type="button"
           onClick={() => setActiveTab('deals')} 
-          className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+          className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
             activeTab === 'deals' 
               ? 'btn-red-glow text-white shadow' 
-              : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+              : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
           }`}
         >
           <Handshake className="w-3.5 h-3.5" />
           <span>COMMERCIAL DEALS & AGREEMENTS</span>
-          <span className="bg-black/80 text-white text-[9px] px-1.5 py-0.2 rounded font-extrabold border border-white/20">
+          <span className="bg-black/80 text-white text-[11px] px-1.5 py-0.2 rounded font-extrabold border border-white/20">
             {activeDealsCount} ACTIVE
           </span>
         </button>
@@ -573,10 +572,10 @@ const AdminDashboard = () => {
         <button 
           type="button"
           onClick={() => setActiveTab('analytics')} 
-          className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+          className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
             activeTab === 'analytics' 
               ? 'btn-red-glow text-white shadow' 
-              : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+              : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
           }`}
         >
           <BarChart3 className="w-3.5 h-3.5" />
@@ -587,15 +586,15 @@ const AdminDashboard = () => {
           <button 
             type="button"
             onClick={() => setActiveTab('admins')} 
-            className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+            className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === 'admins' 
                 ? 'btn-red-glow text-white shadow' 
-                : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+                : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
             <span>STAFF & ADMINS</span>
-            <span className="bg-amber-500/20 text-amber-300 text-[9px] px-1.5 py-0.2 rounded font-extrabold border border-amber-500/30">
+            <span className="bg-amber-500/20 text-amber-300 text-[11px] px-1.5 py-0.2 rounded font-extrabold border border-amber-500/30">
               SUPERADMIN
             </span>
           </button>
@@ -606,7 +605,7 @@ const AdminDashboard = () => {
       {loading ? (
         <div className="py-24 flex flex-col items-center justify-center space-y-3">
           <RefreshCw className="animate-spin text-[#E50914]" size={40} />
-          <p className="text-[11px] font-black uppercase tracking-widest text-neutral-400">Loading Command Console Data...</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400">Loading Command Console Data...</p>
         </div>
       ) : activeTab === 'owners' ? (
         
@@ -615,7 +614,7 @@ const AdminDashboard = () => {
         -------------------------------------------------------------- */
         <div className="space-y-6">
           {/* Search & Filter Ribbon */}
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="relative w-full md:w-80">
               <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-3" />
               <input 
@@ -623,7 +622,7 @@ const AdminDashboard = () => {
                 placeholder="Search owners, PG title, tier, city..." 
                 value={ownerSearch}
                 onChange={e => setOwnerSearch(e.target.value)}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white outline-none focus:border-neutral-600 transition"
+                className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2 text-xs text-white outline-none focus:border-neutral-600 transition"
               />
             </div>
             <div className="flex items-center gap-1.5 overflow-x-auto text-[10px] font-extrabold w-full md:w-auto">
@@ -631,7 +630,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('ALL')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'ALL' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'ALL' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 ALL OWNERS ({owners.length})
@@ -640,7 +639,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('KYC_VERIFIED')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'KYC_VERIFIED' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'KYC_VERIFIED' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 KYC VERIFIED ({owners.filter(o => o.kycStatus === 'VERIFIED').length})
@@ -649,7 +648,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('DEAL_ACTIVE')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'DEAL_ACTIVE' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'DEAL_ACTIVE' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 DEAL ACTIVE ({activeDealsCount})
@@ -658,7 +657,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('DEAL_PENDING')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'DEAL_PENDING' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'DEAL_PENDING' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 DEAL PENDING ({owners.filter(o => o.deal?.status === 'PENDING_SELECTION').length})
@@ -667,7 +666,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('KYC_PENDING')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'KYC_PENDING' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'KYC_PENDING' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 KYC PENDING ({owners.filter(o => o.kycStatus === 'PENDING').length})
@@ -676,7 +675,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={() => setOwnerFilter('WITH_PGS')}
                 className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                  ownerFilter === 'WITH_PGS' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                  ownerFilter === 'WITH_PGS' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
                 }`}
               >
                 WITH LISTED PGS ({owners.filter(o => o.properties && o.properties.length > 0).length})
@@ -687,7 +686,7 @@ const AdminDashboard = () => {
           {/* Section Header & Expand/Collapse Toggle */}
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-black text-white italic">Owner Directory & Portfolios</h2>
+              <h2 className="text-xl font-semibold text-white">Owner Directory & Portfolios</h2>
               <p className="text-[10px] uppercase font-extrabold text-neutral-500 tracking-wider">
                 SHOWING {filteredOwners.length} OF {owners.length} REGISTERED OWNERS ACROSS PLATFORM
               </p>
@@ -714,9 +713,9 @@ const AdminDashboard = () => {
           {/* Owner Accordion Stream */}
           <div className="space-y-4">
             {filteredOwners.length === 0 ? (
-              <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-16 text-center space-y-3">
+              <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-16 text-center space-y-3">
                 <Users className="w-12 h-12 text-neutral-600 mx-auto" />
-                <h3 className="text-lg font-black text-white italic">No Owners Found</h3>
+                <h3 className="text-lg font-semibold text-white">No Owners Found</h3>
                 <p className="text-xs text-neutral-500">No registered landlords match your current search and filter criteria.</p>
               </div>
             ) : (
@@ -729,12 +728,12 @@ const AdminDashboard = () => {
                 return (
                   <div 
                     key={owner._id}
-                    className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-6 transition-all"
+                    className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-6 transition-all"
                   >
                     {/* Header Strip */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="relative w-11 h-11 rounded-2xl bg-[#E50914] text-white font-black text-base flex items-center justify-center shrink-0">
+                        <div className="relative w-11 h-11 rounded-2xl bg-[#E50914] text-white font-semibold text-base flex items-center justify-center shrink-0">
                           {initials}
                           {owner.kycStatus === 'VERIFIED' && (
                             <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#141414]" title="KYC Verified"></span>
@@ -742,10 +741,10 @@ const AdminDashboard = () => {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="text-base font-black text-white">
+                            <h4 className="text-base font-semibold text-white">
                               {owner.firstName} {owner.lastName || ''}
                             </h4>
-                            <span className="bg-neutral-800 text-neutral-300 text-[9px] font-black px-2 py-0.5 rounded uppercase">
+                            <span className="bg-neutral-800 text-neutral-300 text-[11px] font-semibold px-2 py-0.5 rounded uppercase">
                               {owner.role || 'OWNER'}
                             </span>
                           </div>
@@ -756,7 +755,7 @@ const AdminDashboard = () => {
                       {/* Stat Pills & Actions */}
                       <div className="flex flex-wrap items-center gap-3 self-end sm:self-auto text-xs">
                         <div>
-                          <span className="text-[9px] uppercase font-bold text-neutral-500 block">KYC STATUS</span>
+                          <span className="text-[11px] uppercase font-bold text-neutral-500 block">KYC STATUS</span>
                           <span className={`text-[10px] font-bold uppercase ${
                             owner.kycStatus === 'VERIFIED' ? 'text-emerald-400' :
                             owner.kycStatus === 'PENDING' ? 'text-amber-400' :
@@ -767,26 +766,26 @@ const AdminDashboard = () => {
                         </div>
 
                         <div>
-                          <span className="text-[9px] uppercase font-bold text-neutral-500 block">PLATFORM DEAL</span>
+                          <span className="text-[11px] uppercase font-bold text-neutral-500 block">PLATFORM DEAL</span>
                           {owner.deal?.status === 'ACTIVE' ? (
-                            <span className="bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-[9px] font-black px-2 py-0.5 rounded flex items-center gap-1">
+                            <span className="bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-[11px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
                               <Check className="w-2.5 h-2.5" />
                               {owner.deal.dealType === 'ANNUAL_TOKEN' ? '0% TOKEN' : `${owner.deal.commissionRate || 6}% COMM/BK`}
                             </span>
                           ) : owner.kycStatus !== 'VERIFIED' ? (
-                            <span className="bg-neutral-900 border border-amber-900/50 text-amber-400 text-[9px] font-black px-2 py-0.5 rounded flex items-center gap-1">
+                            <span className="bg-[#0E1014] border border-amber-900/50 text-amber-400 text-[11px] font-semibold px-2 py-0.5 rounded flex items-center gap-1">
                               <Lock className="w-2.5 h-2.5" /> KYC REQ
                             </span>
                           ) : (
-                            <span className="bg-neutral-900 border border-neutral-700 text-neutral-400 text-[9px] font-black px-2 py-0.5 rounded">
+                            <span className="bg-[#0E1014] border border-white/[0.12] text-neutral-400 text-[11px] font-semibold px-2 py-0.5 rounded">
                               PENDING SIGN
                             </span>
                           )}
                         </div>
 
                         <div>
-                          <span className="text-[9px] uppercase font-bold text-neutral-500 block">PORTFOLIO</span>
-                          <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-[9px] font-black px-2 py-0.5 rounded">
+                          <span className="text-[11px] uppercase font-bold text-neutral-500 block">PORTFOLIO</span>
+                          <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-[11px] font-semibold px-2 py-0.5 rounded">
                             {ownerProps.length} PG{ownerProps.length === 1 ? '' : 'S'} ({liveCount} LIVE)
                           </span>
                         </div>
@@ -795,7 +794,7 @@ const AdminDashboard = () => {
                           <button 
                             type="button"
                             onClick={() => setAdjustingDealOwner(owner)}
-                            className="p-2 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition cursor-pointer"
+                            className="p-2 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08] transition cursor-pointer"
                             title="Manage Commercial Deal"
                           >
                             <Shield className="w-3.5 h-3.5" />
@@ -804,7 +803,7 @@ const AdminDashboard = () => {
                           <button 
                             type="button"
                             onClick={() => handleDirectChat(owner._id, `${owner.firstName} ${owner.lastName || ''}`)}
-                            className="p-2 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition cursor-pointer"
+                            className="p-2 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08] transition cursor-pointer"
                             title="Direct Concierge Chat"
                           >
                             <MessageSquare className="w-3.5 h-3.5" />
@@ -813,7 +812,7 @@ const AdminDashboard = () => {
                           <button 
                             type="button"
                             onClick={() => toggleOwnerExpand(owner._id)}
-                            className="p-2 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition cursor-pointer"
+                            className="p-2 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08] transition cursor-pointer"
                             title={isExpanded ? "Collapse Portfolio" : "Expand Portfolio"}
                           >
                             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -824,19 +823,19 @@ const AdminDashboard = () => {
 
                     {/* EXPANDED ACCORDION VIEW */}
                     {isExpanded && (
-                      <div className="pt-4 border-t border-neutral-800 space-y-6 animate-in fade-in duration-200">
+                      <div className="pt-4 border-t border-white/[0.08] space-y-6 animate-in fade-in duration-200">
                         
                         {/* 1. Commercial Partnership Agreement Box */}
-                        <div className="bg-black/50 border border-neutral-800 rounded-2xl p-5 space-y-4">
+                        <div className="bg-black/50 border border-white/[0.08] rounded-2xl p-5 space-y-4">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5">
                               <Shield className="w-5 h-5 text-[#E50914]" />
                               <div>
                                 <div className="flex items-center gap-2">
-                                  <h4 className="text-xs font-black uppercase text-white tracking-wide">
+                                  <h4 className="text-xs font-semibold uppercase text-white tracking-wide">
                                     COMMERCIAL PARTNERSHIP AGREEMENT
                                   </h4>
-                                  <span className={`text-[9px] font-black uppercase px-2 py-0.2 rounded ${
+                                  <span className={`text-[11px] font-semibold uppercase px-2 py-0.2 rounded ${
                                     owner.deal?.status === 'ACTIVE' 
                                       ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' 
                                       : 'bg-neutral-800 text-neutral-400'
@@ -854,7 +853,7 @@ const AdminDashboard = () => {
                               <button 
                                 type="button"
                                 onClick={() => setSelectedCertificateOwner(owner)}
-                                className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700 text-[10px] font-black uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
+                                className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] text-[10px] font-semibold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                               >
                                 <FileText className="w-3 h-3" /> VIEW CERTIFICATE
                               </button>
@@ -862,7 +861,7 @@ const AdminDashboard = () => {
                               <button 
                                 type="button"
                                 onClick={() => setAdjustingDealOwner(owner)}
-                                className="btn-red-glow text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-lg shadow transition cursor-pointer"
+                                className="btn-red-glow text-white text-[10px] font-semibold uppercase px-3 py-1.5 rounded-lg shadow transition cursor-pointer"
                               >
                                 ADJUST TERMS
                               </button>
@@ -871,44 +870,44 @@ const AdminDashboard = () => {
 
                           {/* 4 Agreement Terms Blocks */}
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3">
-                              <span className="text-[9px] uppercase font-bold text-neutral-500 block">AGREED PLAN</span>
-                              <span className="text-xs font-black text-white block mt-0.5">
+                            <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3">
+                              <span className="text-[11px] uppercase font-bold text-neutral-500 block">AGREED PLAN</span>
+                              <span className="text-xs font-semibold text-white block mt-0.5">
                                 {owner.deal?.dealType === 'ANNUAL_TOKEN' ? 'Annual Token Plan' : 'Pay-As-You-Earn'}
                               </span>
-                              <span className="text-[9px] text-neutral-500">
+                              <span className="text-[11px] text-neutral-500">
                                 {owner.deal?.dealType === 'ANNUAL_TOKEN' ? '₹9,999/yr fixed' : '6% Platform Cut'}
                               </span>
                             </div>
 
-                            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3">
-                              <span className="text-[9px] uppercase font-bold text-neutral-500 block">BOOKING COMMISSION</span>
-                              <span className="text-xs font-black text-emerald-400 block mt-0.5">
+                            <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3">
+                              <span className="text-[11px] uppercase font-bold text-neutral-500 block">BOOKING COMMISSION</span>
+                              <span className="text-xs font-semibold text-emerald-400 block mt-0.5">
                                 {owner.deal?.dealType === 'ANNUAL_TOKEN' ? '0% Commission' : `${owner.deal?.commissionRate || 6}% Per Booking`}
                               </span>
-                              <span className="text-[9px] text-neutral-500">
+                              <span className="text-[11px] text-neutral-500">
                                 {owner.deal?.dealType === 'ANNUAL_TOKEN' ? 'Zero deduction' : 'Escrow deduction'}
                               </span>
                             </div>
 
-                            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3">
-                              <span className="text-[9px] uppercase font-bold text-neutral-500 block">AGREEMENT REFERENCE</span>
-                              <span className="text-xs font-black text-white block mt-0.5 truncate font-mono">
+                            <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3">
+                              <span className="text-[11px] uppercase font-bold text-neutral-500 block">AGREEMENT REFERENCE</span>
+                              <span className="text-xs font-semibold text-white block mt-0.5 truncate font-mono">
                                 {owner.deal?.agreementReference || 'Not Executed Yet'}
                               </span>
-                              <span className="text-[9px] text-neutral-500 truncate block">
+                              <span className="text-[11px] text-neutral-500 truncate block">
                                 Signatory: {owner.deal?.signatureName || `${owner.firstName} ${owner.lastName || ''}`}
                               </span>
                             </div>
 
-                            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3">
-                              <span className="text-[9px] uppercase font-bold text-neutral-500 block">AGREEMENT VALIDITY</span>
-                              <span className="text-xs font-black text-white block mt-0.5">
+                            <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3">
+                              <span className="text-[11px] uppercase font-bold text-neutral-500 block">AGREEMENT VALIDITY</span>
+                              <span className="text-xs font-semibold text-white block mt-0.5">
                                 {owner.deal?.validUntil 
                                   ? new Date(owner.deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                                   : '365 Days upon signing'}
                               </span>
-                              <span className="text-[9px] text-neutral-500">
+                              <span className="text-[11px] text-neutral-500">
                                 {owner.deal?.status === 'ACTIVE' ? 'Active & Enforced' : 'Pending Activation'}
                               </span>
                             </div>
@@ -917,12 +916,12 @@ const AdminDashboard = () => {
 
                         {/* 2. Properties Listed by Owner */}
                         <div className="space-y-3">
-                          <span className="text-[10px] font-black uppercase text-neutral-400 tracking-wider block">
+                          <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                             PROPERTIES LISTED BY {owner.firstName.toUpperCase()} ({ownerProps.length})
                           </span>
 
                           {ownerProps.length === 0 ? (
-                            <div className="bg-black/40 border border-neutral-800/80 rounded-2xl p-6 text-center text-neutral-500 text-xs">
+                            <div className="bg-black/40 border border-white/[0.08]/80 rounded-2xl p-6 text-center text-neutral-500 text-xs">
                               No properties listed by this owner yet.
                             </div>
                           ) : (
@@ -936,10 +935,10 @@ const AdminDashboard = () => {
                                 return (
                                   <div 
                                     key={prop._id}
-                                    className="bg-black/60 border border-neutral-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                                    className="bg-black/60 border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
                                   >
                                     <div className="flex items-start gap-4">
-                                      <div className="w-16 h-16 rounded-xl bg-neutral-900 border border-neutral-800 overflow-hidden flex items-center justify-center text-neutral-500 font-black text-xs text-center shrink-0">
+                                      <div className="w-16 h-16 rounded-xl bg-[#0E1014] border border-white/[0.08] overflow-hidden flex items-center justify-center text-neutral-500 font-semibold text-xs text-center shrink-0">
                                         {prop.images?.[0] ? (
                                           <img src={prop.images[0]} alt={prop.title} className="w-full h-full object-cover" />
                                         ) : (
@@ -949,13 +948,13 @@ const AdminDashboard = () => {
 
                                       <div className="space-y-1.5">
                                         <div className="flex flex-wrap items-center gap-2">
-                                          <span className="bg-neutral-800 text-neutral-300 text-[9px] font-black px-1.5 py-0.2 rounded uppercase">
+                                          <span className="bg-neutral-800 text-neutral-300 text-[11px] font-semibold px-1.5 py-0.2 rounded uppercase">
                                             {prop.category || 'PG'}
                                           </span>
-                                          <span className="bg-red-950 text-[#E50914] text-[9px] font-black px-1.5 py-0.2 rounded uppercase">
+                                          <span className="bg-red-950 text-[#E50914] text-[11px] font-semibold px-1.5 py-0.2 rounded uppercase">
                                             {prop.tier || 'FLAGSHIP'}
                                           </span>
-                                          <span className={`text-[9px] font-black px-2 py-0.2 rounded uppercase ${
+                                          <span className={`text-[11px] font-semibold px-2 py-0.2 rounded uppercase ${
                                             prop.verificationStatus === 'VERIFIED'
                                               ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                                               : prop.verificationStatus === 'REJECTED'
@@ -966,7 +965,7 @@ const AdminDashboard = () => {
                                           </span>
                                         </div>
 
-                                        <h4 className="text-sm font-black text-white">{prop.title}</h4>
+                                        <h4 className="text-sm font-semibold text-white">{prop.title}</h4>
                                         <p className="text-xs text-neutral-400 flex items-center gap-1">
                                           <span className="text-[#E50914]">📍</span> {prop.location?.address ? `${prop.location.address}, ` : ''}{prop.location?.city || 'Location Pending'}
                                         </p>
@@ -978,8 +977,8 @@ const AdminDashboard = () => {
                                         </p>
 
                                         {/* Configured Rooms & Inventory */}
-                                        <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-2.5 text-[11px] mt-2">
-                                          <span className="text-[9px] font-black uppercase text-[#E50914] block">
+                                        <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-2.5 text-[11px] mt-2">
+                                          <span className="text-[11px] font-semibold uppercase text-[#E50914] block">
                                             CONFIGURED ROOMS & INVENTORY ({rooms.length})
                                           </span>
                                           {rooms.length === 0 ? (
@@ -1005,7 +1004,7 @@ const AdminDashboard = () => {
                                         <select
                                           value={prop.tier || 'FLAGSHIP'}
                                           onChange={e => handleUpdatePropertyTier(prop._id, e.target.value)}
-                                          className="bg-neutral-900 border border-neutral-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg outline-none cursor-pointer"
+                                          className="bg-[#0E1014] border border-white/[0.08] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg outline-none cursor-pointer"
                                         >
                                           <option value="FLAGSHIP">⭐ Flagship</option>
                                           <option value="LUXURY">💎 Luxury</option>
@@ -1016,7 +1015,7 @@ const AdminDashboard = () => {
 
                                       <Link
                                         to={`/property/${prop._id}`}
-                                        className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700 text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition"
+                                        className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition"
                                       >
                                         VIEW <ExternalLink className="w-3 h-3" />
                                       </Link>
@@ -1026,7 +1025,7 @@ const AdminDashboard = () => {
                                           type="button"
                                           disabled={actionLoadingId === prop._id}
                                           onClick={() => handleApproveProperty(prop._id, prop.title)}
-                                          className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase px-3.5 py-1.5 rounded-lg shadow flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                          className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold uppercase px-3.5 py-1.5 rounded-lg shadow flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
                                         >
                                           <Check className="w-3 h-3 stroke-[3]" /> APPROVE
                                         </button>
@@ -1040,7 +1039,7 @@ const AdminDashboard = () => {
                                             setRejectingProperty(prop);
                                             setRejectReason('');
                                           }}
-                                          className="bg-red-950/80 hover:bg-red-900 text-[#E50914] border border-[#E50914]/40 text-xs font-black uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                          className="bg-red-950/80 hover:bg-red-900 text-[#E50914] border border-[#E50914]/40 text-xs font-semibold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
                                         >
                                           <X className="w-3 h-3 stroke-[3]" /> REJECT
                                         </button>
@@ -1067,9 +1066,9 @@ const AdminDashboard = () => {
            TAB 2: COMMERCIAL DEALS & AGREEMENTS OVERVIEW
         -------------------------------------------------------------- */
         <div className="space-y-6">
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-black text-white italic">Commercial Deals & Agreements</h2>
+              <h2 className="text-xl font-semibold text-white">Commercial Deals & Agreements</h2>
               <p className="text-[10px] uppercase font-extrabold text-neutral-500 tracking-wider">
                 MONETIZATION PORTFOLIO & REVENUE SHARE CONTRACTS
               </p>
@@ -1082,15 +1081,15 @@ const AdminDashboard = () => {
                 placeholder="Search deals by owner, reference, or plan..." 
                 value={dealSearch}
                 onChange={e => setDealSearch(e.target.value)}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white outline-none focus:border-neutral-600 transition"
+                className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2 text-xs text-white outline-none focus:border-neutral-600 transition"
               />
             </div>
           </div>
 
           {/* Deals Table */}
-          <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-x-auto">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="text-[10px] uppercase font-black text-neutral-500 border-b border-neutral-800">
+              <thead className="text-[10px] uppercase font-semibold text-neutral-500 border-b border-white/[0.08]">
                 <tr>
                   <th className="py-3 px-3">LANDLORD / OWNER</th>
                   <th className="py-3 px-3">KYC STATUS</th>
@@ -1106,10 +1105,10 @@ const AdminDashboard = () => {
                 {dealsOwners.map(owner => {
                   const deal = owner.deal || {};
                   return (
-                    <tr key={owner._id} className="hover:bg-neutral-900/50 transition">
+                    <tr key={owner._id} className="hover:bg-[#0E1014]/50 transition">
                       <td className="py-3.5 px-3">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-[#E50914] text-white font-black text-xs flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-xl bg-[#E50914] text-white font-semibold text-xs flex items-center justify-center shrink-0">
                             {owner.firstName?.[0] || 'O'}
                           </div>
                           <div>
@@ -1120,7 +1119,7 @@ const AdminDashboard = () => {
                       </td>
 
                       <td className="py-3.5 px-3">
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                        <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded ${
                           owner.kycStatus === 'VERIFIED' ? 'bg-emerald-950 text-emerald-400' :
                           owner.kycStatus === 'PENDING' ? 'bg-amber-950 text-amber-400' : 'bg-neutral-800 text-neutral-400'
                         }`}>
@@ -1138,7 +1137,7 @@ const AdminDashboard = () => {
                       </td>
 
                       <td className="py-3.5 px-3">
-                        <span className="font-black text-amber-400 block">
+                        <span className="font-semibold text-amber-400 block">
                           {deal.dealType === 'ANNUAL_TOKEN' ? `₹${deal.annualTokenAmount || 9999}/yr` : `${deal.commissionRate || 6}%`}
                         </span>
                         <span className="text-[10px] text-neutral-500">
@@ -1162,7 +1161,7 @@ const AdminDashboard = () => {
                       </td>
 
                       <td className="py-3.5 px-3">
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                        <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded ${
                           deal.status === 'ACTIVE' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40' :
                           deal.status === 'PENDING_SELECTION' ? 'bg-blue-950 text-blue-400 border border-blue-500/40' :
                           'bg-neutral-800 text-neutral-400'
@@ -1176,7 +1175,7 @@ const AdminDashboard = () => {
                           <button 
                             type="button"
                             onClick={() => setSelectedCertificateOwner(owner)}
-                            className="p-1.5 rounded-lg bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 transition cursor-pointer"
+                            className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-300 hover:text-white border border-white/[0.08] transition cursor-pointer"
                             title="View Agreement Certificate"
                           >
                             <FileText className="w-3.5 h-3.5" />
@@ -1184,7 +1183,7 @@ const AdminDashboard = () => {
                           <button 
                             type="button"
                             onClick={() => setAdjustingDealOwner(owner)}
-                            className="bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-[10px] font-black uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                            className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-200 border border-white/[0.12] text-[10px] font-semibold uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer"
                           >
                             ADJUST
                           </button>
@@ -1205,52 +1204,52 @@ const AdminDashboard = () => {
         <div className="space-y-6">
           {/* 6 Telemetry Stat Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block tracking-wider">GROSS REVENUE</span>
-              <span className="text-xl font-black text-emerald-400 italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">GROSS REVENUE</span>
+              <span className="text-xl font-semibold text-emerald-400 mt-0.5 block">
                 ₹{(overview.paidVolume || 0).toLocaleString()}
               </span>
-              <span className="text-[9px] text-neutral-500">From Paid Tokens</span>
+              <span className="text-[11px] text-neutral-500">From Paid Tokens</span>
             </div>
 
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL BOOKINGS</span>
-              <span className="text-xl font-black text-white italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL BOOKINGS</span>
+              <span className="text-xl font-semibold text-white mt-0.5 block">
                 {overview.totalBookings || 0}
               </span>
-              <span className="text-[9px] text-emerald-400">{overview.confirmedBookingsCount || 0} Confirmed</span>
+              <span className="text-[11px] text-emerald-400">{overview.confirmedBookingsCount || 0} Confirmed</span>
             </div>
 
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-[#E50914] block tracking-wider">ACTIVE STAYS</span>
-              <span className="text-xl font-black text-[#E50914] italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-[#E50914] block tracking-wider">ACTIVE STAYS</span>
+              <span className="text-xl font-semibold text-[#E50914] mt-0.5 block">
                 {overview.activeCheckedIn || 0}
               </span>
-              <span className="text-[9px] text-neutral-500">Checked-In Tenants</span>
+              <span className="text-[11px] text-neutral-500">Checked-In Tenants</span>
             </div>
 
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block tracking-wider">LANDLORDS</span>
-              <span className="text-xl font-black text-white italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">LANDLORDS</span>
+              <span className="text-xl font-semibold text-white mt-0.5 block">
                 {totalRegisteredOwners}
               </span>
-              <span className="text-[9px] text-neutral-500">{liveVerifiedProperties} Verified PGs</span>
+              <span className="text-[11px] text-neutral-500">{liveVerifiedProperties} Verified PGs</span>
             </div>
 
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-amber-400 block tracking-wider">KYC BACKLOG</span>
-              <span className="text-xl font-black text-amber-400 italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-amber-400 block tracking-wider">KYC BACKLOG</span>
+              <span className="text-xl font-semibold text-amber-400 mt-0.5 block">
                 {pendingApprovalsCount}
               </span>
-              <span className="text-[9px] text-neutral-500">Pending Approvals</span>
+              <span className="text-[11px] text-neutral-500">Pending Approvals</span>
             </div>
 
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-[#E50914] block tracking-wider">SLA BREACHES</span>
-              <span className="text-xl font-black text-[#E50914] italic mt-0.5 block">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-[#E50914] block tracking-wider">SLA BREACHES</span>
+              <span className="text-xl font-semibold text-[#E50914] mt-0.5 block">
                 {maintenanceStats.slaBreached || 0}
               </span>
-              <span className="text-[9px] text-neutral-500">{maintenanceStats.open || 0} Open Tickets</span>
+              <span className="text-[11px] text-neutral-500">{maintenanceStats.open || 0} Open Tickets</span>
             </div>
           </div>
 
@@ -1260,10 +1259,10 @@ const AdminDashboard = () => {
               <button 
                 type="button"
                 onClick={() => setAnalyticsSubtab('sla')} 
-                className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+                className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
                   analyticsSubtab === 'sla' 
                     ? 'btn-red-glow text-white shadow' 
-                    : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+                    : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
                 }`}
               >
                 <AlertCircle className="w-3.5 h-3.5" />
@@ -1273,10 +1272,10 @@ const AdminDashboard = () => {
               <button 
                 type="button"
                 onClick={() => setAnalyticsSubtab('recent')} 
-                className={`text-xs font-black uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
+                className={`text-xs font-semibold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer ${
                   analyticsSubtab === 'recent' 
                     ? 'btn-red-glow text-white shadow' 
-                    : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-white'
+                    : 'bg-[#0E1014] text-neutral-400 border border-white/[0.08] hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -1291,7 +1290,7 @@ const AdminDashboard = () => {
                 placeholder={analyticsSubtab === 'sla' ? 'Search ticket, issue, PG, tenant...' : 'Search bookings by tenant, PG...'} 
                 value={analyticsSearch}
                 onChange={e => setAnalyticsSearch(e.target.value)}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white outline-none focus:border-neutral-600"
+                className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl pl-9 pr-3 py-2 text-xs text-white outline-none focus:border-neutral-600"
               />
             </div>
           </div>
@@ -1299,12 +1298,12 @@ const AdminDashboard = () => {
           {/* Analytics Subtab 1: SLA Incidents */}
           {analyticsSubtab === 'sla' ? (
             <div className="space-y-4">
-              <div className="flex items-center gap-1.5 overflow-x-auto text-[10px] font-black">
+              <div className="flex items-center gap-1.5 overflow-x-auto text-[10px] font-semibold">
                 <button 
                   type="button"
                   onClick={() => setTicketFilter('ALL')}
                   className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                    ticketFilter === 'ALL' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400'
+                    ticketFilter === 'ALL' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400'
                   }`}
                 >
                   ALL INCIDENTS ({tickets.length})
@@ -1313,7 +1312,7 @@ const AdminDashboard = () => {
                   type="button"
                   onClick={() => setTicketFilter('BREACHED')}
                   className={`px-3 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1 ${
-                    ticketFilter === 'BREACHED' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-amber-400'
+                    ticketFilter === 'BREACHED' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-amber-400'
                   }`}
                 >
                   <AlertTriangle className="w-3 h-3" />
@@ -1323,7 +1322,7 @@ const AdminDashboard = () => {
                   type="button"
                   onClick={() => setTicketFilter('OPEN')}
                   className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                    ticketFilter === 'OPEN' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400'
+                    ticketFilter === 'OPEN' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400'
                   }`}
                 >
                   OPEN ({maintenanceStats.open || 0})
@@ -1332,16 +1331,16 @@ const AdminDashboard = () => {
                   type="button"
                   onClick={() => setTicketFilter('RESOLVED')}
                   className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
-                    ticketFilter === 'RESOLVED' ? 'bg-[#E50914] text-white shadow' : 'bg-neutral-900 border border-neutral-800 text-neutral-400'
+                    ticketFilter === 'RESOLVED' ? 'bg-[#E50914] text-white shadow' : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400'
                   }`}
                 >
                   RESOLVED ({maintenanceStats.resolved || 0})
                 </button>
               </div>
 
-              <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-x-auto">
+              <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="text-[10px] uppercase font-black text-neutral-500 border-b border-neutral-800">
+                  <thead className="text-[10px] uppercase font-semibold text-neutral-500 border-b border-white/[0.08]">
                     <tr>
                       <th className="py-2.5 px-3">TENANT</th>
                       <th className="py-2.5 px-3">PG & LANDLORD</th>
@@ -1357,10 +1356,10 @@ const AdminDashboard = () => {
                       const isBreached = hours > 24 && inc.status !== 'RESOLVED';
 
                       return (
-                        <tr key={inc._id} className="hover:bg-neutral-900/50 transition">
+                        <tr key={inc._id} className="hover:bg-[#0E1014]/50 transition">
                           <td className="py-3 px-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-7 h-7 rounded-lg bg-[#E50914] text-white font-black text-[10px] flex items-center justify-center shrink-0">
+                              <div className="w-7 h-7 rounded-lg bg-[#E50914] text-white font-semibold text-[10px] flex items-center justify-center shrink-0">
                                 {inc.tenant?.firstName?.[0] || 'T'}
                               </div>
                               <div>
@@ -1378,10 +1377,10 @@ const AdminDashboard = () => {
                           </td>
 
                           <td className="py-3 px-3">
-                            <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                            <span className="bg-red-950/80 border border-[#E50914]/40 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                               {inc.issueType || 'OTHER'}
                             </span>
-                            <span className="text-xs text-neutral-300 block mt-0.5 italic truncate max-w-xs">
+                            <span className="text-xs text-neutral-300 block mt-0.5 truncate max-w-xs">
                               "{inc.description}"
                             </span>
                           </td>
@@ -1391,16 +1390,16 @@ const AdminDashboard = () => {
                               <Clock className="w-3 h-3 text-neutral-500" /> {hours} Hours
                             </span>
                             {isBreached ? (
-                              <span className="bg-red-950 text-[#E50914] text-[8px] font-black uppercase px-1.5 py-0.2 rounded block w-fit mt-0.5">
+                              <span className="bg-red-950 text-[#E50914] text-[11px] font-semibold uppercase px-1.5 py-0.2 rounded block w-fit mt-0.5">
                                 SLA BREACHED
                               </span>
                             ) : (
-                              <span className="text-[9px] text-emerald-400 font-bold">Within Target SLA</span>
+                              <span className="text-[11px] text-emerald-400 font-bold">Within Target SLA</span>
                             )}
                           </td>
 
                           <td className="py-3 px-3">
-                            <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                            <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded ${
                               inc.status === 'OPEN' ? 'bg-amber-950 text-amber-400 border border-amber-500/40' :
                               inc.status === 'IN_PROGRESS' ? 'bg-blue-950 text-blue-400 border border-blue-500/40' :
                               'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
@@ -1414,7 +1413,7 @@ const AdminDashboard = () => {
                               <button 
                                 type="button"
                                 onClick={() => handleDirectChat(inc.tenant?._id, inc.tenant?.firstName)}
-                                className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08] transition cursor-pointer"
                                 title="Chat with Tenant"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" />
@@ -1425,7 +1424,7 @@ const AdminDashboard = () => {
                                   <button 
                                     type="button"
                                     onClick={() => handleEscalateToOwner(inc._id)}
-                                    className="bg-red-950/80 hover:bg-red-900 text-[#E50914] border border-[#E50914]/40 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer"
+                                    className="bg-red-950/80 hover:bg-red-900 text-[#E50914] border border-[#E50914]/40 text-[10px] font-semibold uppercase px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer"
                                   >
                                     <AlertTriangle className="w-3 h-3" /> ESCALATE
                                   </button>
@@ -1436,7 +1435,7 @@ const AdminDashboard = () => {
                                       setResolvingTicket(inc);
                                       setResolutionNote('');
                                     }}
-                                    className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-lg shadow flex items-center gap-1 transition cursor-pointer"
+                                    className="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold uppercase px-2.5 py-1 rounded-lg shadow flex items-center gap-1 transition cursor-pointer"
                                   >
                                     <Check className="w-3 h-3 stroke-[3]" /> RESOLVE
                                   </button>
@@ -1453,16 +1452,16 @@ const AdminDashboard = () => {
             </div>
           ) : (
             /* Analytics Subtab 2: Recent Bookings */
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <span className="text-[10px] font-black uppercase text-neutral-400 tracking-wider">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider">
                   RECENT PLATFORM BOOKING TRANSACTIONS ({filteredBookings.length})
                 </span>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="text-[10px] uppercase font-black text-neutral-500 border-b border-neutral-800">
+                  <thead className="text-[10px] uppercase font-semibold text-neutral-500 border-b border-white/[0.08]">
                     <tr>
                       <th className="py-2.5 px-3">TENANT</th>
                       <th className="py-2.5 px-3">PG LISTING</th>
@@ -1475,10 +1474,10 @@ const AdminDashboard = () => {
                   </thead>
                   <tbody className="divide-y divide-neutral-900">
                     {filteredBookings.map(b => (
-                      <tr key={b._id} className="hover:bg-neutral-900/50 transition">
+                      <tr key={b._id} className="hover:bg-[#0E1014]/50 transition">
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-[#E50914] text-white font-black text-[10px] flex items-center justify-center shrink-0">
+                            <div className="w-7 h-7 rounded-lg bg-[#E50914] text-white font-semibold text-[10px] flex items-center justify-center shrink-0">
                               {b.tenant?.firstName?.[0] || 'T'}
                             </div>
                             <div>
@@ -1502,18 +1501,18 @@ const AdminDashboard = () => {
                           {b.endDate ? new Date(b.endDate).toLocaleDateString('en-IN') : '—'}
                         </td>
 
-                        <td className="py-3 px-3 font-black text-white italic">
+                        <td className="py-3 px-3 font-semibold text-white">
                           ₹{(b.totalAmount || 0).toLocaleString()}
                         </td>
 
                         <td className="py-3 px-3">
-                          <span className="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[9px] font-black px-2 py-0.5 rounded uppercase">
+                          <span className="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[11px] font-semibold px-2 py-0.5 rounded uppercase">
                             {b.paymentStatus || 'PAID'}
                           </span>
                         </td>
 
                         <td className="py-3 px-3 text-right">
-                          <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                          <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded ${
                             b.status === 'COMPLETED' ? 'bg-neutral-800 text-neutral-400' :
                             b.status === 'CHECKED_IN' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40' :
                             'bg-blue-950 text-blue-400 border border-blue-500/40'
@@ -1535,15 +1534,15 @@ const AdminDashboard = () => {
         -------------------------------------------------------------- */
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Header Action Ribbon */}
-          <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider">
+                <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full tracking-wider">
                   SUPERADMIN CONSOLE
                 </span>
                 <span className="text-neutral-500 text-xs font-bold">• Full RBAC Governance</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white italic tracking-wide">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">
                 Staff & Administrators Matrix
               </h2>
               <p className="text-xs text-neutral-400 max-w-2xl leading-relaxed">
@@ -1554,7 +1553,7 @@ const AdminDashboard = () => {
             <button
               type="button"
               onClick={() => setIsAddAdminModalOpen(true)}
-              className="btn-netflix px-6 py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow cursor-pointer whitespace-nowrap self-stretch md:self-auto justify-center"
+              className="btn-executive px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 shadow cursor-pointer whitespace-nowrap self-stretch md:self-auto justify-center"
             >
               <UserPlus className="w-4 h-4" />
               <span>+ Allot Administrator</span>
@@ -1563,35 +1562,35 @@ const AdminDashboard = () => {
 
           {/* 4 Admin Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL ADMINISTRATORS</span>
-              <span className="text-2xl sm:text-3xl font-black text-white italic mt-1 block">{admins.length}</span>
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL ADMINISTRATORS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-white mt-1 block">{admins.length}</span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-amber-400 block tracking-wider">MAJOR ADMINS (SUPREME)</span>
-              <span className="text-2xl sm:text-3xl font-black text-amber-400 italic mt-1 block">
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-amber-400 block tracking-wider">MAJOR ADMINS (SUPREME)</span>
+              <span className="text-2xl sm:text-3xl font-bold text-amber-400 mt-1 block">
                 {admins.filter(a => a.isSuperAdmin).length}
               </span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-emerald-400 block tracking-wider">ACTIVE STAFF</span>
-              <span className="text-2xl sm:text-3xl font-black text-emerald-400 italic mt-1 block">
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-emerald-400 block tracking-wider">ACTIVE STAFF</span>
+              <span className="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">
                 {admins.filter(a => !a.adminSuspended).length}
               </span>
             </div>
 
-            <div className="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4">
-              <span className="text-[9px] uppercase font-bold text-[#E50914] block tracking-wider">SUSPENDED / CLOSED</span>
-              <span className="text-2xl sm:text-3xl font-black text-[#E50914] italic mt-1 block">
+            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-[#E50914] block tracking-wider">SUSPENDED / CLOSED</span>
+              <span className="text-2xl sm:text-3xl font-bold text-[#E50914] mt-1 block">
                 {admins.filter(a => a.adminSuspended).length}
               </span>
             </div>
           </div>
 
           {/* Search & Filter Ribbon */}
-          <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="relative w-full md:w-96">
               <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -1599,7 +1598,7 @@ const AdminDashboard = () => {
                 value={adminSearch}
                 onChange={e => setAdminSearch(e.target.value)}
                 placeholder="Search administrator by name or email..."
-                className="w-full bg-neutral-900 pl-10 pr-4 py-2.5 rounded-xl text-xs text-white placeholder-neutral-500 border border-neutral-800 outline-none focus:border-[#E50914]"
+                className="w-full bg-[#0E1014] pl-10 pr-4 py-2.5 rounded-xl text-xs text-white placeholder-neutral-500 border border-white/[0.08] outline-none focus:border-[#E50914]"
               />
             </div>
 
@@ -1609,10 +1608,10 @@ const AdminDashboard = () => {
                   key={status}
                   type="button"
                   onClick={() => setAdminStatusFilter(status)}
-                  className={`text-[10px] font-black uppercase px-3 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${
+                  className={`text-[10px] font-semibold uppercase px-3 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${
                     adminStatusFilter === status
                       ? 'bg-[#E50914] text-white border-[#E50914]'
-                      : 'bg-neutral-900 text-neutral-400 border-neutral-800 hover:text-white'
+                      : 'bg-[#0E1014] text-neutral-400 border-white/[0.08] hover:text-white'
                   }`}
                 >
                   {status}
@@ -1623,7 +1622,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={fetchAdmins}
                 disabled={adminsLoading}
-                className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white transition cursor-pointer"
+                className="p-2 rounded-lg bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white transition cursor-pointer"
                 title="Refresh Admin Roster"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${adminsLoading ? 'animate-spin text-[#E50914]' : ''}`} />
@@ -1632,7 +1631,7 @@ const AdminDashboard = () => {
           </div>
 
           {/* Administrators Table */}
-          <div className="bg-[#141414] border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl">
             {adminsLoading && admins.length === 0 ? (
               <div className="py-20 flex flex-col items-center justify-center space-y-2">
                 <RefreshCw className="animate-spin text-[#E50914]" size={32} />
@@ -1641,13 +1640,13 @@ const AdminDashboard = () => {
             ) : filteredAdmins.length === 0 ? (
               <div className="py-16 text-center space-y-2">
                 <ShieldAlert className="w-8 h-8 text-neutral-600 mx-auto" />
-                <p className="text-sm font-black text-white">No Administrators Found</p>
+                <p className="text-sm font-semibold text-white">No Administrators Found</p>
                 <p className="text-xs text-neutral-500">Try adjusting your search or status filter.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#181818] border-b border-neutral-800 text-[10px] uppercase font-black tracking-wider text-neutral-400">
+                  <thead className="bg-[#15181E] border-b border-white/[0.08] text-[10px] uppercase font-semibold tracking-wider text-neutral-400">
                     <tr>
                       <th className="py-3.5 px-4">Administrator</th>
                       <th className="py-3.5 px-4">Role & Authority</th>
@@ -1665,21 +1664,21 @@ const AdminDashboard = () => {
                       const isActionBusy = adminActionLoadingId === admin._id;
 
                       return (
-                        <tr key={admin._id} className="hover:bg-neutral-900/50 transition">
+                        <tr key={admin._id} className="hover:bg-[#0E1014]/50 transition">
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-3">
-                              <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs text-white shrink-0 ${
+                              <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-semibold text-xs text-white shrink-0 ${
                                 isSuper ? 'bg-amber-600 border border-amber-400/50 shadow' : 'bg-neutral-800 border border-neutral-700'
                               }`}>
                                 {admin.firstName ? admin.firstName[0].toUpperCase() : 'A'}
                               </div>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-black text-white truncate">
+                                  <span className="font-semibold text-white truncate">
                                     {admin.firstName} {admin.lastName || ''}
                                   </span>
                                   {isSelf && (
-                                    <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-300 border border-neutral-700">
+                                    <span className="text-[11px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-300 border border-white/[0.12]">
                                       YOU
                                     </span>
                                   )}
@@ -1691,11 +1690,11 @@ const AdminDashboard = () => {
 
                           <td className="py-3.5 px-4">
                             {isSuper ? (
-                              <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black uppercase px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-sm">
+                              <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-sm">
                                 <Award className="w-3 h-3 text-amber-400" /> MAJOR ADMIN
                               </span>
                             ) : (
-                              <span className="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[9px] font-black uppercase px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                              <span className="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full inline-flex items-center gap-1">
                                 <Shield className="w-3 h-3 text-blue-400" /> ADMIN
                               </span>
                             )}
@@ -1703,11 +1702,11 @@ const AdminDashboard = () => {
 
                           <td className="py-3.5 px-4">
                             {isSuspended ? (
-                              <span className="bg-red-950/80 text-red-400 border border-red-500/40 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                              <span className="bg-red-950/80 text-red-400 border border-red-500/40 text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                                 <ShieldOff className="w-3 h-3" /> SUSPENDED
                               </span>
                             ) : (
-                              <span className="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                              <span className="bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                                 <CheckCircle2 className="w-3 h-3" /> ACTIVE
                               </span>
                             )}
@@ -1727,17 +1726,17 @@ const AdminDashboard = () => {
                                 {admin.managedByAdmin.firstName} {admin.managedByAdmin.lastName || ''}
                               </span>
                             ) : (
-                              <span className="italic text-neutral-500">Platform Seed / Root</span>
+                              <span className="text-neutral-500">Platform Seed / Root</span>
                             )}
                           </td>
 
                           <td className="py-3.5 px-4 text-right">
                             {isSuper ? (
-                              <span className="text-[10px] font-bold text-amber-400/80 bg-neutral-900 px-2.5 py-1 rounded-lg border border-neutral-800">
+                              <span className="text-[10px] font-bold text-amber-400/80 bg-[#0E1014] px-2.5 py-1 rounded-lg border border-white/[0.08]">
                                 Protected Authority
                               </span>
                             ) : isSelf ? (
-                              <span className="text-[10px] font-bold text-neutral-500 bg-neutral-900 px-2.5 py-1 rounded-lg border border-neutral-800">
+                              <span className="text-[10px] font-bold text-neutral-500 bg-[#0E1014] px-2.5 py-1 rounded-lg border border-white/[0.08]">
                                 Current Account
                               </span>
                             ) : (
@@ -1808,13 +1807,13 @@ const AdminDashboard = () => {
       ============================================================= */}
       {rejectingProperty && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-          <div className="bg-[#181818] border border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 animate-in zoom-in-95 duration-200">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
-                <span className="bg-red-950 text-[#E50914] text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                <span className="bg-red-950 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                   Listing Compliance Action
                 </span>
-                <h3 className="text-xl font-black text-white italic mt-1">Reject Property Listing</h3>
+                <h3 className="text-xl font-semibold text-white mt-1">Reject Property Listing</h3>
                 <p className="text-xs text-neutral-400 mt-0.5">
                   Provide reason for rejecting "{rejectingProperty.title}".
                 </p>
@@ -1822,14 +1821,14 @@ const AdminDashboard = () => {
               <button 
                 type="button"
                 onClick={() => setRejectingProperty(null)}
-                className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase text-neutral-400 block">Preset Reasons</label>
+              <label className="text-[10px] font-semibold uppercase text-neutral-400 block">Preset Reasons</label>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   "Ownership deed missing or unclear",
@@ -1841,7 +1840,7 @@ const AdminDashboard = () => {
                     key={idx}
                     type="button"
                     onClick={() => setRejectReason(reason)}
-                    className="text-[9px] font-bold bg-neutral-900 text-neutral-300 hover:bg-neutral-800 px-2.5 py-1 rounded-lg border border-neutral-800 transition cursor-pointer text-left"
+                    className="text-[11px] font-bold bg-[#0E1014] text-neutral-300 hover:bg-neutral-800 px-2.5 py-1 rounded-lg border border-white/[0.08] transition cursor-pointer text-left"
                   >
                     {reason}
                   </button>
@@ -1850,13 +1849,13 @@ const AdminDashboard = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase text-neutral-400 block">Specific Note to Owner</label>
+              <label className="text-[10px] font-semibold uppercase text-neutral-400 block">Specific Note to Owner</label>
               <textarea
                 rows={3}
                 value={rejectReason}
                 onChange={e => setRejectReason(e.target.value)}
                 placeholder="Explain what the landlord must update before re-submitting..."
-                className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-neutral-800 outline-none focus:border-[#E50914] resize-none"
+                className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-white/[0.08] outline-none focus:border-[#E50914] resize-none"
               />
             </div>
 
@@ -1865,14 +1864,14 @@ const AdminDashboard = () => {
                 type="button"
                 disabled={actionLoadingId === rejectingProperty._id || !rejectReason.trim()}
                 onClick={handleConfirmRejectProperty}
-                className="flex-1 btn-netflix py-3 rounded-xl font-black text-xs uppercase tracking-wider disabled:opacity-50 transition cursor-pointer"
+                className="flex-1 btn-executive py-3 rounded-xl font-semibold text-xs uppercase tracking-wider disabled:opacity-50 transition cursor-pointer"
               >
                 Confirm Rejection
               </button>
               <button
                 type="button"
                 onClick={() => setRejectingProperty(null)}
-                className="btn-netflix-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
+                className="btn-executive-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
               >
                 Cancel
               </button>
@@ -1899,13 +1898,13 @@ const AdminDashboard = () => {
 
       {resolvingTicket && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-          <div className="bg-[#181818] border border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 animate-in zoom-in-95 duration-200">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
-                <span className="bg-emerald-950 text-emerald-400 text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                <span className="bg-emerald-950 text-emerald-400 text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                   Admin Resolution Action
                 </span>
-                <h3 className="text-xl font-black text-white italic mt-1">Resolve Maintenance Incident</h3>
+                <h3 className="text-xl font-semibold text-white mt-1">Resolve Maintenance Incident</h3>
                 <p className="text-xs text-neutral-400 mt-0.5">
                   Confirm resolution for ticket #{resolvingTicket._id.slice(-6).toUpperCase()}
                 </p>
@@ -1913,20 +1912,20 @@ const AdminDashboard = () => {
               <button 
                 type="button"
                 onClick={() => setResolvingTicket(null)}
-                className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase text-neutral-400 block">Resolution Note</label>
+              <label className="text-[10px] font-semibold uppercase text-neutral-400 block">Resolution Note</label>
               <textarea
                 rows={3}
                 value={resolutionNote}
                 onChange={e => setResolutionNote(e.target.value)}
                 placeholder="Detail resolution steps taken or verified with landlord..."
-                className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-neutral-800 outline-none focus:border-emerald-500 resize-none"
+                className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-white/[0.08] outline-none focus:border-emerald-500 resize-none"
               />
             </div>
 
@@ -1935,14 +1934,14 @@ const AdminDashboard = () => {
                 type="button"
                 disabled={actionLoadingId === resolvingTicket._id}
                 onClick={handleConfirmResolve}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-black text-xs uppercase tracking-wider transition cursor-pointer"
+                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-semibold text-xs uppercase tracking-wider transition cursor-pointer"
               >
                 Mark Resolved
               </button>
               <button
                 type="button"
                 onClick={() => setResolvingTicket(null)}
-                className="btn-netflix-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
+                className="btn-executive-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
               >
                 Cancel
               </button>
@@ -1991,14 +1990,14 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-      <div className="bg-[#181818] border border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 animate-in zoom-in-95 duration-200">
-        <div className="flex items-start justify-between border-b border-neutral-800 pb-4">
+      <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-6 animate-in zoom-in-95 duration-200">
+        <div className="flex items-start justify-between border-b border-white/[0.08] pb-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-[#E50914]/20 border border-[#E50914]/30 text-[#E50914]">
               <Handshake className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-white italic">Adjust Commercial Terms</h3>
+              <h3 className="text-xl font-semibold text-white">Adjust Commercial Terms</h3>
               <p className="text-xs text-neutral-400 mt-0.5">
                 Landlord: {owner.firstName} {owner.lastName || ''} ({owner.email})
               </p>
@@ -2007,7 +2006,7 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
           <button 
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -2016,13 +2015,13 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Plan Type Selector */}
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase text-neutral-400 block tracking-wider">
+            <label className="text-[10px] font-semibold uppercase text-neutral-400 block tracking-wider">
               Partnership Model
             </label>
             <select
               value={dealType}
               onChange={e => setDealType(e.target.value)}
-              className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] cursor-pointer"
+              className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] cursor-pointer"
             >
               <option value="COMMISSION_PERCENTAGE">📈 Pay-As-You-Earn (Percentage Share)</option>
               <option value="ANNUAL_TOKEN">⚡ Annual Token Amount Plan (0% Commission)</option>
@@ -2031,7 +2030,7 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase text-neutral-400 block tracking-wider">
+              <label className="text-[10px] font-semibold uppercase text-neutral-400 block tracking-wider">
                 Commission Rate (%)
               </label>
               <input 
@@ -2042,12 +2041,12 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
                 value={commissionRate}
                 onChange={e => setCommissionRate(e.target.value)}
                 disabled={dealType === 'ANNUAL_TOKEN'}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] disabled:opacity-50"
+                className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] disabled:opacity-50"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase text-neutral-400 block tracking-wider">
+              <label className="text-[10px] font-semibold uppercase text-neutral-400 block tracking-wider">
                 Annual Token Amount (₹)
               </label>
               <input 
@@ -2057,19 +2056,19 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
                 value={annualTokenAmount}
                 onChange={e => setAnnualTokenAmount(e.target.value)}
                 disabled={dealType !== 'ANNUAL_TOKEN'}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] disabled:opacity-50"
+                className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] disabled:opacity-50"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase text-neutral-400 block tracking-wider">
+            <label className="text-[10px] font-semibold uppercase text-neutral-400 block tracking-wider">
               Contract Enforced Status
             </label>
             <select
               value={status}
               onChange={e => setStatus(e.target.value)}
-              className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] cursor-pointer"
+              className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl p-3 text-xs text-white font-bold outline-none focus:border-[#E50914] cursor-pointer"
             >
               <option value="ACTIVE">ACTIVE (Enforced & Valid)</option>
               <option value="PENDING_SELECTION">PENDING_SELECTION (Owner Needs to Choose)</option>
@@ -2079,7 +2078,7 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase text-neutral-400 block tracking-wider">
+            <label className="text-[10px] font-semibold uppercase text-neutral-400 block tracking-wider">
               Admin Governance Note
             </label>
             <textarea
@@ -2087,22 +2086,22 @@ const AdjustTermsModal = ({ owner, onClose, onSuccess }) => {
               value={adminNotes}
               onChange={e => setAdminNotes(e.target.value)}
               placeholder="Internal compliance reason for adjustment..."
-              className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-neutral-800 outline-none focus:border-[#E50914] resize-none"
+              className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-500 border border-white/[0.08] outline-none focus:border-[#E50914] resize-none"
             />
           </div>
 
-          <div className="flex items-center gap-3 pt-3 border-t border-neutral-800">
+          <div className="flex items-center gap-3 pt-3 border-t border-white/[0.08]">
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 btn-netflix py-3 rounded-xl font-black text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
+              className="flex-1 btn-executive py-3 rounded-xl font-semibold text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
             >
               {saving ? "Saving Terms..." : "Update Agreement"}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="btn-netflix-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
+              className="btn-executive-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
             >
               Cancel
             </button>
@@ -2129,25 +2128,24 @@ const AgreementCertificateModal = ({ owner, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-[#1a1c1a] via-[#161616] to-[#1a1414] border border-emerald-900/50 rounded-3xl p-6 sm:p-10 max-w-2xl w-full space-y-6 shadow-2xl relative overflow-hidden animate-in zoom-in-95 duration-200 text-white">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-[90px] pointer-events-none"></div>
+      <div className="bg-gradient-to-br from-[#1a1c1a] via-[#161616] to-[#1a1414] border border-emerald-900/50 rounded-2xl p-6 sm:p-10 max-w-2xl w-full space-y-6 shadow-2xl relative overflow-hidden animate-in zoom-in-95 duration-200 text-white">
 
         <div className="relative z-10 space-y-6">
-          <div className="flex items-start justify-between border-b border-neutral-800 pb-4">
+          <div className="flex items-start justify-between border-b border-white/[0.08] pb-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
                 <Award className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                  <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                     Official Certificate
                   </span>
                   <span className="text-xs text-neutral-400 font-mono">
                     Ref: {refCode}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white italic tracking-tight mt-0.5">
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">
                   Commercial Partnership Certificate
                 </h3>
               </div>
@@ -2156,7 +2154,7 @@ const AgreementCertificateModal = ({ owner, onClose }) => {
             <button 
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white transition cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2164,38 +2162,38 @@ const AgreementCertificateModal = ({ owner, onClose }) => {
 
           {/* 4 Metrics Breakdown */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-neutral-900/90 p-3.5 rounded-2xl border border-neutral-800">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block">Monetization Plan</span>
-              <p className="text-sm font-black text-white mt-1">
+            <div className="bg-[#0E1014]/90 p-3.5 rounded-2xl border border-white/[0.08]">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block">Monetization Plan</span>
+              <p className="text-sm font-semibold text-white mt-1">
                 {deal.dealType === 'ANNUAL_TOKEN' ? '⚡ Annual Token' : '📈 Pay-As-You-Earn'}
               </p>
             </div>
 
-            <div className="bg-neutral-900/90 p-3.5 rounded-2xl border border-neutral-800">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block">Commission Rate</span>
-              <p className="text-sm font-black text-emerald-400 mt-1">
+            <div className="bg-[#0E1014]/90 p-3.5 rounded-2xl border border-white/[0.08]">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block">Commission Rate</span>
+              <p className="text-sm font-semibold text-emerald-400 mt-1">
                 {deal.dealType === 'ANNUAL_TOKEN' ? '0% Commission' : `${deal.commissionRate || 6}% Per Booking`}
               </p>
             </div>
 
-            <div className="bg-neutral-900/90 p-3.5 rounded-2xl border border-neutral-800">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block">Platform Fee</span>
-              <p className="text-sm font-black text-amber-400 mt-1">
+            <div className="bg-[#0E1014]/90 p-3.5 rounded-2xl border border-white/[0.08]">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block">Platform Fee</span>
+              <p className="text-sm font-semibold text-amber-400 mt-1">
                 {deal.dealType === 'ANNUAL_TOKEN' ? `₹${deal.annualTokenAmount || 9999}/yr` : '₹0 Upfront'}
               </p>
             </div>
 
-            <div className="bg-neutral-900/90 p-3.5 rounded-2xl border border-neutral-800">
-              <span className="text-[9px] uppercase font-bold text-neutral-400 block">Validity</span>
-              <p className="text-sm font-black text-white mt-1">
+            <div className="bg-[#0E1014]/90 p-3.5 rounded-2xl border border-white/[0.08]">
+              <span className="text-[11px] uppercase font-bold text-neutral-400 block">Validity</span>
+              <p className="text-sm font-semibold text-white mt-1">
                 {deal.validUntil ? new Date(deal.validUntil).toLocaleDateString('en-IN') : '365 Days'}
               </p>
             </div>
           </div>
 
           {/* Legal Signatures */}
-          <div className="bg-[#181818] p-4 rounded-2xl border border-neutral-800 space-y-2 text-xs text-neutral-400">
-            <div className="flex flex-col sm:flex-row justify-between gap-1 border-b border-neutral-800/80 pb-2">
+          <div className="bg-[#15181E] p-4 rounded-2xl border border-white/[0.08] space-y-2 text-xs text-neutral-400">
+            <div className="flex flex-col sm:flex-row justify-between gap-1 border-b border-white/[0.08]/80 pb-2">
               <span><strong>Authorized Signatory:</strong> {deal.signatureName || `${owner.firstName} ${owner.lastName || ''}`}</span>
               <span><strong>Counterpart:</strong> Nestify Governance</span>
             </div>
@@ -2210,7 +2208,7 @@ const AgreementCertificateModal = ({ owner, onClose }) => {
             <button
               type="button"
               onClick={handleCopy}
-              className="btn-netflix-secondary px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition cursor-pointer"
+              className="btn-executive-secondary px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? "Copied!" : "Copy Reference"}</span>
@@ -2219,7 +2217,7 @@ const AgreementCertificateModal = ({ owner, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="btn-netflix px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer shadow"
+              className="btn-executive px-6 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider cursor-pointer shadow"
             >
               Close Certificate
             </button>
@@ -2279,13 +2277,13 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-      <div className="bg-[#181818] border border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 animate-in zoom-in-95 duration-200 shadow-2xl">
+      <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-6 animate-in zoom-in-95 duration-200 shadow-2xl">
         <div className="flex items-start justify-between">
           <div>
-            <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full">
+            <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full">
               Major Admin Authorization
             </span>
-            <h3 className="text-xl font-black text-white italic mt-1.5">Allot Administrator Privileges</h3>
+            <h3 className="text-xl font-semibold text-white mt-1.5">Allot Administrator Privileges</h3>
             <p className="text-xs text-neutral-400 mt-0.5">
               Grant platform command & oversight authority to a trusted staff member.
             </p>
@@ -2293,14 +2291,14 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
           <button 
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#0E1014] text-neutral-400 hover:text-white transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mode Selector */}
-        <div className="grid grid-cols-2 gap-2 bg-neutral-900/90 p-1.5 rounded-2xl border border-neutral-800">
+        <div className="grid grid-cols-2 gap-2 bg-[#0E1014]/90 p-1.5 rounded-2xl border border-white/[0.08]">
           <button
             type="button"
             onClick={() => setMode('PROMOTE')}
@@ -2329,38 +2327,38 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
           {mode === 'CREATE_NEW' && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-neutral-400">First Name *</label>
+                <label className="text-[10px] font-semibold uppercase text-neutral-400">First Name *</label>
                 <input
                   type="text"
                   required
                   value={firstName}
                   onChange={e => setFirstName(e.target.value)}
                   placeholder="e.g., Rajesh"
-                  className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-neutral-800 outline-none focus:border-[#E50914]"
+                  className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-white/[0.08] outline-none focus:border-[#E50914]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-neutral-400">Last Name</label>
+                <label className="text-[10px] font-semibold uppercase text-neutral-400">Last Name</label>
                 <input
                   type="text"
                   value={lastName}
                   onChange={e => setLastName(e.target.value)}
                   placeholder="e.g., Kumar"
-                  className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-neutral-800 outline-none focus:border-[#E50914]"
+                  className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-white/[0.08] outline-none focus:border-[#E50914]"
                 />
               </div>
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-[10px] font-black uppercase text-neutral-400">Admin Email Address *</label>
+            <label className="text-[10px] font-semibold uppercase text-neutral-400">Admin Email Address *</label>
             <input
               type="email"
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="e.g., admin.ops@pgfinder.com"
-              className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-neutral-800 outline-none focus:border-[#E50914]"
+              className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-white/[0.08] outline-none focus:border-[#E50914]"
             />
             {mode === 'PROMOTE' && (
               <p className="text-[10px] text-neutral-500 pt-1">
@@ -2371,19 +2369,19 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
 
           {mode === 'CREATE_NEW' && (
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase text-neutral-400">Initial Password *</label>
+              <label className="text-[10px] font-semibold uppercase text-neutral-400">Initial Password *</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full bg-neutral-900 p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-neutral-800 outline-none focus:border-[#E50914]"
+                className="w-full bg-[#0E1014] p-3 rounded-xl text-xs text-white placeholder-neutral-600 border border-white/[0.08] outline-none focus:border-[#E50914]"
               />
             </div>
           )}
 
-          <div className="bg-neutral-900/60 p-3.5 rounded-xl border border-neutral-800 flex items-start gap-2.5">
+          <div className="bg-[#0E1014]/60 p-3.5 rounded-xl border border-white/[0.08] flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <p className="text-[11px] text-neutral-400 leading-relaxed">
               New administrators will receive access to verify listings, mediate tenant disputes, and handle KYC reviews. They cannot alter or close your Major Admin privileges.
@@ -2394,7 +2392,7 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 btn-netflix py-3 rounded-xl font-black text-xs uppercase tracking-wider disabled:opacity-50 transition cursor-pointer shadow flex items-center justify-center gap-2"
+              className="flex-1 btn-executive py-3 rounded-xl font-semibold text-xs uppercase tracking-wider disabled:opacity-50 transition cursor-pointer shadow flex items-center justify-center gap-2"
             >
               {submitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
               <span>{submitting ? 'Allotting Access...' : mode === 'PROMOTE' ? 'Promote to Admin' : 'Create Administrator'}</span>
@@ -2402,7 +2400,7 @@ const AddAdminModal = ({ onClose, onSuccess }) => {
             <button
               type="button"
               onClick={onClose}
-              className="btn-netflix-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
+              className="btn-executive-secondary px-5 py-3 rounded-xl font-bold text-xs uppercase cursor-pointer"
             >
               Cancel
             </button>

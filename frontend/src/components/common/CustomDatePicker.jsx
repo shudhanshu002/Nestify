@@ -135,7 +135,7 @@ const CustomDatePicker = ({
   return (
     <div className={`relative inline-block w-full text-left ${className}`} ref={containerRef}>
       {label && (
-        <label className="text-[10px] font-black uppercase tracking-wider text-gray-400 block mb-1.5 flex items-center gap-1.5">
+        <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5 flex items-center gap-1.5">
           <CalendarIcon size={12} className="text-primary" /> {label}
         </label>
       )}
@@ -163,14 +163,14 @@ const CustomDatePicker = ({
       {/* Dropdown Calendar Popup (Website Dark Theme) */}
       {isOpen && (
         <div
-          className={`absolute top-full mt-2 z-50 bg-[#181818] border border-[#2e2e2e] rounded-2xl p-4 shadow-2xl shadow-black/90 w-[300px] sm:w-[320px] animate-in fade-in zoom-in-95 duration-150 ${
+          className={`absolute top-full mt-2 z-50 bg-[#15181E] border border-[#2e2e2e] rounded-2xl p-4 shadow-2xl shadow-black/90 w-[300px] sm:w-[320px] animate-in fade-in zoom-in-95 duration-150 ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
           {/* Calendar Header with Month/Year and Next/Prev Arrows */}
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#262626]">
-            <span className="text-sm font-black text-white italic tracking-tight">
-              {MONTH_NAMES[viewMonth]} <span className="text-primary font-mono not-italic">{viewYear}</span>
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/[0.08]">
+            <span className="text-sm font-semibold text-white tracking-tight">
+              {MONTH_NAMES[viewMonth]} <span className="text-primary font-mono not-">{viewYear}</span>
             </span>
 
             <div className="flex items-center gap-1">
@@ -195,32 +195,32 @@ const CustomDatePicker = ({
 
           {/* Quick Shortcuts Bar */}
           {showShortcuts && (
-            <div className="flex flex-wrap gap-1 mb-3 pb-2 border-b border-[#262626]">
+            <div className="flex flex-wrap gap-1 mb-3 pb-2 border-b border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => handleShortcut(0)}
-                className="px-2 py-1 rounded-md bg-[#222222] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
+                className="px-2 py-1 rounded-md bg-[#0E1014] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
               >
                 Today
               </button>
               <button
                 type="button"
                 onClick={() => handleShortcut(1)}
-                className="px-2 py-1 rounded-md bg-[#222222] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
+                className="px-2 py-1 rounded-md bg-[#0E1014] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
               >
                 Tomorrow
               </button>
               <button
                 type="button"
                 onClick={() => handleShortcut(7)}
-                className="px-2 py-1 rounded-md bg-[#222222] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
+                className="px-2 py-1 rounded-md bg-[#0E1014] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
               >
                 +7d
               </button>
               <button
                 type="button"
                 onClick={() => handleShortcut(30)}
-                className="px-2 py-1 rounded-md bg-[#222222] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
+                className="px-2 py-1 rounded-md bg-[#0E1014] hover:bg-primary hover:text-white text-gray-300 text-[10px] font-bold uppercase transition"
               >
                 +30d
               </button>
@@ -230,7 +230,7 @@ const CustomDatePicker = ({
           {/* Day of Week Headers */}
           <div className="grid grid-cols-7 gap-1 text-center mb-1">
             {DAY_NAMES.map((name, i) => (
-              <span key={i} className="text-[10px] font-black uppercase text-gray-400 py-1">
+              <span key={i} className="text-[10px] font-semibold uppercase text-gray-400 py-1">
                 {name}
               </span>
             ))}
@@ -255,7 +255,7 @@ const CustomDatePicker = ({
                   onClick={() => handleSelectDay(item.day)}
                   className={`h-8 rounded-lg flex items-center justify-center text-xs font-mono font-bold transition cursor-pointer relative ${
                     item.isSelected
-                      ? 'bg-primary text-white font-black shadow-md shadow-red-950/80 scale-105'
+                      ? 'bg-primary text-white font-semibold shadow-md scale-105'
                       : item.isDisabled
                       ? 'text-gray-600 opacity-30 cursor-not-allowed'
                       : 'text-gray-200 hover:bg-[#2a2a2a] hover:text-white'
@@ -271,14 +271,14 @@ const CustomDatePicker = ({
           </div>
 
           {/* Bottom Footer Actions */}
-          <div className="mt-3 pt-2 border-t border-[#262626] flex items-center justify-between text-[11px]">
+          <div className="mt-3 pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
             <span className="text-gray-400 font-mono text-[10px]">
               {value || "No date selected"}
             </span>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="px-2.5 py-1 bg-[#222222] hover:bg-[#2c2c2c] text-gray-300 hover:text-white rounded-md text-[10px] font-bold uppercase transition"
+              className="px-2.5 py-1 bg-[#0E1014] hover:bg-[#2c2c2c] text-gray-300 hover:text-white rounded-md text-[10px] font-bold uppercase transition"
             >
               Done
             </button>

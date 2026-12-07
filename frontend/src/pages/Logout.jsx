@@ -32,20 +32,19 @@ const Logout = () => {
 
   return (
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-12 text-white">
-      <div className="w-full max-w-md bg-[#181818]/95 backdrop-blur-xl p-8 sm:p-10 rounded-[2.5rem] shadow-2xl border border-[#2a2a2a] text-center relative overflow-hidden">
+      <div className="w-full max-w-md bg-[#15181E]/95 backdrop-blur-xl p-8 sm:p-10 rounded-2xl shadow-2xl border border-white/[0.08] text-center relative overflow-hidden">
         {/* Subtle Ambient Red Glow */}
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-32 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col items-center">
           <div className="mb-4">
             <Logo size="lg" />
           </div>
 
-          <div className="w-16 h-16 rounded-2xl bg-[#222222] border border-[#333333] flex items-center justify-center text-primary mb-4 shadow-inner">
+          <div className="w-16 h-16 rounded-2xl bg-[#0E1014] border border-white/[0.1] flex items-center justify-center text-primary mb-4 shadow-inner">
             <LogOut size={30} className="text-primary" />
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
             Signed Out Successfully
           </h2>
           <p className="text-sm text-gray-400 font-medium mb-6">
@@ -61,7 +60,7 @@ const Logout = () => {
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="btn-netflix py-3 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-red-950/40"
+              className="btn-executive py-3 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >
               <span>Sign Back In</span>
               <ArrowRight size={14} />
@@ -70,7 +69,7 @@ const Logout = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#222222] hover:bg-[#282828] border border-[#333333] text-gray-300 hover:text-white flex items-center justify-center gap-2 transition cursor-pointer"
+              className="py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#0E1014] hover:bg-[#282828] border border-white/[0.1] text-gray-300 hover:text-white flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <Home size={14} />
               <span>Explore Stays</span>

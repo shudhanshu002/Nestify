@@ -44,7 +44,7 @@ const OwnerVerificationWarningModal = ({
       onClick={onClose}
     >
       <div 
-        className="bg-[#14151b] border border-amber-600/40 rounded-3xl w-full max-w-lg p-6 sm:p-8 space-y-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
+        className="bg-[#14151b] border border-amber-600/40 rounded-2xl w-full max-w-lg p-6 sm:p-8 space-y-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow ambient warning accent */}
@@ -66,11 +66,11 @@ const OwnerVerificationWarningModal = ({
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-800/60">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-800/60">
                 Identity Compliance Required
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black italic tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               Account Verification Warning
             </h2>
             <p className="text-xs text-gray-400 mt-1">
@@ -89,7 +89,7 @@ const OwnerVerificationWarningModal = ({
 
         {/* Verification Requirements Checklist */}
         <div className="space-y-2.5">
-          <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">
+          <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">
             Verification Prerequisites for Landlords
           </span>
 
@@ -103,7 +103,7 @@ const OwnerVerificationWarningModal = ({
               <Mail size={15} className={isEmailVerified ? 'text-emerald-400' : 'text-red-400'} />
               <span className="font-bold">Email Address Verification</span>
             </div>
-            <span className="text-[10px] font-black uppercase flex items-center gap-1 font-mono">
+            <span className="text-[10px] font-semibold uppercase flex items-center gap-1 font-mono">
               {isEmailVerified ? (
                 <><CheckCircle2 size={13} className="text-emerald-400" /> Verified</>
               ) : (
@@ -122,7 +122,7 @@ const OwnerVerificationWarningModal = ({
               <Phone size={15} className={isPhoneVerified ? 'text-emerald-400' : 'text-red-400'} />
               <span className="font-bold">10-Digit Mobile Number (WhatsApp / Mobile OTP)</span>
             </div>
-            <span className="text-[10px] font-black uppercase flex items-center gap-1 font-mono">
+            <span className="text-[10px] font-semibold uppercase flex items-center gap-1 font-mono">
               {isPhoneVerified ? (
                 <><CheckCircle2 size={13} className="text-emerald-400" /> Verified</>
               ) : (
@@ -141,7 +141,7 @@ const OwnerVerificationWarningModal = ({
               <FileCheck size={15} className={hasKycSubmitted ? 'text-emerald-400' : 'text-red-400'} />
               <span className="font-bold">Government ID (Aadhaar / PAN / Passport)</span>
             </div>
-            <span className="text-[10px] font-black uppercase flex items-center gap-1 font-mono">
+            <span className="text-[10px] font-semibold uppercase flex items-center gap-1 font-mono">
               {hasKycSubmitted ? (
                 <><CheckCircle2 size={13} className="text-emerald-400" /> Submitted</>
               ) : (
@@ -156,7 +156,7 @@ const OwnerVerificationWarningModal = ({
           {onProceedToOnboarding && (
             <div className="p-3.5 bg-[#1b1c25] border border-amber-500/30 rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded-full border border-amber-800/50">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded-full border border-amber-800/50">
                   Recommended • All-in-One Setup
                 </span>
                 <span className="text-[10px] text-gray-400 font-mono font-bold">Fast-Track</span>
@@ -170,7 +170,7 @@ const OwnerVerificationWarningModal = ({
                   onClose();
                   onProceedToOnboarding();
                 }}
-                className="w-full btn-netflix py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-950/50 cursor-pointer"
+                className="w-full btn-executive py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <span>Fill Onboarding Form &amp; Upload ID Directly</span>
                 <ArrowRight size={14} />
@@ -180,7 +180,7 @@ const OwnerVerificationWarningModal = ({
 
           <div className="p-3.5 bg-[#14151b] border border-[#2b2d3c] rounded-2xl space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-800/40">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-800/40">
                 Alternative • Platform Security Hub
               </span>
               <span className="text-[10px] text-gray-400 font-mono font-bold">5-Pillar KYC</span>

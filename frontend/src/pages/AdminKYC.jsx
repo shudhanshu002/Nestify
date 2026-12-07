@@ -102,21 +102,21 @@ const AdminKYC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 text-white space-y-8">
       
       {/* 1. TOP HEADER & BREADCRUMB */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#262626] pb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Link 
               to="/" 
-              className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-gray-400 hover:text-white transition"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition"
             >
               <ArrowLeft size={14} /> Admin Home
             </Link>
             <span className="text-gray-600">•</span>
-            <span className="text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full flex items-center gap-1">
               <ShieldCheck size={12} /> Compliance & Verification
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black italic tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Identity & Property Verification
           </h1>
           <p className="text-gray-400 text-xs sm:text-sm font-medium mt-1">
@@ -128,7 +128,7 @@ const AdminKYC = () => {
         <button
           onClick={fetchData}
           disabled={loading}
-          className="btn-netflix-secondary px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition cursor-pointer active:scale-95"
+          className="btn-executive-secondary px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition cursor-pointer active:scale-95"
         >
           <RefreshCw size={14} className={loading ? "animate-spin text-primary" : ""} />
           Refresh Queue
@@ -144,15 +144,15 @@ const AdminKYC = () => {
       )}
 
       {/* 2. TAB CONTROLS & SEARCH BAR */}
-      <div className="bg-[#181818] p-4 sm:p-5 rounded-2xl border border-[#2a2a2a] shadow-xl flex flex-col md:flex-row gap-4 items-center justify-between">
+      <div className="bg-[#15181E] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col md:flex-row gap-4 items-center justify-between">
         
         {/* VIEW PILLS */}
         <div className="flex items-center gap-2 w-full md:w-auto">
           <button 
             onClick={() => { setView('users'); setSearch(''); }} 
-            className={`px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
               view === 'users' 
-                ? 'btn-netflix shadow-md text-white' 
+                ? 'btn-executive shadow-md text-white' 
                 : 'bg-[#202020] text-gray-300 border border-[#303030] hover:text-white hover:bg-[#282828]'
             }`}
           >
@@ -160,9 +160,9 @@ const AdminKYC = () => {
           </button>
           <button 
             onClick={() => { setView('properties'); setSearch(''); }} 
-            className={`px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
               view === 'properties' 
-                ? 'btn-netflix shadow-md text-white' 
+                ? 'btn-executive shadow-md text-white' 
                 : 'bg-[#202020] text-gray-300 border border-[#303030] hover:text-white hover:bg-[#282828]'
             }`}
           >
@@ -178,7 +178,7 @@ const AdminKYC = () => {
             placeholder={view === 'users' ? "Search users by name, email, role..." : "Search PGs by title, city, owner..."} 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#202020] rounded-xl font-medium text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary border border-[#303030] transition"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#1B1F27] rounded-xl font-medium text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary border border-[#303030] transition"
           />
         </div>
       </div>
@@ -187,7 +187,7 @@ const AdminKYC = () => {
       {loading ? (
         <div className="py-24 flex flex-col items-center justify-center space-y-3">
           <Loader2 className="animate-spin text-primary" size={40} />
-          <p className="text-[11px] font-black uppercase tracking-widest text-gray-400">Loading Compliance Queue...</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">Loading Compliance Queue...</p>
         </div>
       ) : view === 'users' ? (
         
@@ -200,23 +200,23 @@ const AdminKYC = () => {
           </div>
 
           {filteredUsers.length > 0 ? (
-            <div className="bg-[#181818] rounded-2xl border border-[#2a2a2a] shadow-xl overflow-hidden">
+            <div className="bg-[#15181E] rounded-2xl border border-white/[0.08] shadow-xl overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-[#202020] border-b border-[#2a2a2a]">
+                  <thead className="bg-[#1B1F27] border-b border-white/[0.08]">
                     <tr>
-                      <th className="px-5 py-3.5 text-[10px] font-black uppercase text-gray-400 tracking-wider">User Account</th>
-                      <th className="px-5 py-3.5 text-[10px] font-black uppercase text-gray-400 tracking-wider">Role</th>
-                      <th className="px-5 py-3.5 text-[10px] font-black uppercase text-gray-400 tracking-wider">Document Type</th>
-                      <th className="px-5 py-3.5 text-[10px] font-black uppercase text-gray-400 tracking-wider">Submitted</th>
-                      <th className="px-5 py-3.5 text-[10px] font-black uppercase text-gray-400 tracking-wider text-right">Action</th>
+                      <th className="px-5 py-3.5 text-[10px] font-semibold uppercase text-gray-400 tracking-wider">User Account</th>
+                      <th className="px-5 py-3.5 text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Role</th>
+                      <th className="px-5 py-3.5 text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Document Type</th>
+                      <th className="px-5 py-3.5 text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Submitted</th>
+                      <th className="px-5 py-3.5 text-[10px] font-semibold uppercase text-gray-400 tracking-wider text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#262626]">
                     {filteredUsers.map(u => {
                       const doc = u.kycDocuments?.[0];
                       return (
-                        <tr key={u._id} className="hover:bg-[#202020]/60 transition-colors">
+                        <tr key={u._id} className="hover:bg-[#1B1F27]/60 transition-colors">
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
                               <img 
@@ -225,13 +225,13 @@ const AdminKYC = () => {
                                 className="w-10 h-10 rounded-xl object-cover border border-[#333]" 
                               />
                               <div>
-                                <p className="font-black text-white text-sm">{u.firstName} {u.lastName}</p>
+                                <p className="font-semibold text-white text-sm">{u.firstName} {u.lastName}</p>
                                 <p className="text-xs text-gray-400">{u.email}</p>
                               </div>
                             </div>
                           </td>
                           <td className="px-5 py-4">
-                            <span className={`text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
+                            <span className={`text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full border ${
                               u.role === 'OWNER' 
                                 ? 'bg-primary/20 text-primary border-primary/30' 
                                 : 'bg-blue-950/60 text-blue-400 border-blue-800/40'
@@ -240,7 +240,7 @@ const AdminKYC = () => {
                             </span>
                           </td>
                           <td className="px-5 py-4">
-                            <span className="bg-[#242424] text-gray-200 border border-[#383838] px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                            <span className="bg-[#1B1F27] text-gray-200 border border-[#383838] px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider">
                               {doc?.docType || 'GOVT_ID'}
                             </span>
                           </td>
@@ -255,7 +255,7 @@ const AdminKYC = () => {
                                   setShowRejectInput(false);
                                   setRejectionReason('');
                                 }}
-                                className="btn-netflix px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-md active:scale-95"
+                                className="btn-executive px-4 py-2 rounded-xl font-semibold text-[10px] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-md active:scale-95"
                               >
                                 <Eye size={12}/> Inspect ID
                               </button>
@@ -269,11 +269,11 @@ const AdminKYC = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-16 sm:p-24 text-center space-y-3 shadow-2xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-16 sm:p-24 text-center space-y-3 shadow-2xl">
               <div className="w-14 h-14 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 mx-auto flex items-center justify-center">
                 <ShieldCheck className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-black text-white italic">Identity Queue is Clear</h3>
+              <h3 className="text-xl font-semibold text-white">Identity Queue is Clear</h3>
               <p className="text-xs text-neutral-500 uppercase font-extrabold tracking-wider">
                 NO USER KYC SUBMISSIONS ARE CURRENTLY PENDING APPROVAL.
               </p>
@@ -297,29 +297,29 @@ const AdminKYC = () => {
                 return (
                   <div 
                     key={prop._id} 
-                    className="bg-[#181818] p-5 sm:p-6 rounded-2xl border border-[#2a2a2a] shadow-xl space-y-4 text-white hover:border-primary/40 transition"
+                    className="bg-[#15181E] p-5 sm:p-6 rounded-2xl border border-white/[0.08] shadow-xl space-y-4 text-white hover:border-primary/40 transition"
                   >
                     {/* PROPERTY & OWNER HEADER */}
                     <div className="flex justify-between items-start gap-3">
                       <div>
-                        <span className="text-[9px] font-black uppercase tracking-wider bg-amber-950/60 text-amber-400 px-2 py-0.5 rounded border border-amber-800/40">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider bg-amber-950/60 text-amber-400 px-2 py-0.5 rounded border border-amber-800/40">
                           {prop.category || 'PG'} • Pending Review
                         </span>
-                        <h4 className="text-lg font-black text-white tracking-tight mt-1.5">{prop.title}</h4>
+                        <h4 className="text-lg font-semibold text-white tracking-tight mt-1.5">{prop.title}</h4>
                         <p className="text-xs font-bold text-gray-400 flex items-center gap-1 mt-0.5">
                           <MapPin size={12} className="text-primary shrink-0"/> 
                           <span>{prop.location?.address ? `${prop.location.address}, ` : ''}{prop.location?.city || 'Address Pending'}</span>
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-gray-400 block">Listed By</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 block">Listed By</span>
                         <p className="text-xs font-bold text-white mt-0.5">{prop.owner?.firstName} {prop.owner?.lastName}</p>
                         <p className="text-[10px] text-gray-400">{prop.owner?.email}</p>
                       </div>
                     </div>
 
                     {/* LEGAL DOCUMENT PREVIEW */}
-                    <div className="bg-[#141414] rounded-xl overflow-hidden border border-[#2e2e2e] relative group aspect-[16/9] flex items-center justify-center">
+                    <div className="bg-[#15181E] rounded-xl overflow-hidden border border-white/[0.1] relative group aspect-[16/9] flex items-center justify-center">
                       {legalDoc?.fileUrl ? (
                         <>
                           <img 
@@ -330,7 +330,7 @@ const AdminKYC = () => {
                           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all backdrop-blur-[2px]">
                             <button 
                               onClick={() => window.open(legalDoc.fileUrl, '_blank')} 
-                              className="btn-netflix px-4 py-2 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 shadow-xl cursor-pointer"
+                              className="btn-executive px-4 py-2 rounded-xl font-semibold text-xs uppercase flex items-center gap-1.5 shadow-xl cursor-pointer"
                             >
                               <ExternalLink size={14} /> View Full Document
                             </button>
@@ -339,17 +339,17 @@ const AdminKYC = () => {
                       ) : (
                         <div className="flex flex-col items-center justify-center text-gray-500 py-10">
                           <AlertCircle size={28} className="mb-1 text-gray-400" />
-                          <p className="font-black text-xs uppercase">No Deed Attached</p>
+                          <p className="font-semibold text-xs uppercase">No Deed Attached</p>
                         </div>
                       )}
                     </div>
 
                     {/* ACTION BUTTONS */}
-                    <div className="flex gap-2.5 pt-2 border-t border-[#262626]">
+                    <div className="flex gap-2.5 pt-2 border-t border-white/[0.08]">
                       <button 
                         disabled={actionInProgress}
                         onClick={() => handleAction('property', prop._id, 'VERIFIED')}
-                        className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 disabled:opacity-50 cursor-pointer"
                       >
                         <Check size={14} /> Approve PG
                       </button>
@@ -360,7 +360,7 @@ const AdminKYC = () => {
                           setShowRejectInput(true);
                           setRejectionReason('');
                         }}
-                        className="bg-primary/20 text-primary hover:bg-primary hover:text-white border border-primary/30 px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="bg-primary/20 text-primary hover:bg-primary hover:text-white border border-primary/30 px-4 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition active:scale-95 disabled:opacity-50 cursor-pointer"
                       >
                         <X size={14} /> Reject
                       </button>
@@ -370,11 +370,11 @@ const AdminKYC = () => {
               })}
             </div>
           ) : (
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-16 sm:p-24 text-center space-y-3 shadow-2xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-16 sm:p-24 text-center space-y-3 shadow-2xl">
               <div className="w-14 h-14 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 mx-auto flex items-center justify-center">
                 <Building className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-black text-white italic">Property Queue is Clear</h3>
+              <h3 className="text-xl font-semibold text-white">Property Queue is Clear</h3>
               <p className="text-xs text-neutral-500 uppercase font-extrabold tracking-wider">
                 NO PENDING PROPERTY LISTINGS WAITING FOR VERIFICATION.
               </p>
@@ -386,10 +386,10 @@ const AdminKYC = () => {
       {/* 4. MODAL: DETAILED IDENTITY / DEED INSPECTION */}
       {selectedReview && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-          <div className="bg-[#181818] max-w-4xl w-full rounded-2xl border border-[#2e2e2e] shadow-2xl overflow-hidden flex flex-col md:flex-row text-white animate-in zoom-in-95 duration-200">
+          <div className="bg-[#15181E] max-w-4xl w-full rounded-2xl border border-white/[0.1] shadow-2xl overflow-hidden flex flex-col md:flex-row text-white animate-in zoom-in-95 duration-200">
             
             {/* LEFT: DOCUMENT IMAGE PREVIEW */}
-            <div className="md:w-3/5 bg-[#121212] flex flex-col items-center justify-center p-6 border-b md:border-b-0 md:border-r border-[#262626] relative">
+            <div className="md:w-3/5 bg-[#121212] flex flex-col items-center justify-center p-6 border-b md:border-b-0 md:border-r border-white/[0.08] relative">
               {(() => {
                 const docUrl = selectedReview.type === 'user' 
                   ? selectedReview.data.kycDocuments?.[0]?.fileUrl 
@@ -405,7 +405,7 @@ const AdminKYC = () => {
                     <div className="mt-4 flex gap-2">
                       <button 
                         onClick={() => window.open(docUrl, '_blank')}
-                        className="btn-netflix-secondary px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                        className="btn-executive-secondary px-3.5 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                       >
                         <ExternalLink size={12}/> Open Full Resolution
                       </button>
@@ -414,7 +414,7 @@ const AdminKYC = () => {
                 ) : (
                   <div className="text-center py-20 text-gray-500 space-y-2">
                     <AlertCircle size={36} className="mx-auto" />
-                    <p className="text-xs font-black uppercase">Document File Missing</p>
+                    <p className="text-xs font-semibold uppercase">Document File Missing</p>
                   </div>
                 );
               })()}
@@ -425,12 +425,12 @@ const AdminKYC = () => {
               <div className="space-y-4">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-[9px] font-black uppercase tracking-wider bg-primary/20 text-primary px-2.5 py-0.5 rounded border border-primary/30">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider bg-primary/20 text-primary px-2.5 py-0.5 rounded border border-primary/30">
                       {selectedReview.type === 'user' 
                         ? `${selectedReview.data.kycDocuments?.[0]?.docType || 'GOVT_ID'} Verification`
                         : `${selectedReview.data.category || 'PG'} Deed Inspection`}
                     </span>
-                    <h3 className="text-xl font-black text-white tracking-tight mt-2">
+                    <h3 className="text-xl font-semibold text-white tracking-tight mt-2">
                       {selectedReview.type === 'user' 
                         ? `${selectedReview.data.firstName} ${selectedReview.data.lastName}`
                         : selectedReview.data.title}
@@ -452,27 +452,27 @@ const AdminKYC = () => {
                   </button>
                 </div>
 
-                <div className="bg-[#202020] p-3 rounded-xl border border-[#2e2e2e] space-y-1 text-xs">
+                <div className="bg-[#1B1F27] p-3 rounded-xl border border-white/[0.1] space-y-1 text-xs">
                   {selectedReview.type === 'user' ? (
                     <>
                       <div className="flex justify-between text-gray-400 font-bold">
                         <span>Account Role:</span>
-                        <span className="text-white uppercase font-black">{selectedReview.data.role}</span>
+                        <span className="text-white uppercase font-semibold">{selectedReview.data.role}</span>
                       </div>
                       <div className="flex justify-between text-gray-400 font-bold">
                         <span>KYC Status:</span>
-                        <span className="text-amber-400 font-black">{selectedReview.data.kycStatus || 'PENDING'}</span>
+                        <span className="text-amber-400 font-semibold">{selectedReview.data.kycStatus || 'PENDING'}</span>
                       </div>
                     </>
                   ) : (
                     <>
                       <div className="flex justify-between text-gray-400 font-bold">
                         <span>Owner:</span>
-                        <span className="text-white font-black">{selectedReview.data.owner?.firstName} {selectedReview.data.owner?.lastName || ''}</span>
+                        <span className="text-white font-semibold">{selectedReview.data.owner?.firstName} {selectedReview.data.owner?.lastName || ''}</span>
                       </div>
                       <div className="flex justify-between text-gray-400 font-bold">
                         <span>Current Status:</span>
-                        <span className="text-amber-400 font-black">{selectedReview.data.verificationStatus || 'PENDING'}</span>
+                        <span className="text-amber-400 font-semibold">{selectedReview.data.verificationStatus || 'PENDING'}</span>
                       </div>
                     </>
                   )}
@@ -481,14 +481,14 @@ const AdminKYC = () => {
                 {/* REJECTION REASON SECTION */}
                 {showRejectInput && (
                   <div className="space-y-2.5 p-3.5 bg-[#241a1a] rounded-xl border border-red-900/40 animate-in fade-in">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-red-400">Select or Enter Reason:</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-red-400">Select or Enter Reason:</p>
                     <div className="flex flex-wrap gap-1.5">
                       {rejectionPresets.slice(0, 3).map((preset, idx) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => setRejectionReason(preset)}
-                          className="text-[9px] font-bold bg-[#331c1c] text-red-200 hover:bg-red-950 px-2 py-1 rounded border border-red-900/60 transition cursor-pointer"
+                          className="text-[11px] font-bold bg-[#331c1c] text-red-200 hover:bg-red-950 px-2 py-1 rounded border border-red-900/60 transition cursor-pointer"
                         >
                           {preset}
                         </button>
@@ -506,20 +506,20 @@ const AdminKYC = () => {
               </div>
 
               {/* ACTION BUTTONS */}
-              <div className="space-y-2.5 pt-4 border-t border-[#262626]">
+              <div className="space-y-2.5 pt-4 border-t border-white/[0.08]">
                 {!showRejectInput ? (
                   <>
                     <button 
                       disabled={actionInProgress}
                       onClick={() => handleAction(selectedReview.type, selectedReview.data._id, 'VERIFIED')} 
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95 disabled:opacity-50 transition"
+                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95 disabled:opacity-50 transition"
                     >
                       <CheckCircle2 size={16}/> {selectedReview.type === 'user' ? 'Confirm & Verify Identity' : 'Approve & Publish PG'}
                     </button>
                     <button 
                       disabled={actionInProgress}
                       onClick={() => setShowRejectInput(true)} 
-                      className="w-full bg-primary/20 text-primary hover:bg-primary hover:text-white border border-primary/30 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer transition active:scale-95"
+                      className="w-full bg-primary/20 text-primary hover:bg-primary hover:text-white border border-primary/30 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider cursor-pointer transition active:scale-95"
                     >
                       Reject Submission
                     </button>
@@ -529,13 +529,13 @@ const AdminKYC = () => {
                     <button 
                       disabled={actionInProgress || !rejectionReason.trim()}
                       onClick={() => handleAction(selectedReview.type, selectedReview.data._id, 'REJECTED', rejectionReason)} 
-                      className="flex-1 btn-netflix py-2.5 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer active:scale-95 disabled:opacity-50"
+                      className="flex-1 btn-executive py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider cursor-pointer active:scale-95 disabled:opacity-50"
                     >
                       Submit Rejection
                     </button>
                     <button 
                       onClick={() => setShowRejectInput(false)} 
-                      className="px-4 bg-[#252525] text-gray-300 hover:text-white rounded-xl text-xs font-black uppercase cursor-pointer"
+                      className="px-4 bg-[#252525] text-gray-300 hover:text-white rounded-xl text-xs font-semibold uppercase cursor-pointer"
                     >
                       Cancel
                     </button>

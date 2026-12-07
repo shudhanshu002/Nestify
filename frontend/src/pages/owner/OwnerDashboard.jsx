@@ -314,7 +314,7 @@ const OwnerDashboard = () => {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-white">
         <Loader2 className="animate-spin text-primary mb-4" size={40}/>
-        <p className="text-xs font-black uppercase tracking-widest text-gray-400">Syncing PG Management Portal...</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">Syncing PG Management Portal...</p>
       </div>
     );
   }
@@ -323,12 +323,12 @@ const OwnerDashboard = () => {
     <div className="max-w-7xl mx-auto py-8 sm:py-12 px-4 sm:px-6 text-white space-y-8">
       
       {/* 1. TOP HEADER & PORTAL NAVIGATION */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-neutral-800">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-white/[0.08]">
         <div>
-          <span className="bg-red-950/80 border border-[#E50914]/50 text-[#E50914] text-[9px] font-black uppercase px-2 py-0.5 rounded-full flex items-center gap-1 w-fit mb-2">
+          <span className="bg-red-950/80 border border-[#E50914]/50 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full flex items-center gap-1 w-fit mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E50914]"></span> OWNER CONSOLE • LIVE SYNCHRONIZATION
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black italic tracking-wide text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-wide text-white leading-tight">
             PG & Room Management
           </h1>
           <p className="text-neutral-400 text-xs sm:text-sm mt-1 max-w-xl">
@@ -339,19 +339,19 @@ const OwnerDashboard = () => {
         <div className="flex items-center gap-2.5 self-start md:self-auto">
           <Link 
             to="/owner/my-properties" 
-            className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700 px-4 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-1.5 transition"
+            className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] px-4 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-1.5 transition"
           >
             <Building size={14} /> All Properties
           </Link>
           <Link 
             to="/owner/add-property" 
-            className="btn-red-glow px-4 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 shadow transition"
+            className="btn-red-glow px-4 py-2.5 rounded-xl font-semibold text-xs uppercase flex items-center gap-1.5 shadow transition"
           >
             <Plus size={14} /> List New PG
           </Link>
           <button 
             onClick={fetchDashboardData} 
-            className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white flex items-center justify-center transition cursor-pointer"
             title="Refresh All Real-time Data"
           >
             <RefreshCcw size={16}/>
@@ -366,7 +366,7 @@ const OwnerDashboard = () => {
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0 cursor-pointer ${
             activeTab === 'occupancy' 
               ? 'bg-[#E50914] text-white shadow-lg' 
-              : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+              : 'bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Calendar size={14} />
@@ -378,7 +378,7 @@ const OwnerDashboard = () => {
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0 cursor-pointer ${
             activeTab === 'live' 
               ? 'bg-[#E50914] text-white shadow-lg' 
-              : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+              : 'bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Users size={14} />
@@ -391,7 +391,7 @@ const OwnerDashboard = () => {
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0 cursor-pointer ${
             activeTab === 'ledger' 
               ? 'bg-[#E50914] text-white shadow-lg' 
-              : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+              : 'bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08]'
           }`}
         >
           <CreditCard size={14} />
@@ -403,13 +403,13 @@ const OwnerDashboard = () => {
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0 cursor-pointer ${
             activeTab === 'pending_tasks' 
               ? 'bg-amber-600 text-white shadow-lg' 
-              : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+              : 'bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Wrench size={14} />
           <span>SERVICE REQUESTS</span>
           {pendingTickets.length > 0 && (
-            <span className="w-4 h-4 rounded-full bg-white text-black font-black text-[9px] flex items-center justify-center">
+            <span className="w-4 h-4 rounded-full bg-white text-black font-semibold text-[11px] flex items-center justify-center">
               {pendingTickets.length}
             </span>
           )}
@@ -420,21 +420,21 @@ const OwnerDashboard = () => {
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0 cursor-pointer ${
             activeTab === 'deal' 
               ? 'bg-neutral-800 text-emerald-400 shadow-lg border border-emerald-500/40' 
-              : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+              : 'bg-[#0E1014] text-neutral-400 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Handshake size={14} />
           <span>COMMERCIAL AGREEMENT</span>
           {dealData?.deal?.status === 'ACTIVE' ? (
-            <span className="text-[9px] font-black uppercase text-emerald-400 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-500/30">
+            <span className="text-[11px] font-semibold uppercase text-emerald-400 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-500/30">
               ACTIVE
             </span>
           ) : dealData?.kycStatus === 'VERIFIED' ? (
-            <span className="text-[9px] font-black uppercase text-amber-400 bg-amber-950 px-1.5 py-0.2 rounded border border-amber-500/30 animate-pulse">
+            <span className="text-[11px] font-semibold uppercase text-amber-400 bg-amber-950 px-1.5 py-0.2 rounded border border-amber-500/30 animate-pulse">
               SELECT DEAL
             </span>
           ) : (
-            <span className="text-[9px] font-black uppercase text-neutral-400 bg-neutral-800 px-1.5 py-0.2 rounded flex items-center gap-1">
+            <span className="text-[11px] font-semibold uppercase text-neutral-400 bg-neutral-800 px-1.5 py-0.2 rounded flex items-center gap-1">
               <Lock size={9} /> KYC REQ
             </span>
           )}
@@ -448,7 +448,7 @@ const OwnerDashboard = () => {
         <div className="space-y-8 animate-in fade-in duration-300">
           
           {/* INSPECTOR & PROPERTY FILTER BAR */}
-          <div className="bg-[#141414] p-5 sm:p-6 rounded-3xl border border-neutral-800 shadow-2xl space-y-5">
+          <div className="bg-[#15181E] p-5 sm:p-6 rounded-2xl border border-white/[0.08] shadow-2xl space-y-5">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
               
               {/* Filter By Property */}
@@ -459,7 +459,7 @@ const OwnerDashboard = () => {
                 <select 
                   value={selectedPropertyId} 
                   onChange={(e) => handlePropertyFilterChange(e.target.value)}
-                  className="w-full bg-neutral-900 border border-neutral-800 text-white text-xs font-bold rounded-xl py-2.5 px-3.5 focus:border-neutral-600 outline-none cursor-pointer transition"
+                  className="w-full bg-[#0E1014] border border-white/[0.08] text-white text-xs font-bold rounded-xl py-2.5 px-3.5 focus:border-neutral-600 outline-none cursor-pointer transition"
                 >
                   <option value="ALL">🏢 All Properties ({occupancyMatrix.length} PGs)</option>
                   {occupancyMatrix.map(p => (
@@ -491,26 +491,26 @@ const OwnerDashboard = () => {
                     className={`px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase transition cursor-pointer ${
                       targetDate === new Date().toISOString().slice(0, 10)
                         ? 'bg-[#E50914] text-white shadow'
-                        : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-400 border border-neutral-800'
+                        : 'bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 border border-white/[0.08]'
                     }`}
                   >
                     TODAY
                   </button>
                   <button 
                     onClick={() => setDateShortcut(1)}
-                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-neutral-900 hover:bg-neutral-800 text-neutral-400 border border-neutral-800 transition cursor-pointer"
+                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 border border-white/[0.08] transition cursor-pointer"
                   >
                     TOMORROW
                   </button>
                   <button 
                     onClick={() => setDateShortcut(7)}
-                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-neutral-900 hover:bg-neutral-800 text-neutral-400 border border-neutral-800 transition cursor-pointer"
+                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 border border-white/[0.08] transition cursor-pointer"
                   >
                     +7 DAYS
                   </button>
                   <button 
                     onClick={() => setDateShortcut(30)}
-                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-neutral-900 hover:bg-neutral-800 text-neutral-400 border border-neutral-800 transition cursor-pointer"
+                    className="px-3 py-2 rounded-lg text-[10px] font-extrabold uppercase bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 border border-white/[0.08] transition cursor-pointer"
                   >
                     +30 DAYS
                   </button>
@@ -519,31 +519,31 @@ const OwnerDashboard = () => {
             </div>
 
             {/* LIVE OCCUPANCY BANNER ON TARGET DATE */}
-            <div className="pt-4 border-t border-neutral-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3.5">
-                <span className="text-[9px] uppercase font-bold text-neutral-400 block">INSPECTING DATE</span>
-                <p className="text-sm sm:text-base font-black text-white italic mt-0.5">
+            <div className="pt-4 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3.5">
+                <span className="text-[11px] uppercase font-bold text-neutral-400 block">INSPECTING DATE</span>
+                <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
                   {new Date(targetDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
               </div>
 
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-3.5">
-                <span className="text-[9px] uppercase font-bold text-neutral-400 block">TOTAL ROOM UNITS</span>
-                <p className="text-sm sm:text-base font-black text-white italic mt-0.5">
+              <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-3.5">
+                <span className="text-[11px] uppercase font-bold text-neutral-400 block">TOTAL ROOM UNITS</span>
+                <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
                   {aggregateStats.totalUnits} <span className="text-[10px] text-neutral-500 font-normal">Beds/Units</span>
                 </p>
               </div>
 
-              <div className="bg-neutral-900 border border-red-950/80 rounded-xl p-3.5">
-                <span className="text-[9px] uppercase font-bold text-[#E50914] block">BOOKED UNITS</span>
-                <p className="text-sm sm:text-base font-black text-[#E50914] italic mt-0.5">
+              <div className="bg-[#0E1014] border border-red-950/80 rounded-xl p-3.5">
+                <span className="text-[11px] uppercase font-bold text-[#E50914] block">BOOKED UNITS</span>
+                <p className="text-sm sm:text-base font-semibold text-[#E50914] mt-0.5">
                   {aggregateStats.totalOccupied} <span className="text-[10px] text-neutral-400 font-normal">Occupied ({overallOccupancyPct}%)</span>
                 </p>
               </div>
 
-              <div className="bg-neutral-900 border border-emerald-950/80 rounded-xl p-3.5">
-                <span className="text-[9px] uppercase font-bold text-emerald-400 block">VACANT & READY</span>
-                <p className="text-sm sm:text-base font-black text-emerald-400 italic mt-0.5">
+              <div className="bg-[#0E1014] border border-emerald-950/80 rounded-xl p-3.5">
+                <span className="text-[11px] uppercase font-bold text-emerald-400 block">VACANT & READY</span>
+                <p className="text-sm sm:text-base font-semibold text-emerald-400 mt-0.5">
                   {aggregateStats.totalVacant} <span className="text-[10px] text-neutral-400 font-normal">Available</span>
                 </p>
               </div>
@@ -556,7 +556,7 @@ const OwnerDashboard = () => {
               filteredMatrix.map(property => (
                 <div 
                   key={property._id} 
-                  className="bg-[#181818] rounded-2xl border border-[#2a2a2a] overflow-hidden shadow-2xl transition hover:border-[#383838]"
+                  className="bg-[#15181E] rounded-2xl border border-white/[0.08] overflow-hidden shadow-2xl transition hover:border-[#383838]"
                 >
                   {/* Property Header Banner */}
                   <div className="p-5 sm:p-6 bg-[#1f1f1f] border-b border-[#2c2c2c] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -564,18 +564,18 @@ const OwnerDashboard = () => {
                       <img 
                         src={property.images?.[0]?.url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300'} 
                         alt={property.title} 
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[#333333] shadow-md shrink-0"
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-white/[0.1] shadow-md shrink-0"
                       />
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full">
                             {property.category || 'PG'}
                           </span>
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-1">
                             <CheckCircle2 size={10} /> {property.verificationStatus}
                           </span>
                         </div>
-                        <h2 className="text-lg sm:text-2xl font-black text-white italic tracking-tight leading-tight">
+                        <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-tight">
                           {property.title}
                         </h2>
                         <p className="text-xs text-gray-400 font-medium">
@@ -586,10 +586,10 @@ const OwnerDashboard = () => {
 
                     {/* Property Occupancy Badges & Actions */}
                     <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-start md:justify-end">
-                      <div className="px-3.5 py-2 rounded-xl bg-[#141414] border border-[#2e2e2e] text-left">
-                        <span className="text-[9px] font-black uppercase text-gray-400 tracking-wider block">Occupancy Rate</span>
+                      <div className="px-3.5 py-2 rounded-xl bg-[#15181E] border border-white/[0.1] text-left">
+                        <span className="text-[11px] font-semibold uppercase text-gray-400 tracking-wider block">Occupancy Rate</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs sm:text-sm font-black font-mono text-white">
+                          <span className="text-xs sm:text-sm font-semibold font-mono text-white">
                             {property.occupancyRate}%
                           </span>
                           <span className="text-[10px] text-gray-400 font-bold">
@@ -600,13 +600,13 @@ const OwnerDashboard = () => {
 
                       <Link 
                         to={`/property/${property._id}`} 
-                        className="btn-netflix-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition"
+                        className="btn-executive-secondary px-3.5 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition"
                       >
                         <Eye size={13} /> View Live
                       </Link>
                       <Link 
                         to={`/owner/add-room/${property._id}`} 
-                        className="btn-netflix px-3.5 py-2 rounded-xl text-xs font-black uppercase flex items-center gap-1.5 shadow-md shadow-red-950/40 transition"
+                        className="btn-executive px-3.5 py-2 rounded-xl text-xs font-semibold uppercase flex items-center gap-1.5 shadow-md transition"
                       >
                         <Plus size={13} /> Add Room
                       </Link>
@@ -622,7 +622,7 @@ const OwnerDashboard = () => {
                         return (
                           <div 
                             key={room._id} 
-                            className="bg-[#1f1f1f] rounded-2xl border border-[#2e2e2e] p-4 sm:p-5 space-y-4"
+                            className="bg-[#1f1f1f] rounded-2xl border border-white/[0.1] p-4 sm:p-5 space-y-4"
                           >
                             {/* Room Header Line */}
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2c2c2c]">
@@ -632,10 +632,10 @@ const OwnerDashboard = () => {
                                 </div>
                                 <div>
                                   <div className="flex items-center gap-2">
-                                    <h3 className="text-base sm:text-lg font-black text-white italic tracking-tight">
+                                    <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
                                       {room.roomType} UNIT
                                     </h3>
-                                    <span className="text-[9px] font-mono font-bold text-gray-400 bg-[#292929] px-2 py-0.5 rounded-md border border-[#383838]">
+                                    <span className="text-[11px] font-mono font-bold text-gray-400 bg-[#292929] px-2 py-0.5 rounded-md border border-[#383838]">
                                       Γé╣{room.basePrice?.toLocaleString()} / mo
                                     </span>
                                   </div>
@@ -647,7 +647,7 @@ const OwnerDashboard = () => {
 
                               {/* Availability Pill */}
                               <div className="flex items-center gap-2">
-                                <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${
+                                <span className={`px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1.5 ${
                                   room.isFullyBooked
                                     ? 'bg-red-950/50 text-red-400 border border-red-800/50'
                                     : room.availableCount > 0
@@ -665,7 +665,7 @@ const OwnerDashboard = () => {
                                   className="p-1.5 bg-[#292929] hover:bg-[#333333] text-gray-300 hover:text-white rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                                   title="Toggle Stay Details"
                                 >
-                                  <span className="text-[10px] font-black uppercase hidden sm:inline">Stays ({room.allBookings?.length || 0})</span>
+                                  <span className="text-[10px] font-semibold uppercase hidden sm:inline">Stays ({room.allBookings?.length || 0})</span>
                                   {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                                 </button>
                               </div>
@@ -674,7 +674,7 @@ const OwnerDashboard = () => {
                             {/* VISUAL UNIT SLOTS (WHICH ROOM UNITS ARE BOOKED ON WHAT DATE & WHICH ARE NOT BOOKED) */}
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-[10px] font-black uppercase tracking-wider text-gray-400">
+                                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
                                   Bed / Unit Status on {new Date(targetDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}:
                                 </span>
                                 <span className="text-[10px] font-bold text-gray-400">
@@ -695,14 +695,14 @@ const OwnerDashboard = () => {
                                     return (
                                       <div 
                                         key={slot.slotNumber} 
-                                        className="bg-[#242424] border border-red-900/40 rounded-xl p-3.5 space-y-2.5 relative shadow-md hover:border-red-600/50 transition group"
+                                        className="bg-[#1B1F27] border border-red-900/40 rounded-xl p-3.5 space-y-2.5 relative shadow-md hover:border-red-600/50 transition group"
                                       >
                                         <div className="flex items-start justify-between">
                                           <div className="flex items-center gap-2">
-                                            <span className="w-5 h-5 rounded-md bg-red-600/20 text-red-400 font-mono text-[10px] font-black flex items-center justify-center border border-red-800/40">
+                                            <span className="w-5 h-5 rounded-md bg-red-600/20 text-red-400 font-mono text-[10px] font-semibold flex items-center justify-center border border-red-800/40">
                                               #{slot.slotNumber}
                                             </span>
-                                            <span className="text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-950/60 px-2 py-0.5 rounded-md border border-red-900/40">
+                                            <span className="text-[10px] font-semibold uppercase tracking-wider text-red-400 bg-red-950/60 px-2 py-0.5 rounded-md border border-red-900/40">
                                               {isCurrentActive ? "Checked In" : "Confirmed Arrival"}
                                             </span>
                                           </div>
@@ -719,11 +719,11 @@ const OwnerDashboard = () => {
 
                                         {/* Resident Info */}
                                         <div className="flex items-center gap-2 pt-1">
-                                          <div className="w-7 h-7 rounded-full bg-[#333333] border border-[#444444] flex items-center justify-center text-xs font-black text-white shrink-0">
+                                          <div className="w-7 h-7 rounded-full bg-[#333333] border border-[#444444] flex items-center justify-center text-xs font-semibold text-white shrink-0">
                                             {b.tenant?.firstName?.[0] || 'G'}
                                           </div>
                                           <div className="min-w-0">
-                                            <p className="text-xs font-black text-white truncate leading-tight">
+                                            <p className="text-xs font-semibold text-white truncate leading-tight">
                                               {b.tenant?.firstName} {b.tenant?.lastName}
                                             </p>
                                             <p className="text-[10px] text-gray-400 truncate">
@@ -739,12 +739,12 @@ const OwnerDashboard = () => {
                                             <span>ΓåÆ</span>
                                             <span>{checkOutStr}</span>
                                           </div>
-                                          <div className="flex items-center justify-between text-[9px] text-gray-400">
+                                          <div className="flex items-center justify-between text-[11px] text-gray-400">
                                             <span>Duration: {nights} Nights</span>
                                             <span className="text-emerald-400 font-bold">Γé╣{b.totalAmount?.toLocaleString()}</span>
                                           </div>
                                           {slot.isExtended && (
-                                            <div className="text-[9px] font-black text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/40 mt-1">
+                                            <div className="text-[11px] font-semibold text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/40 mt-1">
                                               ΓÜí Stay Extended ({slot.extensions?.length}x)
                                             </div>
                                           )}
@@ -752,21 +752,21 @@ const OwnerDashboard = () => {
 
                                         {/* Vacant From Notice & Check-in / Check-out Quick Log */}
                                         <div className="flex items-center justify-between pt-1 border-t border-[#303030]">
-                                          <span className="text-[9px] text-gray-400 font-medium">
+                                          <span className="text-[11px] text-gray-400 font-medium">
                                             Frees up: {checkOutStr}
                                           </span>
                                           
                                           {b.status === 'CONFIRMED' ? (
                                             <button 
                                               onClick={() => handleStatusUpdate(b._id, 'CHECKED_IN')}
-                                              className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md text-[9px] font-black uppercase transition cursor-pointer"
+                                              className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md text-[11px] font-semibold uppercase transition cursor-pointer"
                                             >
                                               Check-In
                                             </button>
                                           ) : b.status === 'CHECKED_IN' ? (
                                             <button 
                                               onClick={() => handleStatusUpdate(b._id, 'COMPLETED')}
-                                              className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-md text-[9px] font-black uppercase transition cursor-pointer"
+                                              className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-md text-[11px] font-semibold uppercase transition cursor-pointer"
                                             >
                                               Check-Out
                                             </button>
@@ -787,10 +787,10 @@ const OwnerDashboard = () => {
                                       >
                                         <div className="flex items-center justify-between">
                                           <div className="flex items-center gap-2">
-                                            <span className="w-5 h-5 rounded-md bg-amber-600/20 text-amber-400 font-mono text-[10px] font-black flex items-center justify-center border border-amber-800/40">
+                                            <span className="w-5 h-5 rounded-md bg-amber-600/20 text-amber-400 font-mono text-[10px] font-semibold flex items-center justify-center border border-amber-800/40">
                                               #{slot.slotNumber}
                                             </span>
-                                            <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded-md border border-amber-900/40">
+                                            <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded-md border border-amber-900/40">
                                               Vacant Now
                                             </span>
                                           </div>
@@ -803,7 +803,7 @@ const OwnerDashboard = () => {
                                           Next booking begins on <span className="font-bold font-mono">{nextIn}</span> ({slot.tenant?.firstName || "Guest"}).
                                         </p>
 
-                                        <div className="pt-1 border-t border-[#2a2a2a] text-[9px] text-gray-400 flex items-center justify-between">
+                                        <div className="pt-1 border-t border-white/[0.08] text-[11px] text-gray-400 flex items-center justify-between">
                                           <span>Slot #{slot.slotNumber} Ready</span>
                                           <span className="text-emerald-400 font-bold">Free to Host</span>
                                         </div>
@@ -819,10 +819,10 @@ const OwnerDashboard = () => {
                                     >
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                          <span className="w-5 h-5 rounded-md bg-emerald-600/20 text-emerald-400 font-mono text-[10px] font-black flex items-center justify-center border border-emerald-800/40">
+                                          <span className="w-5 h-5 rounded-md bg-emerald-600/20 text-emerald-400 font-mono text-[10px] font-semibold flex items-center justify-center border border-emerald-800/40">
                                             #{slot.slotNumber}
                                           </span>
-                                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-900/40">
+                                          <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-900/40">
                                             ≡ƒƒó Vacant & Available
                                           </span>
                                         </div>
@@ -835,7 +835,7 @@ const OwnerDashboard = () => {
                                         Open for guest reservations across all future calendar dates.
                                       </p>
 
-                                      <div className="pt-1 border-t border-[#2a2a2a] text-[9px] text-emerald-400 font-bold flex items-center justify-between">
+                                      <div className="pt-1 border-t border-white/[0.08] text-[11px] text-emerald-400 font-bold flex items-center justify-between">
                                         <span>Unit Ready for Check-in</span>
                                         <span>Instant Bookable</span>
                                       </div>
@@ -848,7 +848,7 @@ const OwnerDashboard = () => {
                             {/* EXPANDABLE COMPLETE STAY HISTORY FOR THIS ROOM */}
                             {isExpanded && (
                               <div className="pt-3 border-t border-[#2c2c2c] space-y-2 animate-in fade-in duration-200">
-                                <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 block mb-2">
+                                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-2">
                                   All Logged Reservations & History ({room.allBookings?.length || 0})
                                 </span>
 
@@ -861,7 +861,7 @@ const OwnerDashboard = () => {
                                             <span className="font-bold text-white">
                                               {b.tenant?.firstName} {b.tenant?.lastName}
                                             </span>
-                                            <span className={`text-[9px] font-black px-2 py-0.5 rounded ${
+                                            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
                                               b.status === 'CHECKED_IN' ? 'bg-red-950 text-red-400 border border-red-800/40' :
                                               b.status === 'CONFIRMED' ? 'bg-blue-950 text-blue-400 border border-blue-800/40' :
                                               'bg-[#282828] text-gray-400'
@@ -869,7 +869,7 @@ const OwnerDashboard = () => {
                                               {b.status}
                                             </span>
                                             {b.extensions && b.extensions.length > 0 && (
-                                              <span className="text-[9px] font-black text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/40">
+                                              <span className="text-[11px] font-semibold text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/40">
                                                 Extended
                                               </span>
                                             )}
@@ -885,7 +885,7 @@ const OwnerDashboard = () => {
                                           </span>
                                           <button 
                                             onClick={() => setSelectedReceiptBooking(b)}
-                                            className="btn-netflix-secondary px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase flex items-center gap-1"
+                                            className="btn-executive-secondary px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase flex items-center gap-1"
                                           >
                                             <Receipt size={12}/> Receipt
                                           </button>
@@ -894,7 +894,7 @@ const OwnerDashboard = () => {
                                     ))}
                                   </div>
                                 ) : (
-                                  <p className="text-[11px] text-gray-400 italic">No bookings recorded for this room yet.</p>
+                                  <p className="text-[11px] text-gray-400">No bookings recorded for this room yet.</p>
                                 )}
                               </div>
                             )}
@@ -902,15 +902,15 @@ const OwnerDashboard = () => {
                         );
                       })
                     ) : (
-                      <div className="text-center py-10 bg-[#161616] rounded-xl border border-[#262626] p-6">
+                      <div className="text-center py-10 bg-[#161616] rounded-xl border border-white/[0.08] p-6">
                         <Bed size={32} className="mx-auto text-gray-500 mb-2" />
-                        <h4 className="text-sm font-black text-white">No Room Units Configured Yet</h4>
+                        <h4 className="text-sm font-semibold text-white">No Room Units Configured Yet</h4>
                         <p className="text-xs text-gray-400 mt-1 mb-4">
                           Add rooms and define your inventory units to start tracking real-time availability.
                         </p>
                         <Link 
                           to={`/owner/add-room/${property._id}`}
-                          className="btn-netflix px-4 py-2 rounded-xl text-xs font-black uppercase inline-flex items-center gap-1.5"
+                          className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase inline-flex items-center gap-1.5"
                         >
                           <Plus size={14} /> Add First Room
                         </Link>
@@ -920,9 +920,9 @@ const OwnerDashboard = () => {
                 </div>
               ))
             ) : (
-              <div className="text-center py-16 bg-[#181818] rounded-2xl border border-[#2a2a2a] p-8">
+              <div className="text-center py-16 bg-[#15181E] rounded-2xl border border-white/[0.08] p-8">
                 <Building size={40} className="mx-auto text-gray-500 mb-3" />
-                <h3 className="text-lg font-black text-white">No Properties Found</h3>
+                <h3 className="text-lg font-semibold text-white">No Properties Found</h3>
                 <p className="text-xs text-gray-400 mt-1 max-w-sm mx-auto">
                   {selectedPropertyId !== 'ALL' 
                     ? "The selected property has no active listings." 
@@ -931,7 +931,7 @@ const OwnerDashboard = () => {
                 <div className="mt-4">
                   <Link 
                     to="/owner/add-property"
-                    className="btn-netflix px-5 py-2.5 rounded-xl text-xs font-black uppercase"
+                    className="btn-executive px-5 py-2.5 rounded-xl text-xs font-semibold uppercase"
                   >
                     + List New PG
                   </Link>
@@ -948,35 +948,35 @@ const OwnerDashboard = () => {
       {activeTab === 'live' && (
         <div className="space-y-6 animate-in fade-in duration-300">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-5 shadow-xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 shadow-xl">
               <span className="text-[10px] font-extrabold uppercase text-[#E50914] block tracking-wider">CHECKED-IN GUESTS</span>
-              <h2 className="text-3xl font-black text-white italic mt-1 block">
+              <h2 className="text-3xl font-bold text-white mt-1 block">
                 {bookings.filter(b => b.status === 'CHECKED_IN').length}
               </h2>
             </div>
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-5 shadow-xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 shadow-xl">
               <span className="text-[10px] font-extrabold uppercase text-amber-400 block tracking-wider">UPCOMING ARRIVALS</span>
-              <h2 className="text-3xl font-black text-white italic mt-1 block">
+              <h2 className="text-3xl font-bold text-white mt-1 block">
                 {bookings.filter(b => b.status === 'CONFIRMED').length}
               </h2>
             </div>
-            <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-5 shadow-xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 shadow-xl">
               <span className="text-[10px] font-extrabold uppercase text-emerald-400 block tracking-wider">TOTAL STAYS COMPLETED</span>
-              <h2 className="text-3xl font-black text-white italic mt-1 block">
+              <h2 className="text-3xl font-bold text-white mt-1 block">
                 {completedBookings.length}
               </h2>
             </div>
           </div>
 
-          <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-              <h3 className="text-sm font-black text-white uppercase tracking-wider">ACTIVE GUEST STAYS & CHECK-IN QUEUE</h3>
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+              <h3 className="text-sm font-semibold text-white uppercase tracking-wider">ACTIVE GUEST STAYS & CHECK-IN QUEUE</h3>
               <span className="text-xs text-neutral-500 font-bold">{bookings.length} Total Bookings</span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-[10px] uppercase font-black text-neutral-500 border-b border-neutral-800/80">
+                <thead className="text-[10px] uppercase font-semibold text-neutral-500 border-b border-white/[0.08]/80">
                   <tr>
                     <th className="py-2.5">GUEST RESIDENT</th>
                     <th className="py-2.5">PROPERTY & UNIT</th>
@@ -987,7 +987,7 @@ const OwnerDashboard = () => {
                 </thead>
                 <tbody className="divide-y divide-neutral-900">
                   {bookings.map(b => (
-                    <tr key={b._id} className="hover:bg-neutral-900/50 transition">
+                    <tr key={b._id} className="hover:bg-[#0E1014]/50 transition">
                       <td className="py-3">
                         <div className="font-bold text-white">{b.tenant?.firstName} {b.tenant?.lastName}</div>
                         <div className="text-[10px] text-neutral-500">{b.tenant?.email}</div>
@@ -1003,7 +1003,7 @@ const OwnerDashboard = () => {
                         )}
                       </td>
                       <td className="py-3">
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                        <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded ${
                           b.status === 'COMPLETED' ? 'bg-neutral-800 text-neutral-400' :
                           b.status === 'CHECKED_IN' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' :
                           'bg-blue-950 text-blue-400 border border-blue-500/30'
@@ -1015,7 +1015,7 @@ const OwnerDashboard = () => {
                         <div className="flex items-center justify-end gap-1.5">
                           <button 
                             onClick={() => setSelectedReceiptBooking(b)} 
-                            className="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white border border-neutral-800"
+                            className="p-1.5 rounded-lg bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 hover:text-white border border-white/[0.08]"
                             title="View Official Receipt"
                           >
                             <Receipt size={14}/>
@@ -1029,7 +1029,7 @@ const OwnerDashboard = () => {
                               />
                               <button 
                                 onClick={() => handleStatusUpdate(b._id, b.status === 'CONFIRMED' ? 'CHECKED_IN' : 'COMPLETED')} 
-                                className="btn-red-glow px-3 py-1 rounded text-[9px] font-black uppercase shadow"
+                                className="btn-red-glow px-3 py-1 rounded text-[11px] font-semibold uppercase shadow"
                               >
                                 Confirm
                               </button>
@@ -1038,7 +1038,7 @@ const OwnerDashboard = () => {
                             b.status !== 'COMPLETED' && (
                               <button 
                                 onClick={() => { setActionBooking(b._id); setCustomActionDate(new Date().toISOString().slice(0, 16)); }} 
-                                className="bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-700 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg transition cursor-pointer"
+                                className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] text-[10px] font-semibold uppercase px-2.5 py-1 rounded-lg transition cursor-pointer"
                               >
                                 {b.status === 'CONFIRMED' ? 'LOG CHECK-IN' : 'LOG CHECK-OUT'}
                               </button>
@@ -1061,28 +1061,28 @@ const OwnerDashboard = () => {
       {activeTab === 'ledger' && (
         <div className="space-y-5 animate-in fade-in duration-300">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 shadow-xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 shadow-xl">
               <span className="text-[10px] font-extrabold uppercase text-[#E50914] block tracking-wider">TOTAL REALIZED REVENUE</span>
-              <span className="text-3xl sm:text-4xl font-black text-white italic mt-1 block">
+              <span className="text-3xl sm:text-4xl font-bold text-white mt-1 block">
                 ₹{totalRevenue.toLocaleString()}
               </span>
             </div>
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 shadow-xl">
+            <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 shadow-xl">
               <span className="text-[10px] font-extrabold uppercase text-emerald-400 block tracking-wider">SETTLED TRANSACTIONS</span>
-              <span className="text-3xl sm:text-4xl font-black text-white italic mt-1 block">
+              <span className="text-3xl sm:text-4xl font-bold text-white mt-1 block">
                 {completedBookings.length}
               </span>
             </div>
           </div>
 
-          <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
-            <h3 className="text-sm font-black text-white uppercase tracking-wider border-b border-neutral-800 pb-3">
+          <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider border-b border-white/[0.08] pb-3">
               TRANSACTION HISTORY & TAX INVOICES
             </h3>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-[10px] uppercase font-black text-neutral-500 border-b border-neutral-800">
+                <thead className="text-[10px] uppercase font-semibold text-neutral-500 border-b border-white/[0.08]">
                   <tr>
                     <th className="py-2.5">DATE</th>
                     <th className="py-2.5">RESIDENT</th>
@@ -1093,7 +1093,7 @@ const OwnerDashboard = () => {
                 </thead>
                 <tbody className="divide-y divide-neutral-900">
                   {completedBookings.map(b => (
-                    <tr key={b._id} className="hover:bg-neutral-900/50 transition">
+                    <tr key={b._id} className="hover:bg-[#0E1014]/50 transition">
                       <td className="py-3 text-neutral-400">
                         {new Date(b.updatedAt).toLocaleDateString()}
                       </td>
@@ -1103,7 +1103,7 @@ const OwnerDashboard = () => {
                       <td className="py-3 text-neutral-300">
                         {b.property?.title} ({b.room?.roomType})
                       </td>
-                      <td className="py-3 font-black text-white italic">
+                      <td className="py-3 font-semibold text-white">
                         ₹{b.totalAmount?.toLocaleString()}
                       </td>
                       <td className="py-3 text-right">
@@ -1129,7 +1129,7 @@ const OwnerDashboard = () => {
       {activeTab === 'pending_tasks' && (
         <div className="space-y-4 animate-in fade-in duration-300">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-white italic">Active Maintenance Requests</h2>
+            <h2 className="text-xl font-semibold text-white">Active Maintenance Requests</h2>
             <span className="bg-amber-950/80 border border-amber-500/50 text-amber-400 text-xs font-bold px-3 py-1 rounded-full">
               {pendingTickets.length} Requiring Action
             </span>
@@ -1137,27 +1137,27 @@ const OwnerDashboard = () => {
 
           {pendingTickets.length > 0 ? (
             pendingTickets.map(t => (
-              <div key={t._id} className="bg-[#141414] border border-neutral-800 rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl">
+              <div key={t._id} className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="bg-red-950 text-[#E50914] text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                  <span className="bg-red-950 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                     {t.property?.title || "Property"}
                   </span>
-                  <span className="bg-neutral-800 text-neutral-300 text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                  <span className="bg-neutral-800 text-neutral-300 text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                     Room {t.room?.roomNumber || t.room?.roomType || 'Unit'}
                   </span>
-                  <span className="bg-amber-950 text-amber-400 text-[9px] font-black uppercase px-2 py-0.5 rounded">
+                  <span className="bg-amber-950 text-amber-400 text-[11px] font-semibold uppercase px-2 py-0.5 rounded">
                     PRIORITY: {t.priority || 'MEDIUM'}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-black text-white italic">
-                    {t.issueType} <span className="not-italic text-xs font-mono text-neutral-500">#{t._id.slice(-6).toUpperCase()}</span>
+                  <h3 className="text-lg font-semibold text-white">
+                    {t.issueType} <span className="not- text-xs font-mono text-neutral-500">#{t._id.slice(-6).toUpperCase()}</span>
                   </h3>
                   
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 mt-2">
-                    <span className="text-[9px] uppercase font-bold text-neutral-400 block">TENANT DESCRIPTION</span>
-                    <p className="text-xs text-neutral-300 mt-1 italic">"{t.description}"</p>
+                  <div className="bg-[#0E1014] border border-white/[0.08] rounded-2xl p-4 mt-2">
+                    <span className="text-[11px] uppercase font-bold text-neutral-400 block">TENANT DESCRIPTION</span>
+                    <p className="text-xs text-neutral-300 mt-1">"{t.description}"</p>
                     <p className="text-[10px] text-neutral-500 mt-2">
                       Resident: {t.tenant?.firstName} {t.tenant?.lastName} • Reported: {new Date(t.createdAt).toLocaleDateString()}
                     </p>
@@ -1165,19 +1165,19 @@ const OwnerDashboard = () => {
                 </div>
 
                 {/* Manager Resolution Note Box */}
-                <div className="bg-black/50 border border-neutral-800 rounded-2xl p-4 space-y-3">
-                  <span className="text-[9px] uppercase font-bold text-neutral-400 block">MANAGER RESOLUTION NOTE</span>
+                <div className="bg-black/50 border border-white/[0.08] rounded-2xl p-4 space-y-3">
+                  <span className="text-[11px] uppercase font-bold text-neutral-400 block">MANAGER RESOLUTION NOTE</span>
                   <textarea 
                     rows="2"
                     value={resolutionNotes[t._id] || ''} 
                     onChange={e => setResolutionNotes({ ...resolutionNotes, [t._id]: e.target.value })} 
-                    className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white outline-none focus:border-neutral-600"
+                    className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl p-3 text-xs text-white outline-none focus:border-neutral-600"
                     placeholder="E.g. Electrician fixed switchboard."
                   />
                   <button 
                     onClick={() => handleResolveTicket(t._id)}
                     disabled={resolvingId === t._id}
-                    className="w-full btn-red-glow text-white text-xs font-black uppercase py-3 rounded-xl shadow flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full btn-red-glow text-white text-xs font-semibold uppercase py-3 rounded-xl shadow flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {resolvingId === t._id ? <Loader2 size={14} className="animate-spin" /> : <CheckCheck size={14}/>}
                     <span>CONFIRM FIX & CLOSE</span>
@@ -1186,9 +1186,9 @@ const OwnerDashboard = () => {
               </div>
             ))
           ) : (
-            <div className="text-center py-16 bg-[#141414] rounded-3xl border border-neutral-800 p-8">
+            <div className="text-center py-16 bg-[#15181E] rounded-2xl border border-white/[0.08] p-8">
               <CheckCircle2 size={40} className="mx-auto text-emerald-400 mb-2" />
-              <h4 className="text-base font-black text-white italic">All Clear! No Pending Issues</h4>
+              <h4 className="text-base font-semibold text-white">All Clear! No Pending Issues</h4>
               <p className="text-xs text-neutral-400 mt-1">All tenant maintenance requests have been resolved.</p>
             </div>
           )}
@@ -1202,15 +1202,14 @@ const OwnerDashboard = () => {
         <div className="space-y-8 animate-in fade-in duration-300">
           
           {/* 1. SECTION BANNER */}
-          <div className="bg-[#181818] p-6 sm:p-8 rounded-3xl border border-[#2a2a2a] shadow-xl relative overflow-hidden">
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-primary/10 rounded-full blur-[90px] pointer-events-none"></div>
+          <div className="bg-[#15181E] p-6 sm:p-8 rounded-2xl border border-white/[0.08] shadow-xl relative overflow-hidden">
 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 relative z-10">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 bg-primary/15 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-primary border border-primary/30">
+                <div className="inline-flex items-center gap-1.5 bg-primary/15 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider text-primary border border-primary/30">
                   <Handshake size={12} /> Commercial Agreement & Monetization
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-black italic tracking-tight text-white">
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
                   Platform Deal & Partnership Agreement
                 </h2>
                 <p className="text-gray-400 text-xs sm:text-sm max-w-xl">
@@ -1220,15 +1219,15 @@ const OwnerDashboard = () => {
 
               <div className="flex items-center gap-2">
                 {dealData?.kycStatus === 'VERIFIED' ? (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
                     <CheckCircle2 size={14} /> KYC Verified Partner
                   </span>
                 ) : dealData?.kycStatus === 'PENDING' ? (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-950/60 text-amber-400 border border-amber-800/40 animate-pulse">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-950/60 text-amber-400 border border-amber-800/40 animate-pulse">
                     <Clock size={14} /> KYC Review In Progress
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-red-950/60 text-red-400 border border-red-800/40">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-red-950/60 text-red-400 border border-red-800/40">
                     <ShieldAlert size={14} /> KYC Verification Required
                   </span>
                 )}
@@ -1243,15 +1242,15 @@ const OwnerDashboard = () => {
           ) : dealData?.kycStatus !== 'VERIFIED' ? (
             /* 2. PREREQUISITE: KYC NOT VERIFIED STATE */
             <div className="space-y-6">
-              <div className="bg-[#1c1415] rounded-3xl p-6 sm:p-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
+              <div className="bg-[#1c1415] rounded-2xl p-6 sm:p-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
                 <div className="flex flex-col sm:flex-row items-start gap-4">
                   <div className="p-3.5 bg-red-500/15 text-red-400 border border-red-500/30 rounded-2xl shrink-0">
                     <Lock size={28} />
                   </div>
                   <div className="space-y-2 flex-1">
-                    <h3 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
+                    <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight flex items-center gap-2">
                       <span>Identity Verification Prerequisite</span>
-                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-800">
+                      <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-800">
                         Required First
                       </span>
                     </h3>
@@ -1272,7 +1271,7 @@ const OwnerDashboard = () => {
                           </span>
                           <Link 
                             to="/verify-identity" 
-                            className="btn-netflix px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shadow-md shadow-red-950/40"
+                            className="btn-executive px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shadow-md"
                           >
                             <ShieldCheck size={14} /> Resubmit Documents
                           </Link>
@@ -1280,7 +1279,7 @@ const OwnerDashboard = () => {
                       ) : (
                         <Link 
                           to="/verify-identity" 
-                          className="btn-netflix px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shadow-md shadow-red-950/40"
+                          className="btn-executive px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shadow-md"
                         >
                           <ShieldCheck size={14} /> Complete Identity Verification Now
                         </Link>
@@ -1291,12 +1290,12 @@ const OwnerDashboard = () => {
               </div>
 
               {/* PREVIEW OF MONETIZATION DEALS */}
-              <div className="bg-[#181818] rounded-3xl p-6 sm:p-8 border border-[#2a2a2a] space-y-6">
+              <div className="bg-[#15181E] rounded-2xl p-6 sm:p-8 border border-white/[0.08] space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
                     <Sparkles size={14} className="text-amber-400" /> Platform Agreement Preview
                   </div>
-                  <h3 className="text-xl font-black text-white">Monetization Options (Unlocks After KYC)</h3>
+                  <h3 className="text-xl font-semibold text-white">Monetization Options (Unlocks After KYC)</h3>
                   <p className="text-xs text-gray-400 mt-0.5">
                     Review the two commercial partnership models below so you are ready to choose as soon as your identity is approved.
                   </p>
@@ -1304,16 +1303,16 @@ const OwnerDashboard = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 opacity-75">
                   {/* PREVIEW CARD 1: ANNUAL TOKEN */}
-                  <div className="bg-[#202020] rounded-2xl p-6 border border-[#303030] relative space-y-4">
+                  <div className="bg-[#1B1F27] rounded-2xl p-6 border border-[#303030] relative space-y-4">
                     <div className="flex justify-between items-start">
                       <div>
-                        <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 inline-block mb-1">
+                        <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 inline-block mb-1">
                           Option A: Fixed Annual Fee
                         </span>
-                        <h4 className="text-lg font-black text-white">Annual Token Amount Plan</h4>
+                        <h4 className="text-lg font-semibold text-white">Annual Token Amount Plan</h4>
                       </div>
                       <div className="text-right">
-                        <span className="text-2xl font-black italic text-amber-400">₹9,999</span>
+                        <span className="text-2xl font-bold text-amber-400">₹9,999</span>
                         <span className="text-[10px] text-gray-400 block font-bold">/ year</span>
                       </div>
                     </div>
@@ -1336,16 +1335,16 @@ const OwnerDashboard = () => {
                   </div>
 
                   {/* PREVIEW CARD 2: PERCENTAGE SHARE */}
-                  <div className="bg-[#202020] rounded-2xl p-6 border border-[#303030] relative space-y-4">
+                  <div className="bg-[#1B1F27] rounded-2xl p-6 border border-[#303030] relative space-y-4">
                     <div className="flex justify-between items-start">
                       <div>
-                        <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 inline-block mb-1">
+                        <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 inline-block mb-1">
                           Option B: Pay-As-You-Earn
                         </span>
-                        <h4 className="text-lg font-black text-white">Percentage Share Plan</h4>
+                        <h4 className="text-lg font-semibold text-white">Percentage Share Plan</h4>
                       </div>
                       <div className="text-right">
-                        <span className="text-2xl font-black italic text-cyan-400">6%</span>
+                        <span className="text-2xl font-bold text-cyan-400">6%</span>
                         <span className="text-[10px] text-gray-400 block font-bold">/ booking</span>
                       </div>
                     </div>
@@ -1372,25 +1371,25 @@ const OwnerDashboard = () => {
           ) : dealData?.deal?.status === 'ACTIVE' && !isEditingDeal ? (
             /* 3. ACTIVE DEAL VIEW: OFFICIAL PARTNERSHIP CERTIFICATE */
             <div className="space-y-6">
-              <div className="bg-gradient-to-br from-[#1a1c1a] via-[#161616] to-[#1a1414] rounded-3xl p-6 sm:p-10 border border-emerald-900/50 shadow-2xl relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#1a1c1a] via-[#161616] to-[#1a1414] rounded-2xl p-6 sm:p-10 border border-emerald-900/50 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
                 <div className="relative z-10 space-y-6">
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-[#2a2a2a]">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-white/[0.08]">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
                         <Award size={26} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                          <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                             Active Agreement
                           </span>
                           <span className="text-xs text-gray-400 font-mono">
                             Ref: {dealData.deal.agreementReference || 'NEST-AGR-VERIFIED'}
                           </span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-white italic tracking-tight mt-0.5">
+                        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">
                           Official Commercial Partnership Certificate
                         </h3>
                       </div>
@@ -1399,7 +1398,7 @@ const OwnerDashboard = () => {
                     <button
                       type="button"
                       onClick={() => handleCopyRef(dealData.deal.agreementReference)}
-                      className="btn-netflix-secondary px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition"
+                      className="btn-executive-secondary px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5 transition"
                     >
                       {copiedRef ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                       <span>{copiedRef ? "Copied!" : "Copy Reference"}</span>
@@ -1409,8 +1408,8 @@ const OwnerDashboard = () => {
                   {/* Metrics Breakdown */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="bg-[#1c1c1c] p-4 rounded-2xl border border-[#2c2c2c]">
-                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">Active Monetization Plan</span>
-                      <p className="text-lg font-black text-white mt-1">
+                      <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Active Monetization Plan</span>
+                      <p className="text-lg font-semibold text-white mt-1">
                         {dealData.deal.dealType === 'ANNUAL_TOKEN' ? '⚡ Annual Token Plan' : '📈 Pay-As-You-Earn'}
                       </p>
                       <span className="text-[11px] text-gray-400 block mt-0.5">
@@ -1419,8 +1418,8 @@ const OwnerDashboard = () => {
                     </div>
 
                     <div className="bg-[#1c1c1c] p-4 rounded-2xl border border-[#2c2c2c]">
-                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">Booking Commission</span>
-                      <p className="text-lg font-black text-emerald-400 mt-1">
+                      <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Booking Commission</span>
+                      <p className="text-lg font-semibold text-emerald-400 mt-1">
                         {dealData.deal.dealType === 'ANNUAL_TOKEN' ? '0% Commission' : `${dealData.deal.commissionRate || 6}% Commission`}
                       </p>
                       <span className="text-[11px] text-gray-400 block mt-0.5">
@@ -1429,8 +1428,8 @@ const OwnerDashboard = () => {
                     </div>
 
                     <div className="bg-[#1c1c1c] p-4 rounded-2xl border border-[#2c2c2c]">
-                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">Platform Membership Fee</span>
-                      <p className="text-lg font-black text-amber-400 mt-1">
+                      <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Platform Membership Fee</span>
+                      <p className="text-lg font-semibold text-amber-400 mt-1">
                         {dealData.deal.dealType === 'ANNUAL_TOKEN' ? `₹${dealData.deal.annualTokenAmount || 9999} / yr` : '₹0 Upfront'}
                       </p>
                       <span className="text-[11px] text-gray-400 block mt-0.5">
@@ -1439,8 +1438,8 @@ const OwnerDashboard = () => {
                     </div>
 
                     <div className="bg-[#1c1c1c] p-4 rounded-2xl border border-[#2c2c2c]">
-                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">Valid Until</span>
-                      <p className="text-lg font-black text-white mt-1">
+                      <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Valid Until</span>
+                      <p className="text-lg font-semibold text-white mt-1">
                         {dealData.deal.validUntil ? new Date(dealData.deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '365 Days from Sign'}
                       </p>
                       <span className="text-[11px] text-emerald-400 block mt-0.5">
@@ -1450,7 +1449,7 @@ const OwnerDashboard = () => {
                   </div>
 
                   {/* Signatory & Legal Clauses Summary */}
-                  <div className="bg-[#181818] p-5 rounded-2xl border border-[#2a2a2a] space-y-3">
+                  <div className="bg-[#15181E] p-5 rounded-2xl border border-white/[0.08] space-y-3">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-gray-400 border-b border-[#252525] pb-3">
                       <div>
                         <span className="font-bold text-gray-300">Authorized Signatory:</span> {dealData.deal.signatureName || `${user?.firstName} ${user?.lastName || ''}`}
@@ -1487,7 +1486,7 @@ const OwnerDashboard = () => {
                     <button
                       type="button"
                       onClick={() => setIsEditingDeal(true)}
-                      className="btn-netflix-secondary px-5 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-2 transition"
+                      className="btn-executive-secondary px-5 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-2 transition"
                     >
                       <RefreshCcw size={14} /> Switch / Change Partnership Model
                     </button>
@@ -1498,13 +1497,13 @@ const OwnerDashboard = () => {
           ) : (
             /* 4. DEAL SELECTION & SIGNING INTERFACE */
             <form onSubmit={handleSignDeal} className="space-y-8">
-              <div className="bg-[#181818] rounded-3xl p-6 sm:p-8 border border-[#2a2a2a] shadow-xl space-y-6">
+              <div className="bg-[#15181E] rounded-2xl p-6 sm:p-8 border border-white/[0.08] shadow-xl space-y-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                   <div>
-                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 inline-block mb-1">
+                    <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 inline-block mb-1">
                       KYC Verification Passed • Agreement Selection
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-black text-white italic tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                       Choose Your Commercial Model
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
@@ -1528,34 +1527,34 @@ const OwnerDashboard = () => {
                   {/* PLAN 1: ANNUAL TOKEN PLAN */}
                   <div
                     onClick={() => setSelectedPlan('ANNUAL_TOKEN')}
-                    className={`p-6 sm:p-8 rounded-3xl border-2 transition-all cursor-pointer relative space-y-5 ${
+                    className={`p-6 sm:p-8 rounded-2xl border-2 transition-all cursor-pointer relative space-y-5 ${
                       selectedPlan === 'ANNUAL_TOKEN'
                         ? 'bg-gradient-to-b from-[#241b14] to-[#181818] border-amber-500 shadow-xl shadow-amber-950/30'
                         : 'bg-[#1e1e1e] border-[#2e2e2e] hover:border-[#444444]'
                     }`}
                   >
                     <div className="flex justify-between items-start">
-                      <span className="text-[10px] font-black uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                      <span className="text-[10px] font-semibold uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
                         Fixed Annual Fee • Highest Margin
                       </span>
                       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                         selectedPlan === 'ANNUAL_TOKEN' ? 'border-amber-400 bg-amber-400' : 'border-gray-500'
                       }`}>
-                        {selectedPlan === 'ANNUAL_TOKEN' && <Check size={12} className="text-black font-black" />}
+                        {selectedPlan === 'ANNUAL_TOKEN' && <Check size={12} className="text-black font-semibold" />}
                       </div>
                     </div>
 
                     <div>
-                      <h4 className="text-2xl font-black text-white tracking-tight">Annual Token Plan</h4>
+                      <h4 className="text-2xl font-bold text-white tracking-tight">Annual Token Plan</h4>
                       <p className="text-xs text-gray-400 mt-0.5">Pay once a year, enjoy zero commission cuts on guest bookings.</p>
                     </div>
 
-                    <div className="py-2 border-y border-[#333333] flex items-baseline gap-2">
-                      <span className="text-3xl sm:text-4xl font-black italic text-amber-400">₹9,999</span>
+                    <div className="py-2 border-y border-white/[0.1] flex items-baseline gap-2">
+                      <span className="text-3xl sm:text-4xl font-bold text-amber-400">₹9,999</span>
                       <span className="text-xs font-bold text-gray-400 uppercase">/ 1 Year (365 Days)</span>
                     </div>
 
-                    <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-xs font-black text-amber-300 flex items-center gap-2">
+                    <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-xs font-semibold text-amber-300 flex items-center gap-2">
                       <Award size={16} /> 0% Platform Commission (You keep 100% of guest rent)
                     </div>
 
@@ -1582,34 +1581,34 @@ const OwnerDashboard = () => {
                   {/* PLAN 2: PERCENTAGE SHARE PLAN */}
                   <div
                     onClick={() => setSelectedPlan('COMMISSION_PERCENTAGE')}
-                    className={`p-6 sm:p-8 rounded-3xl border-2 transition-all cursor-pointer relative space-y-5 ${
+                    className={`p-6 sm:p-8 rounded-2xl border-2 transition-all cursor-pointer relative space-y-5 ${
                       selectedPlan === 'COMMISSION_PERCENTAGE'
                         ? 'bg-gradient-to-b from-[#142024] to-[#181818] border-cyan-500 shadow-xl shadow-cyan-950/30'
                         : 'bg-[#1e1e1e] border-[#2e2e2e] hover:border-[#444444]'
                     }`}
                   >
                     <div className="flex justify-between items-start">
-                      <span className="text-[10px] font-black uppercase px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                      <span className="text-[10px] font-semibold uppercase px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
                         Pay-As-You-Earn • Zero Upfront Cost
                       </span>
                       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                         selectedPlan === 'COMMISSION_PERCENTAGE' ? 'border-cyan-400 bg-cyan-400' : 'border-gray-500'
                       }`}>
-                        {selectedPlan === 'COMMISSION_PERCENTAGE' && <Check size={12} className="text-black font-black" />}
+                        {selectedPlan === 'COMMISSION_PERCENTAGE' && <Check size={12} className="text-black font-semibold" />}
                       </div>
                     </div>
 
                     <div>
-                      <h4 className="text-2xl font-black text-white tracking-tight">Percentage Share Plan</h4>
+                      <h4 className="text-2xl font-bold text-white tracking-tight">Percentage Share Plan</h4>
                       <p className="text-xs text-gray-400 mt-0.5">Pay only when you earn from confirmed guest stays.</p>
                     </div>
 
-                    <div className="py-2 border-y border-[#333333] flex items-baseline gap-2">
-                      <span className="text-3xl sm:text-4xl font-black italic text-cyan-400">6%</span>
+                    <div className="py-2 border-y border-white/[0.1] flex items-baseline gap-2">
+                      <span className="text-3xl sm:text-4xl font-bold text-cyan-400">6%</span>
                       <span className="text-xs font-bold text-gray-400 uppercase">/ Confirmed Booking</span>
                     </div>
 
-                    <div className="p-3 bg-cyan-950/30 border border-cyan-800/40 rounded-xl text-xs font-black text-cyan-300 flex items-center gap-2">
+                    <div className="p-3 bg-cyan-950/30 border border-cyan-800/40 rounded-xl text-xs font-semibold text-cyan-300 flex items-center gap-2">
                       <Percent size={16} /> ₹0 Upfront Fee (Pay only on actual bookings)
                     </div>
 
@@ -1635,8 +1634,8 @@ const OwnerDashboard = () => {
                 </div>
 
                 {/* AGREEMENT TERMS & LEGAL CLAUSES */}
-                <div className="bg-[#202020] rounded-2xl p-5 border border-[#303030] space-y-3">
-                  <h5 className="text-xs font-black uppercase tracking-wider text-gray-300 flex items-center gap-2">
+                <div className="bg-[#1B1F27] rounded-2xl p-5 border border-[#303030] space-y-3">
+                  <h5 className="text-xs font-semibold uppercase tracking-wider text-gray-300 flex items-center gap-2">
                     <FileText size={14} className="text-primary" /> Key Partnership Clauses & SLA Commitments
                   </h5>
                   <div className="text-xs text-gray-400 space-y-2 leading-relaxed">
@@ -1671,7 +1670,7 @@ const OwnerDashboard = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div>
-                      <label className="text-[10px] font-black uppercase tracking-wider text-gray-400 block mb-1.5">
+                      <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
                         Authorized Signatory Full Legal Name
                       </label>
                       <input 
@@ -1679,7 +1678,7 @@ const OwnerDashboard = () => {
                         value={signatoryName}
                         onChange={e => setSignatoryName(e.target.value)}
                         placeholder="Enter your full legal name"
-                        className="w-full bg-[#242424] text-white p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-[#383838]"
+                        className="w-full bg-[#1B1F27] text-white p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-[#383838]"
                         required
                       />
                     </div>
@@ -1688,7 +1687,7 @@ const OwnerDashboard = () => {
                       <button
                         type="submit"
                         disabled={submittingDeal || !agreedToClauses}
-                        className="w-full btn-netflix py-3 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-950/50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                        className="w-full btn-executive py-3 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition"
                       >
                         {submittingDeal ? (
                           <Loader2 size={16} className="animate-spin" />

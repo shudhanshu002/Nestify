@@ -159,7 +159,7 @@ const PropertyMap = ({
   }, [properties, centerCoords]);
 
   return (
-    <div className="relative w-full rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-gray-100" style={{ height }}>
+    <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-gray-100" style={{ height }}>
       <MapContainer 
         center={initialCenter} 
         zoom={12} 
@@ -203,11 +203,11 @@ const PropertyMap = ({
                       alt={prop.title}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2 left-2 bg-gray-900/80 backdrop-blur-md text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full">
+                    <div className="absolute top-2 left-2 bg-gray-900/80 backdrop-blur-md text-white text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full">
                       {prop.category || 'PG'}
                     </div>
                     {prop.averageRating > 0 && (
-                      <div className="absolute top-2 right-2 bg-emerald-600 text-white px-2 py-0.5 rounded-lg flex items-center gap-1 text-[10px] font-black shadow-md">
+                      <div className="absolute top-2 right-2 bg-emerald-600 text-white px-2 py-0.5 rounded-lg flex items-center gap-1 text-[10px] font-semibold shadow-md">
                         <Star size={10} className="fill-white" />
                         <span>{prop.averageRating.toFixed(1)}</span>
                       </div>
@@ -215,7 +215,7 @@ const PropertyMap = ({
                   </div>
                   
                   <div>
-                    <h4 className="font-black text-sm text-gray-900 leading-tight line-clamp-1">{prop.title}</h4>
+                    <h4 className="font-semibold text-sm text-gray-900 leading-tight line-clamp-1">{prop.title}</h4>
                     <p className="text-[11px] font-bold text-gray-400 flex items-center gap-1 mt-0.5">
                       <MapPin size={11} className="text-primary shrink-0" />
                       <span className="truncate">{prop.location?.address ? `${prop.location.address}, ` : ''}{prop.location?.city}</span>
@@ -225,7 +225,7 @@ const PropertyMap = ({
                   {prop.rooms && prop.rooms.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {prop.rooms.slice(0, 2).map((r, ri) => (
-                        <span key={ri} className="text-[9px] font-bold bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+                        <span key={ri} className="text-[11px] font-bold bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
                           {r.roomType} • ₹{r.basePrice?.toLocaleString()}
                         </span>
                       ))}
@@ -234,8 +234,8 @@ const PropertyMap = ({
 
                   <div className="flex items-center justify-between pt-1 border-t border-gray-100">
                     <div>
-                      <span className="text-[9px] font-black uppercase text-gray-400 block">From</span>
-                      <p className="text-base font-black text-gray-900 font-mono">
+                      <span className="text-[11px] font-semibold uppercase text-gray-400 block">From</span>
+                      <p className="text-base font-semibold text-gray-900 font-mono">
                         ₹{(prop.basePrice || 0).toLocaleString()}
                         <span className="text-[10px] text-gray-400 font-normal">/mo</span>
                       </p>
@@ -243,7 +243,7 @@ const PropertyMap = ({
 
                     <button 
                       onClick={() => navigate(`/property/${prop._id}`)}
-                      className="bg-primary hover:bg-rose-600 text-white px-3.5 py-1.5 rounded-xl font-black text-[10px] uppercase flex items-center gap-1 transition shadow-md"
+                      className="bg-primary hover:bg-rose-600 text-white px-3.5 py-1.5 rounded-xl font-semibold text-[10px] uppercase flex items-center gap-1 transition shadow-md"
                     >
                       View <ArrowRight size={11}/>
                     </button>
@@ -257,7 +257,7 @@ const PropertyMap = ({
 
       {/* Floating Controls Overlay */}
       <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
-        <label className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-gray-100 flex items-center gap-2 cursor-pointer text-xs font-black text-gray-800 hover:bg-white transition select-none">
+        <label className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-gray-100 flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-800 hover:bg-white transition select-none">
           <input 
             type="checkbox" 
             checked={searchOnMove} 
@@ -268,7 +268,7 @@ const PropertyMap = ({
         </label>
       </div>
 
-      <div className="absolute bottom-4 left-4 z-[1000] bg-gray-950/80 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
+      <div className="absolute bottom-4 left-4 z-[1000] bg-gray-950/80 backdrop-blur-md text-white text-[10px] font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
         {properties.length} Stays Mapped
       </div>
     </div>

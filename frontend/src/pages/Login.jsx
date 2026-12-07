@@ -41,21 +41,18 @@ const Login = () => {
 
   return (
     <div className="flex min-h-[85vh] items-center justify-center px-4 py-8 sm:py-12 text-white">
-      <div className="w-full max-w-md space-y-7 bg-[#181818]/95 backdrop-blur-xl p-7 sm:p-9 rounded-[2.5rem] shadow-2xl border border-[#2a2a2a] text-white relative overflow-hidden">
+      <div className="w-full max-w-md space-y-6 bg-[#15181E] p-7 sm:p-9 rounded-2xl shadow-2xl border border-white/[0.08] text-white relative overflow-hidden">
         
-        {/* Subtle Netflix Ambient Red Backlight Glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-36 bg-primary/20 rounded-full blur-3xl pointer-events-none animate-netflix-pulse"></div>
-
         {/* Brand Header */}
         <div className="text-center relative z-10 flex flex-col items-center">
-          <div className="mb-3 hover:scale-105 transition-transform duration-200">
+          <div className="mb-3">
             <Logo size="lg" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Welcome Back
+          <h2 className="text-2xl font-bold text-white tracking-tight">
+            Sign in to Nestify
           </h2>
-          <p className="mt-1 text-gray-400 font-medium text-xs sm:text-sm">
-            Sign in to manage leases, escrow stays, & grievances
+          <p className="mt-1 text-gray-400 text-xs sm:text-sm">
+            Manage your leases, escrow stays, and requests
           </p>
         </div>
 
@@ -71,11 +68,11 @@ const Login = () => {
         {/* Divider */}
         <div className="relative my-2">
           <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t border-[#2a2a2a]"></span>
+            <span className="w-full border-t border-white/[0.08]"></span>
           </div>
-          <div className="relative flex justify-center text-[10px] uppercase">
-            <span className="bg-[#181818] px-3 text-gray-400 font-bold tracking-widest">
-              Or Sign In With Email
+          <div className="relative flex justify-center text-xs">
+            <span className="bg-[#15181E] px-3 text-gray-400 font-medium">
+              Or continue with email
             </span>
           </div>
         </div>
@@ -83,90 +80,90 @@ const Login = () => {
         {/* Error Notification Banner */}
         {error && (
           <div className="p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
-            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#D91E2A] mt-1.5 shrink-0"></div>
             <span>{error}</span>
           </div>
         )}
 
         {/* Standard Email/Password Form */}
         <form onSubmit={handleEmailLogin} className="space-y-4">
-          <div className="space-y-1">
-            <label className="text-[10px] font-black uppercase text-gray-400 ml-1">
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-gray-300 ml-0.5 block">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute left-4 top-3.5 text-gray-400" size={17} />
+              <Mail className="absolute left-3.5 top-3 text-gray-400" size={17} />
               <input
                 type="email"
                 required
                 value={formData.email}
-                className="w-full rounded-2xl bg-[#222222] border border-[#333333] py-3.5 pl-11 pr-4 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium"
-                placeholder="name@email.com"
+                className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-4 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                placeholder="name@company.com"
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <div className="flex justify-between items-center px-1">
-              <label className="text-[10px] font-black uppercase text-gray-400">
+          <div className="space-y-1.5">
+            <div className="flex justify-between items-center px-0.5">
+              <label className="text-xs font-medium text-gray-300">
                 Password
               </label>
               <Link 
                 to="/forgot-password" 
-                className="text-[11px] font-bold text-primary hover:underline"
+                className="text-xs font-medium text-[#E63946] hover:underline"
               >
-                Forgot Password?
+                Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-4 top-3.5 text-gray-400" size={17} />
+              <Lock className="absolute left-3.5 top-3 text-gray-400" size={17} />
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={formData.password}
-                className="w-full rounded-2xl bg-[#222222] border border-[#333333] py-3.5 pl-11 pr-11 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium"
+                className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-11 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
                 placeholder="••••••••"
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3.5 text-gray-400 hover:text-white transition cursor-pointer"
+                className="absolute right-3.5 top-3 text-gray-400 hover:text-white transition cursor-pointer"
                 title={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </div>
           </div>
 
           {/* Remember Me */}
-          <div className="flex items-center justify-between px-1">
-            <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300 font-medium select-none">
+          <div className="flex items-center justify-between px-0.5">
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#333333] bg-[#222222] text-primary focus:ring-primary accent-primary cursor-pointer"
+                className="w-4 h-4 rounded border-white/20 bg-[#0E1014] text-[#D91E2A] focus:ring-[#D91E2A] accent-[#D91E2A] cursor-pointer"
               />
-              <span>Remember this device</span>
+              <span>Keep me signed in</span>
             </label>
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full btn-netflix py-3.5 rounded-2xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer shadow-lg shadow-red-950/40"
+            className="w-full btn-executive py-3 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
           >
-            {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : <LogIn size={20} />}
+            {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <LogIn size={18} />}
             <span>Sign In</span>
           </button>
         </form>
 
         {/* Bottom Switch Link */}
-        <p className="text-center text-xs sm:text-sm font-medium text-gray-400">
+        <p className="text-center text-xs sm:text-sm text-gray-400">
           New to Nestify?{' '}
-          <Link to="/register" className="text-primary font-black hover:underline">
+          <Link to="/register" className="text-[#E63946] font-semibold hover:underline">
             Create an account
           </Link>
         </p>

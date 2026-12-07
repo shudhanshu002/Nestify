@@ -29,9 +29,9 @@ const TenantDashboard = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8 px-4">
       {/* Header with KYC Status */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-6 rounded-3xl border border-gray-100 shadow-sm gap-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-6 rounded-2xl border border-gray-100 shadow-sm gap-4">
         <div>
-          <h1 className="text-2xl font-black text-gray-900">Welcome, {user?.firstName}</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Welcome, {user?.firstName}</h1>
           <p className="text-gray-500 text-sm">Manage your stays and legal documents</p>
         </div>
         <div className={`px-4 py-2 rounded-xl flex items-center gap-2 border font-bold text-sm ${
@@ -49,7 +49,7 @@ const TenantDashboard = () => {
 
           {bookings.length > 0 ? (
             bookings.map((booking) => (
-              <div key={booking._id} className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+              <div key={booking._id} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
                 <div className="flex justify-between items-start">
                   <div className="flex gap-4">
                     <img src={booking.property?.images?.[0]?.url || 'https://via.placeholder.com/150'} className="w-16 h-16 rounded-xl object-cover" alt="" />
@@ -58,7 +58,7 @@ const TenantDashboard = () => {
                       <p className="text-xs text-gray-500">{booking.room?.roomType} • ₹{booking.totalAmount?.toLocaleString() || booking.totalPrice}</p>
                     </div>
                   </div>
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
+                  <span className={`px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest ${
                     booking.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' : 
                     booking.status === 'CHECKED_IN' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'
                   }`}>
@@ -69,7 +69,7 @@ const TenantDashboard = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-6">
                   <button 
                     onClick={() => setSelectedReceiptBooking(booking)}
-                    className="flex items-center justify-center gap-1.5 p-2.5 bg-gray-900 text-white rounded-xl text-xs font-black hover:bg-primary transition shadow-sm"
+                    className="flex items-center justify-center gap-1.5 p-2.5 bg-gray-900 text-white rounded-xl text-xs font-semibold hover:bg-primary transition shadow-sm"
                   >
                     <Receipt size={14} /> Receipt
                   </button>
@@ -86,7 +86,7 @@ const TenantDashboard = () => {
               </div>
             ))
           ) : (
-            <div className="bg-white py-20 text-center rounded-3xl border border-dashed border-gray-300">
+            <div className="bg-white py-20 text-center rounded-2xl border border-dashed border-gray-300">
               <p className="text-gray-400">No active bookings found. Ready to move in?</p>
               <Link to="/" className="text-primary font-bold mt-2 block hover:underline">Explore Properties</Link>
             </div>
@@ -95,7 +95,7 @@ const TenantDashboard = () => {
 
         {/* Right Sidebar: Quick Actions */}
         <div className="space-y-6">
-          <div className="bg-gray-900 text-white p-6 rounded-3xl shadow-xl">
+          <div className="bg-gray-900 text-white p-6 rounded-2xl shadow-xl">
             <h3 className="font-bold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-4">
               <li 
@@ -124,7 +124,7 @@ const TenantDashboard = () => {
               </li>
               <li className="flex items-center justify-between text-sm opacity-80 hover:opacity-100 cursor-pointer">
                 <span>Refer a Friend</span>
-                <span className="bg-primary text-[8px] px-2 py-0.5 rounded-full font-black">EARN ₹500</span>
+                <span className="bg-primary text-[11px] px-2 py-0.5 rounded-full font-semibold">EARN ₹500</span>
               </li>
             </ul>
           </div>
