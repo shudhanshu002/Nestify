@@ -6,3 +6,18 @@ dist/
 build/
 *.log
 .DS_Store
+
+# Terraform artifacts & secrets
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Puppet runtime / local facts
+devops/puppet/hiera/terraform_facts.yaml
