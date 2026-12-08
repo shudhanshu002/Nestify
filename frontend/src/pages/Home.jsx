@@ -8,7 +8,7 @@ import CategoryFilter from '../components/CategoryFilter';
 import { 
   Search, Loader2, Sparkles, MapPin, ShieldCheck, 
   Utensils, Zap, Wifi, Star, ArrowRight, LayoutGrid, 
-  List, Map as MapIcon, ChevronRight, ChevronDown, Gift, 
+  List, Map as MapIcon, ChevronLeft, ChevronRight, ChevronDown, Gift, 
   CheckCircle2, X, Building2, Clock, Lock, FileText, 
   Check, HelpCircle, Quote, UserCheck, ThumbsUp, Calendar, 
   CreditCard, Shield, Bed, Eye
@@ -118,7 +118,12 @@ const TenantDiscoveryHome = ({ user }) => {
     const [homeView, setHomeView] = useState('collections'); // 'collections', 'grid', 'map'
     const [expandedFaq, setExpandedFaq] = useState(null);
     const [peekProperty, setPeekProperty] = useState(null);
+    const [peekImgIdx, setPeekImgIdx] = useState(0);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        setPeekImgIdx(0);
+    }, [peekProperty?._id]);
     const [currentVideoIdx, setCurrentVideoIdx] = useState(0);
 
     // Auto-cycle city background videos smoothly
@@ -841,7 +846,16 @@ const TenantDiscoveryHome = ({ user }) => {
             </section>
 
             {/* QUICK PEEK PREVIEW MODAL */}
-            {peekProperty && (
+            {peekProperty && (() => {
+                const peekImages = (peekProperty.images || [])
+                    .map(img => (typeof img === 'string' ? img : img?.url || img?.secure_url || ''))
+                    .filter(Boolean);
+                const resolvedPeekImgs = peekImages.length > 0
+                    ? peekImages
+                    : ['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80'];
+                const activePeekIdx = peekImgIdx < resolvedPeekImgs.length ? peekImgIdx : 0;
+
+                return (
                 <div 
                     onClick={() => setPeekProperty(null)}
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
@@ -851,20 +865,21 @@ const TenantDiscoveryHome = ({ user }) => {
                         className="relative w-full max-w-2xl bg-[#15181E] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl"
                     >
                         <button 
+                            type="button"
                             onClick={() => setPeekProperty(null)}
-                            className="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg bg-black/70 hover:bg-white text-white hover:text-black flex items-center justify-center transition border border-white/15 cursor-pointer"
+                            className="absolute top-4 right-4 z-30 w-8 h-8 rounded-lg bg-black/70 hover:bg-white text-white hover:text-black flex items-center justify-center transition border border-white/15 cursor-pointer"
                         >
                             <X size={16} />
                         </button>
 
-                        <div className="relative h-60 sm:h-72 w-full">
+                        <div className="relative h-64 sm:h-76 w-full bg-[#0E1014]">
                             <img 
-                                src={peekProperty.images?.[0]?.url || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80'} 
+                                src={resolvedPeekImgs[activePeekIdx]} 
                                 alt={peekProperty.title}
                                 className="w-full h-full object-cover" 
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#15181E] via-transparent to-black/30"></div>
-                            <div className="absolute top-4 left-4 flex items-center gap-2">
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#15181E] via-transparent to-black/30 pointer-events-none"></div>
+                            <div className="absolute top-4 left-4 flex items-center gap-2 z-20 pointer-events-none">
                                 <span className="bg-[#D91E2A] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
                                     Verified Stay
                                 </span>
@@ -872,7 +887,29 @@ const TenantDiscoveryHome = ({ user }) => {
                                     {peekProperty.tier || 'Flagship'}
                                 </span>
                             </div>
-                            <div className="absolute bottom-4 left-5 right-5">
+
+                            {resolvedPeekImgs.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={() => setPeekImgIdx((prev) => (prev - 1 + resolvedPeekImgs.length) % resolvedPeekImgs.length)}
+                                        aria-label="Previous photo"
+                                        className="absolute left-3 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center z-30 cursor-pointer transition"
+                                    >
+                                        <ChevronLeft size={18} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setPeekImgIdx((prev) => (prev + 1) % resolvedPeekImgs.length)}
+                                        aria-label="Next photo"
+                                        className="absolute right-3 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center z-30 cursor-pointer transition"
+                                    >
+                                        <ChevronRight size={18} />
+                                    </button>
+                                </>
+                            )}
+
+                            <div className="absolute bottom-4 left-5 right-5 z-20 pointer-events-none">
                                 <h3 className="text-2xl font-bold text-white drop-shadow">{peekProperty.title}</h3>
                                 <p className="text-xs text-gray-300 flex items-center gap-1 mt-0.5">
                                     <MapPin size={13} className="text-[#D91E2A]" />
@@ -910,7 +947,8 @@ const TenantDiscoveryHome = ({ user }) => {
                         </div>
                     </div>
                 </div>
-            )}
+                );
+            })()}
 
         </div>
     );

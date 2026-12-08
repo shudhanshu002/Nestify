@@ -1,19 +1,36 @@
-import { useContext } from 'react';
-import { Heart, MapPin, Star, ShieldCheck, ArrowRight, Eye } from 'lucide-react';
+import { useContext, useState } from 'react';
+import { Heart, MapPin, Star, ShieldCheck, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+
+const FALLBACK_CARD_IMAGE = 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
 
 const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
   const navigate = useNavigate();
   const { user, isWishlisted, toggleWishlist } = useContext(AuthContext);
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
 
   if (!property) return null;
 
   const isLiked = isWishlisted(property._id);
 
-  const images = property.images && property.images.length > 0 
-    ? property.images 
-    : [{ url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500' }];
+  const rawImages = (property.images || [])
+    .map(img => (typeof img === 'string' ? img : img?.url || img?.secure_url || ''))
+    .filter(Boolean);
+  const images = rawImages.length > 0 ? rawImages : [FALLBACK_CARD_IMAGE];
+  const safeImgIdx = activeImgIdx < images.length ? activeImgIdx : 0;
+
+  const handlePrevImg = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveImgIdx((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNextImg = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveImgIdx((prev) => (prev + 1) % images.length);
+  };
 
   const roomPrices = (property.rooms || []).map(r => r.basePrice).filter(p => typeof p === 'number' && p > 0);
   const basePrice = roomPrices.length > 0 
@@ -54,16 +71,17 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
     >
       <div>
         {/* 1. IMAGE & BADGES */}
-        <div className="relative h-48 w-full overflow-hidden bg-[#1B1F27]">
+        <div className="relative h-52 w-full overflow-hidden bg-[#1B1F27]">
           <img 
-            src={images[0]?.url} 
+            src={images[safeImgIdx]} 
             alt={property.title}
+            onError={(e) => { e.currentTarget.src = FALLBACK_CARD_IMAGE; }}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014]/90 via-transparent to-black/30 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014]/90 via-transparent to-black/35 pointer-events-none"></div>
 
           {/* Top Badges */}
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+          <div className="absolute top-3 left-3 flex items-center gap-1.5 z-20 pointer-events-none">
             <span className="bg-[#D91E2A] text-white text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md shadow-sm">
               {property.verificationStatus === 'VERIFIED' ? 'Verified' : `${matchScore}% Rated`}
             </span>
@@ -74,8 +92,9 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
 
           {/* Wishlist Heart */}
           <button 
+            type="button"
             onClick={handleHeartClick}
-            className={`absolute top-3 right-3 w-8 h-8 rounded-lg backdrop-blur-md transition flex items-center justify-center z-10 cursor-pointer border ${
+            className={`absolute top-3 right-3 w-8 h-8 rounded-lg backdrop-blur-md transition flex items-center justify-center z-20 cursor-pointer border ${
               isLiked ? 'bg-[#D91E2A] border-[#D91E2A] text-white' : 'bg-black/60 border-white/15 text-white hover:bg-[#D91E2A] hover:border-[#D91E2A]'
             }`}
             title={isLiked ? "Remove from Saved Stays" : "Save to Wishlist"}
@@ -83,11 +102,54 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
             <Heart size={14} className={isLiked ? 'fill-white text-white' : ''} />
           </button>
 
-          {/* Bottom Overlay: Rating and Beds left */}
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs z-10">
+          {/* Left / Right Image Slider Arrows (positioned cleanly above bottom rating bar) */}
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={handlePrevImg}
+                aria-label="Previous property photo"
+                className="absolute left-2.5 top-[46%] -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition z-30 cursor-pointer shadow-lg backdrop-blur-sm"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextImg}
+                aria-label="Next property photo"
+                className="absolute right-2.5 top-[46%] -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition z-30 cursor-pointer shadow-lg backdrop-blur-sm"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </>
+          )}
+
+          {/* Bottom Overlay: Rating, Dots and Beds left */}
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs z-20 pointer-events-none">
             <span className="text-amber-400 font-semibold flex items-center gap-1 bg-black/75 px-2 py-0.5 rounded-md backdrop-blur-md tabular-nums">
               <Star size={11} fill="currentColor" /> {rating.toFixed(1)} ({reviewCount})
             </span>
+
+            {images.length > 1 && (
+              <div className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-full pointer-events-auto">
+                {images.map((_, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    aria-label={`Photo ${i + 1}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setActiveImgIdx(i);
+                    }}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      safeImgIdx === i ? 'w-3 bg-[#D91E2A]' : 'w-1.5 bg-white/45 hover:bg-white/80'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+
             <span className="bg-emerald-950/85 text-emerald-300 text-[11px] font-medium px-2 py-0.5 rounded-md border border-emerald-500/30 tabular-nums">
               {totalBedsLeft} beds left
             </span>

@@ -29,9 +29,14 @@ const PropertyHorizontalCard = ({ property }) => {
   const { user, isWishlisted, toggleWishlist } = useContext(AuthContext);
   const isLiked = isWishlisted(property?._id);
 
-  const images = property.images && property.images.length > 0 
-    ? property.images 
-    : [{ url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600' }];
+  const rawImages = (property.images || [])
+    .map(img => (typeof img === 'string' ? img : img?.url || img?.secure_url || ''))
+    .filter(Boolean);
+  const images = rawImages.length > 0
+    ? rawImages
+    : ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80'];
+  const safeImgIdx = activeImageIndex < images.length ? activeImageIndex : 0;
+  const reviewCount = property.numReviews ?? property.reviews?.length ?? 0;
 
   const roomPrices = (property.rooms || []).map(r => r.basePrice).filter(p => typeof p === 'number' && p > 0);
   const basePrice = roomPrices.length > 0 
@@ -80,13 +85,14 @@ const PropertyHorizontalCard = ({ property }) => {
       {/* 1. IMAGE GALLERY CONTAINER */}
       <div className="relative w-full md:w-80 h-64 md:h-68 shrink-0 overflow-hidden rounded-xl bg-[#0E1014]">
         <img 
-          src={images[activeImageIndex]?.url} 
+          src={images[safeImgIdx]} 
           alt={property.title}
+          onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80'; }}
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
         />
 
         {/* Collection / Flagship Badge */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-20 pointer-events-none">
           <span className={`${tierBadge.bg} text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md shadow-sm flex items-center gap-1`}>
             <span>{tierBadge.icon}</span>
             <span>{tierBadge.label}</span>
@@ -100,6 +106,7 @@ const PropertyHorizontalCard = ({ property }) => {
 
         {/* Wishlist Button */}
         <button 
+          type="button"
           onClick={async (e) => {
             e.stopPropagation();
             if (!user) {
@@ -108,7 +115,7 @@ const PropertyHorizontalCard = ({ property }) => {
             }
             await toggleWishlist(property._id);
           }}
-          className={`absolute top-3 right-3 p-2 rounded-lg backdrop-blur-md transition-all shadow-sm z-10 cursor-pointer border ${
+          className={`absolute top-3 right-3 p-2 rounded-lg backdrop-blur-md transition-all shadow-sm z-20 cursor-pointer border ${
             isLiked ? 'bg-[#D91E2A] border-[#D91E2A] text-white' : 'bg-black/60 border-white/15 text-white hover:bg-white hover:text-[#D91E2A]'
           }`}
           title={isLiked ? "Remove from Saved Stays" : "Save to Wishlist"}
@@ -120,23 +127,34 @@ const PropertyHorizontalCard = ({ property }) => {
         {images.length > 1 && (
           <>
             <button 
+              type="button"
               onClick={handlePrevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
+              aria-label="Previous property image"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition z-30 cursor-pointer shadow-lg backdrop-blur-sm"
             >
               <ChevronLeft size={16} />
             </button>
             <button 
+              type="button"
               onClick={handleNextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
+              aria-label="Next property image"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 flex items-center justify-center opacity-90 md:opacity-0 md:group-hover:opacity-100 transition z-30 cursor-pointer shadow-lg backdrop-blur-sm"
             >
               <ChevronRight size={16} />
             </button>
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-10 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full">
               {images.map((_, i) => (
-                <span 
-                  key={i} 
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
-                    activeImageIndex === i ? 'bg-primary w-3' : 'bg-white/50'
+                <button
+                  type="button"
+                  key={i}
+                  aria-label={`View photo ${i + 1}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setActiveImageIndex(i);
+                  }}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    safeImgIdx === i ? 'bg-[#D91E2A] w-3.5' : 'w-1.5 bg-white/50 hover:bg-white/85'
                   }`}
                 />
               ))}
@@ -170,7 +188,9 @@ const PropertyHorizontalCard = ({ property }) => {
                 <span className="text-[11px] font-semibold text-emerald-400 block">
                   {getRatingSentiment(rating)}
                 </span>
-                <span className="text-[10px] text-gray-400">120+ reviews</span>
+                <span className="text-[10px] text-gray-400 tabular-nums">
+                  {reviewCount > 0 ? `${reviewCount} reviews` : 'Verified Stay'}
+                </span>
               </div>
             </div>
           </div>

@@ -98,21 +98,17 @@ const PropertyDetail = () => {
     }
   }, [id, dates.checkIn, dates.checkOut, selectedRoom]);
 
+  // Reset gallery & selection state when navigating between properties
+  useEffect(() => {
+    setCurrentHeroIdx(0);
+    setRoomImageIndices({});
+    setIsLightboxOpen(false);
+    setSelectedRoom(null);
+  }, [id]);
+
   useEffect(() => {
     fetchPropertyData();
   }, [id, dates.checkIn, dates.checkOut]);
-
-  // Keyboard navigation for Lightbox
-  useEffect(() => {
-    if (!isLightboxOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsLightboxOpen(false);
-      if (e.key === 'ArrowRight') handleNextHero();
-      if (e.key === 'ArrowLeft') handlePrevHero();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLightboxOpen, property]);
 
   const stayDays = Math.max(
     1,
@@ -124,14 +120,38 @@ const PropertyDetail = () => {
   // Property photos list with fallback
   const rawPropertyImages = (property?.images || []).map(extractImageUrl).filter(Boolean);
   const propertyImages = rawPropertyImages.length > 0 ? rawPropertyImages : FALLBACK_PROPERTY_IMAGES;
+  const safeHeroIdx = currentHeroIdx < propertyImages.length ? currentHeroIdx : 0;
 
-  const handlePrevHero = () => {
-    setCurrentHeroIdx(prev => (prev - 1 + propertyImages.length) % propertyImages.length);
-  };
+  const handlePrevHero = useCallback((e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setCurrentHeroIdx((prev) => (prev - 1 + propertyImages.length) % propertyImages.length);
+  }, [propertyImages.length]);
 
-  const handleNextHero = () => {
-    setCurrentHeroIdx(prev => (prev + 1) % propertyImages.length);
-  };
+  const handleNextHero = useCallback((e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setCurrentHeroIdx((prev) => (prev + 1) % propertyImages.length);
+  }, [propertyImages.length]);
+
+  // Keyboard navigation for Hero Slider & Lightbox
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'Escape' && isLightboxOpen) setIsLightboxOpen(false);
+      if (propertyImages.length > 1) {
+        if (e.key === 'ArrowRight') handleNextHero();
+        if (e.key === 'ArrowLeft') handlePrevHero();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isLightboxOpen, propertyImages.length, handleNextHero, handlePrevHero]);
 
   const getRoomImages = (room) => {
     const raw = (room?.images || []).map(extractImageUrl).filter(Boolean);
@@ -140,6 +160,7 @@ const PropertyDetail = () => {
   };
 
   const handlePrevRoomImage = (e, roomId, total) => {
+    e.preventDefault();
     e.stopPropagation();
     setRoomImageIndices(prev => ({
       ...prev,
@@ -148,6 +169,7 @@ const PropertyDetail = () => {
   };
 
   const handleNextRoomImage = (e, roomId, total) => {
+    e.preventDefault();
     e.stopPropagation();
     setRoomImageIndices(prev => ({
       ...prev,
@@ -267,23 +289,24 @@ const PropertyDetail = () => {
 
       {/* HERO SECTION WITH MULTI-PHOTO SLIDING CAROUSEL */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative h-[52vh] sm:h-[60vh] w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl bg-[#15181E] group">
+        <div className="relative min-h-[430px] h-[54vh] sm:min-h-[500px] sm:h-[60vh] max-h-[640px] w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl bg-[#15181E] group">
           {/* Main Slide Image */}
           <img 
-            key={currentHeroIdx}
-            src={propertyImages[currentHeroIdx]} 
-            alt={`${property.title} - Photo ${currentHeroIdx + 1}`}
+            key={safeHeroIdx}
+            src={propertyImages[safeHeroIdx]} 
+            alt={`${property.title} - Photo ${safeHeroIdx + 1}`}
+            onError={(e) => { e.currentTarget.src = FALLBACK_PROPERTY_IMAGES[0]; }}
             className="w-full h-full object-cover transition-all duration-700 ease-out transform group-hover:scale-[1.02]"
           />
 
           {/* Vignette Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-black/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014] via-[#0E1014]/45 to-black/35 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-transparent to-black/30 pointer-events-none" />
 
           {/* Top Controls: Badges & Action Buttons */}
-          <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
+          <div className="absolute top-4 sm:top-5 left-4 sm:left-6 right-4 sm:right-6 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none">
             {/* Tier & Gender Badges */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
               <span className="bg-[#D91E2A] text-white px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 shadow-sm">
                 <Award size={12} /> {property.tier || 'Flagship'}
               </span>
@@ -300,19 +323,21 @@ const PropertyDetail = () => {
             </div>
 
             {/* Top Right Actions: Photo count, Lightbox, Share, Wishlist */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 pointer-events-auto">
               {/* Photo Counter Pill */}
               <button 
+                type="button"
                 onClick={() => setIsLightboxOpen(true)}
                 className="bg-black/70 hover:bg-black/90 backdrop-blur-md text-white border border-white/15 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
                 title="View Fullscreen Gallery"
               >
                 <Maximize2 size={13} className="text-primary" />
-                <span>{currentHeroIdx + 1} / {propertyImages.length}</span>
+                <span>{safeHeroIdx + 1} / {propertyImages.length}</span>
               </button>
 
               {/* Share Button */}
               <button
+                type="button"
                 onClick={handleShare}
                 className="w-10 h-10 rounded-xl bg-black/70 hover:bg-white hover:text-black text-white border border-white/15 backdrop-blur-md flex items-center justify-center transition cursor-pointer relative"
                 title="Share Property"
@@ -327,6 +352,7 @@ const PropertyDetail = () => {
 
               {/* Wishlist Button */}
               <button
+                type="button"
                 onClick={() => {
                   if (!user) return navigate('/login', { state: { from: `/property/${id}` } });
                   toggleWishlist(property._id);
@@ -343,12 +369,13 @@ const PropertyDetail = () => {
             </div>
           </div>
 
-          {/* Left Arrow Button for Sliding */}
+          {/* Left Arrow Button for Sliding (z-30 & positioned above bottom overlay so rating/title never collide) */}
           {propertyImages.length > 1 && (
             <button 
+              type="button"
               onClick={handlePrevHero}
               aria-label="Previous image"
-              className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-primary text-white border border-white/10 hover:border-primary flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 z-20 cursor-pointer"
+              className="absolute left-3 sm:left-5 top-[38%] sm:top-[42%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 hover:border-[#D91E2A] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer"
             >
               <ChevronLeft size={22} />
             </button>
@@ -357,19 +384,20 @@ const PropertyDetail = () => {
           {/* Right Arrow Button for Sliding */}
           {propertyImages.length > 1 && (
             <button 
+              type="button"
               onClick={handleNextHero}
               aria-label="Next image"
-              className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-primary text-white border border-white/10 hover:border-primary flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 z-20 cursor-pointer"
+              className="absolute right-3 sm:right-5 top-[38%] sm:top-[42%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white border border-white/20 hover:border-[#D91E2A] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 z-30 cursor-pointer"
             >
               <ChevronRight size={22} />
             </button>
           )}
 
-          {/* Bottom Overlay: Title, Location, and Thumbnail Selector Strip */}
-          <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 text-amber-400 bg-black/70 backdrop-blur-md border border-amber-500/30 px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums">
+          {/* Bottom Overlay: Rating, Title, Location, and Thumbnail Selector Strip */}
+          <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pointer-events-none">
+            <div className="space-y-1.5 sm:space-y-2 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 text-amber-400 bg-black/75 backdrop-blur-md border border-amber-500/30 px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums">
                   <Star size={13} fill="currentColor" /> {property.averageRating ? property.averageRating.toFixed(1) : "4.8"}
                 </div>
                 <span className="text-xs font-medium text-gray-300">
@@ -377,30 +405,36 @@ const PropertyDetail = () => {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white drop-shadow-md">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white drop-shadow-md">
                 {property.title}
               </h1>
 
-              <p className="flex items-center gap-2 text-sm font-medium text-gray-300">
+              <p className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-300">
                 <MapPin size={15} className="text-[#D91E2A] shrink-0" /> 
-                <span>{property.location?.address}, {property.location?.city}, {property.location?.state}</span>
+                <span className="line-clamp-1">{property.location?.address}, {property.location?.city}, {property.location?.state}</span>
               </p>
             </div>
 
             {/* Thumbnail Strip for Direct Navigation */}
             {propertyImages.length > 1 && (
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md p-2 rounded-2xl border border-white/10 overflow-x-auto max-w-full shrink-0">
+              <div className="flex items-center gap-2 bg-black/65 backdrop-blur-md p-2 rounded-2xl border border-white/10 overflow-x-auto max-w-full shrink-0 pointer-events-auto">
                 {propertyImages.map((img, idx) => (
                   <button
+                    type="button"
                     key={idx}
                     onClick={() => setCurrentHeroIdx(idx)}
-                    className={`relative w-14 h-11 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                      currentHeroIdx === idx 
+                    className={`relative w-12 h-9 sm:w-14 sm:h-11 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                      safeHeroIdx === idx 
                         ? 'border-primary ring-2 ring-primary/40 scale-105' 
                         : 'border-transparent opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img
+                      src={img}
+                      alt={`Thumbnail ${idx + 1}`}
+                      onError={(e) => { e.currentTarget.src = FALLBACK_PROPERTY_IMAGES[0]; }}
+                      className="w-full h-full object-cover"
+                    />
                   </button>
                 ))}
               </div>
@@ -617,8 +651,9 @@ const PropertyDetail = () => {
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 w-full md:w-auto">
                         <div className="relative w-full sm:w-56 h-48 sm:h-36 rounded-2xl overflow-hidden border border-[#2d2d2d] shrink-0 bg-black group/room">
                           <img 
-                            src={roomImgs[activeRoomImgIdx]} 
+                            src={roomImgs[activeRoomImgIdx] || roomImgs[0]} 
                             alt={`${room.roomType} preview`}
+                            onError={(e) => { e.currentTarget.src = FALLBACK_PROPERTY_IMAGES[0]; }}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover/room:scale-105" 
                           />
 
@@ -632,7 +667,7 @@ const PropertyDetail = () => {
                                 type="button"
                                 onClick={(e) => handlePrevRoomImage(e, room._id, roomImgs.length)}
                                 aria-label="Previous room photo"
-                                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/75 hover:bg-primary text-white flex items-center justify-center transition backdrop-blur-sm z-10 cursor-pointer shadow-lg"
+                                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/75 hover:bg-[#D91E2A] text-white flex items-center justify-center transition backdrop-blur-sm z-20 cursor-pointer shadow-lg border border-white/15"
                               >
                                 <ChevronLeft size={14} />
                               </button>
@@ -641,23 +676,30 @@ const PropertyDetail = () => {
                                 type="button"
                                 onClick={(e) => handleNextRoomImage(e, room._id, roomImgs.length)}
                                 aria-label="Next room photo"
-                                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/75 hover:bg-primary text-white flex items-center justify-center transition backdrop-blur-sm z-10 cursor-pointer shadow-lg"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/75 hover:bg-[#D91E2A] text-white flex items-center justify-center transition backdrop-blur-sm z-20 cursor-pointer shadow-lg border border-white/15"
                               >
                                 <ChevronRight size={14} />
                               </button>
 
                               {/* Room photo counter */}
-                              <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-md text-[11px] font-medium text-gray-300 z-10 border border-white/10 tabular-nums">
+                              <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-md text-[11px] font-medium text-gray-300 z-20 border border-white/10 tabular-nums pointer-events-none">
                                 {activeRoomImgIdx + 1}/{roomImgs.length}
                               </span>
 
-                              {/* Dot Indicators */}
-                              <div className="absolute bottom-2 left-2 flex gap-1 z-10">
+                              {/* Clickable Dot Indicators */}
+                              <div className="absolute bottom-2 left-2 flex gap-1 z-20">
                                 {roomImgs.map((_, i) => (
-                                  <div 
-                                    key={i} 
-                                    className={`w-1.5 h-1.5 rounded-full transition-all ${
-                                      activeRoomImgIdx === i ? 'bg-primary w-3' : 'bg-white/40'
+                                  <button
+                                    type="button"
+                                    key={i}
+                                    aria-label={`View room photo ${i + 1}`}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      setRoomImageIndices(prev => ({ ...prev, [room._id]: i }));
+                                    }}
+                                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                      activeRoomImgIdx === i ? 'bg-[#D91E2A] w-3.5' : 'w-1.5 bg-white/45 hover:bg-white/80'
                                     }`}
                                   />
                                 ))}
@@ -967,9 +1009,10 @@ const PropertyDetail = () => {
 
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono font-bold bg-[#202020] px-3 py-1.5 rounded-xl border border-white/10">
-                {currentHeroIdx + 1} / {propertyImages.length}
+                {safeHeroIdx + 1} / {propertyImages.length}
               </span>
               <button 
+                type="button"
                 onClick={() => setIsLightboxOpen(false)}
                 className="w-10 h-10 rounded-full bg-[#202020] hover:bg-primary text-white flex items-center justify-center transition border border-white/10 cursor-pointer"
                 aria-label="Close fullscreen gallery"
@@ -983,26 +1026,29 @@ const PropertyDetail = () => {
           <div className="relative flex-1 flex items-center justify-center my-4 max-w-7xl mx-auto w-full overflow-hidden">
             {propertyImages.length > 1 && (
               <button 
+                type="button"
                 onClick={handlePrevHero}
                 aria-label="Previous photo"
-                className="absolute left-2 sm:left-6 w-12 h-12 rounded-full bg-black/70 hover:bg-primary text-white flex items-center justify-center transition border border-white/10 z-20 cursor-pointer shadow-2xl"
+                className="absolute left-2 sm:left-6 w-12 h-12 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white flex items-center justify-center transition border border-white/15 z-30 cursor-pointer shadow-2xl"
               >
                 <ChevronLeft size={24} />
               </button>
             )}
 
             <img 
-              key={currentHeroIdx}
-              src={propertyImages[currentHeroIdx]} 
+              key={safeHeroIdx}
+              src={propertyImages[safeHeroIdx]} 
               alt={`${property.title} slide`}
+              onError={(e) => { e.currentTarget.src = FALLBACK_PROPERTY_IMAGES[0]; }}
               className="max-h-[75vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"
             />
 
             {propertyImages.length > 1 && (
               <button 
+                type="button"
                 onClick={handleNextHero}
                 aria-label="Next photo"
-                className="absolute right-2 sm:right-6 w-12 h-12 rounded-full bg-black/70 hover:bg-primary text-white flex items-center justify-center transition border border-white/10 z-20 cursor-pointer shadow-2xl"
+                className="absolute right-2 sm:right-6 w-12 h-12 rounded-full bg-black/70 hover:bg-[#D91E2A] text-white flex items-center justify-center transition border border-white/15 z-30 cursor-pointer shadow-2xl"
               >
                 <ChevronRight size={24} />
               </button>
@@ -1014,15 +1060,21 @@ const PropertyDetail = () => {
             <div className="flex items-center justify-center gap-2 overflow-x-auto max-w-4xl mx-auto w-full py-2">
               {propertyImages.map((img, idx) => (
                 <button
+                  type="button"
                   key={idx}
                   onClick={() => setCurrentHeroIdx(idx)}
                   className={`w-16 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition cursor-pointer ${
-                    currentHeroIdx === idx 
+                    safeHeroIdx === idx 
                       ? 'border-primary ring-2 ring-primary/40 scale-105' 
                       : 'border-transparent opacity-50 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img
+                    src={img}
+                    alt={`Thumbnail ${idx + 1}`}
+                    onError={(e) => { e.currentTarget.src = FALLBACK_PROPERTY_IMAGES[0]; }}
+                    className="w-full h-full object-cover"
+                  />
                 </button>
               ))}
             </div>
