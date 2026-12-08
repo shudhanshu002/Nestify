@@ -83,9 +83,14 @@ sudo bash devops/scripts/setup-puppet-ubuntu.sh --noop   # dry-run
 sudo bash devops/scripts/setup-puppet-ubuntu.sh --apply  # live apply
 ```
 
-Or run the combined Terraform + Puppet deployment script:
+Or run the combined one-command deployment script (provisions AWS with Terraform, waits for SSM, uploads `secrets.yaml`, and converges Puppet automatically):
 ```bash
 bash devops/scripts/deploy.sh
+```
+
+To tear down all AWS infrastructure and stop billing when finished:
+```bash
+terraform -chdir=devops/terraform destroy
 ```
 
 ---
