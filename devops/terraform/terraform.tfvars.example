@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and customize before running `terraform apply`
+project_name      = "nestify"
+environment       = "production"
+aws_region        = "ap-south-1"
+instance_type     = "t3.small"
+ssh_key_name      = "nestify-ops-key"
+allowed_ssh_cidrs = ["YOUR_OFFICE_OR_HOME_IP/32"]
+domain_name       = "app.nestify.example.com"
+repo_url          = "https://github.com/shudhanshu002/Nestify.git"
+repo_branch       = "main"
+backend_port      = 5000

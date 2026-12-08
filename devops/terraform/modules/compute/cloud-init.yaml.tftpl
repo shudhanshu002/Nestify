@@ -1,0 +1,30 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+
+packages:
+  - curl
+  - wget
+  - git
+  - ca-certificates
+  - gnupg
+
+write_files:
+  - path: /etc/nestify/puppet-facts.yaml
+    permissions: '0644'
+    content: |
+      nestify_project: "${project_name}"
+      nestify_env: "${environment}"
+      nestify_repo_url: "${repo_url}"
+      nestify_repo_branch: "${repo_branch}"
+      nestify_domain: "${domain_name}"
+      nestify_backend_port: ${backend_port}
+
+runcmd:
+  - mkdir -p /etc/nestify /opt/nestify
+  - wget -q https://apt.puppet.com/puppet8-release-jammy.deb -O /tmp/puppet8-release.deb
+  - dpkg -i /tmp/puppet8-release.deb
+  - apt-get update -y
+  - apt-get install -y puppet-agent
+  - git clone --branch ${repo_branch} ${repo_url} /opt/nestify || (cd /opt/nestify && git pull)
+  - /opt/puppetlabs/bin/puppet apply --modulepath=/opt/nestify/devops/puppet/modules --hiera_config=/opt/nestify/devops/puppet/hiera.yaml /opt/nestify/devops/puppet/manifests/site.pp
