@@ -18,7 +18,9 @@ class nestify::frontend {
     cwd         => "${app_dir}/frontend",
     user        => $service_user,
     environment => ["HOME=${app_dir}"],
-    creates     => "${app_dir}/frontend/node_modules/.package-lock.json",
+    subscribe   => Exec['chown-nestify-repo'],
+    refreshonly => true,
+    notify      => Exec['build-nestify-frontend'],
   }
 
   exec { 'build-nestify-frontend':
@@ -30,7 +32,7 @@ class nestify::frontend {
       Exec['install-frontend-deps'],
       File["${app_dir}/frontend/.env.production"],
     ],
-    creates     => "${app_dir}/frontend/dist/index.html",
+    refreshonly => true,
     notify      => Exec['sync-frontend-dist'],
   }
 

@@ -9,13 +9,18 @@ nestify::domain_name: "_"
 nestify::repo_url: "https://github.com/shudhanshu002/Nestify.git"
 nestify::repo_branch: "main"
 
-# Non-secret defaults (override secrets via environment or encrypted Hiera eyaml)
+# Non-secret defaults (override secrets in devops/puppet/hiera/secrets.yaml)
 nestify::frontend_api_url: "/api/v1"
 nestify::google_client_id: ""
 nestify::razorpay_key_id: ""
 nestify::razorpay_key_secret: ""
 nestify::mongodb_uri: "mongodb://127.0.0.1:27017/nestify"
 nestify::jwt_secret: "CHANGE_ME_IN_PRODUCTION"
+nestify::email_user: ""
+nestify::email_pass: ""
+nestify::email_from: ""
+nestify::smtp_host: "smtp.gmail.com"
+nestify::smtp_port: 465
 nestify::ultramsg_instance_id: ""
 nestify::ultramsg_token: ""
 nestify::cloudinary_name: ""

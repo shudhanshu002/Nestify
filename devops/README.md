@@ -51,23 +51,33 @@ Terraform will:
 3. Run `cloud-init.yaml.tftpl` on first boot to install Puppet 8 and execute `puppet apply`.
 
 ### Step 3: Customize Puppet Environment & Secrets
-Update non-secret or encrypted secrets in `devops/puppet/hiera/common.yaml` (or use `eyaml` / AWS Secrets Manager):
+Copy the Hiera secrets template (never commit `secrets.yaml` — it is gitignored) and fill your credentials:
+```bash
+cp devops/puppet/hiera/secrets.yaml.example devops/puppet/hiera/secrets.yaml
+```
+Configure:
+- `nestify::domain_name`
 - `nestify::mongodb_uri`
 - `nestify::jwt_secret`
+- `nestify::email_user`, `email_pass`, `email_from`
+- `nestify::google_client_id`
 - `nestify::razorpay_key_id` & `nestify::razorpay_key_secret`
 - `nestify::ultramsg_instance_id` & `nestify::ultramsg_token`
 - `nestify::cloudinary_name`, `cloudinary_api_key`, `cloudinary_api_secret`
 
-### Step 4: Re-Run Puppet Convergence Manually (Anytime)
-```bash
-ssh ubuntu@<APP_PUBLIC_IP>
-sudo /opt/puppetlabs/bin/puppet apply \
-  --modulepath=/opt/nestify/devops/puppet/modules \
-  --hiera_config=/opt/nestify/devops/puppet/hiera.yaml \
-  /opt/nestify/devops/puppet/manifests/site.pp
+### Step 4: Validate & Apply Puppet
+**Validate locally on Windows (Docker Desktop or Puppet PDK):**
+```powershell
+powershell -ExecutionPolicy Bypass -File devops/scripts/validate-puppet.ps1
 ```
 
-Or run the combined script from your workstation:
+**Dry-run or apply directly on Ubuntu 22.04 / 24.04:**
+```bash
+sudo bash devops/scripts/setup-puppet-ubuntu.sh --noop   # dry-run
+sudo bash devops/scripts/setup-puppet-ubuntu.sh --apply  # live apply
+```
+
+Or run the combined Terraform + Puppet deployment script:
 ```bash
 bash devops/scripts/deploy.sh
 ```

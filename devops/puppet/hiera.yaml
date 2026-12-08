@@ -5,6 +5,8 @@ defaults:
   data_hash: yaml_data
 
 hierarchy:
+  - name: "Local encrypted or untracked production secrets"
+    path: "secrets.yaml"
   - name: "Terraform dynamic infrastructure facts"
     path: "terraform_facts.yaml"
   - name: "Common platform defaults"

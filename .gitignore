@@ -19,5 +19,6 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Puppet runtime / local facts
+# Puppet runtime / local facts & secrets
 devops/puppet/hiera/terraform_facts.yaml
+devops/puppet/hiera/secrets.yaml

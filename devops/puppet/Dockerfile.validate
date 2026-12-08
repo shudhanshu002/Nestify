@@ -1,0 +1,22 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update -y && \
+    apt-get install -y --no-install-recommends ca-certificates curl gnupg && \
+    curl -fsSL https://apt.puppet.com/puppet8-release-jammy.deb -o /tmp/puppet8.deb && \
+    dpkg -i /tmp/puppet8.deb && \
+    rm -f /tmp/puppet8.deb && \
+    apt-get update -y && \
+    apt-get install -y --no-install-recommends puppet-agent && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /puppet
+COPY . /puppet
+
+CMD ["/bin/bash", "-c", "set -e; \
+  for f in $(find /puppet -name '*.pp'); do echo \"Validating manifest: $f\"; /opt/puppetlabs/bin/puppet parser validate \"$f\"; done; \
+  for t in $(find /puppet -name '*.epp'); do echo \"Validating template: $t\"; /opt/puppetlabs/bin/puppet epp validate \"$t\"; done; \
+  echo 'Testing Hiera 5 lookup (nestify::backend_port):'; \
+  /opt/puppetlabs/bin/puppet lookup --hiera_config=/puppet/hiera.yaml --modulepath=/puppet/modules nestify::backend_port; \
+  echo 'Puppet 8 validation succeeded!'"]
