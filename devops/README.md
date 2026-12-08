@@ -37,7 +37,13 @@ cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars with your ssh_key_name, allowed_ssh_cidrs, and domain_name
 ```
 
-### Step 2: Provision Cloud Infrastructure with Terraform
+### Step 2: Validate & Provision Cloud Infrastructure with Terraform
+Validate locally first (installs Terraform on Ubuntu/WSL if needed and runs `fmt`, `init`, `validate`):
+```bash
+bash devops/scripts/setup-terraform-ubuntu.sh
+```
+
+Or run Terraform commands manually:
 ```bash
 terraform init
 terraform fmt -check -recursive

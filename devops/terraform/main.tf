@@ -40,13 +40,13 @@ resource "local_file" "puppet_terraform_facts" {
   filename        = "${path.module}/../puppet/hiera/terraform_facts.yaml"
   file_permission = "0644"
   content = yamlencode({
-    "nestify::environment"     = var.environment
-    "nestify::public_ip"       = module.compute.public_ip
-    "nestify::domain_name"     = var.domain_name
-    "nestify::backend_port"    = var.backend_port
-    "nestify::backup_bucket"   = module.storage.bucket_id
-    "nestify::repo_url"        = var.repo_url
-    "nestify::repo_branch"     = var.repo_branch
-    "nestify::aws_region"      = var.aws_region
+    "nestify::environment"   = var.environment
+    "nestify::public_ip"     = module.compute.public_ip
+    "nestify::domain_name"   = var.domain_name
+    "nestify::backend_port"  = var.backend_port
+    "nestify::backup_bucket" = module.storage.bucket_id
+    "nestify::repo_url"      = var.repo_url
+    "nestify::repo_branch"   = var.repo_branch
+    "nestify::aws_region"    = var.aws_region
   })
 }
