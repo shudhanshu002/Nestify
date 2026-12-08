@@ -34,12 +34,19 @@ class nestify::base {
     ensure => installed,
   }
 
+  file { '/var/www':
+    ensure => directory,
+    owner  => 'root',
+    group  => 'root',
+    mode   => '0755',
+  }
+
   file { ['/etc/nestify', '/var/log/nestify', $app_dir, $web_root]:
     ensure  => directory,
     owner   => $service_user,
     group   => $service_user,
     mode    => '0755',
-    require => User[$service_user],
+    require => [User[$service_user], File['/var/www']],
   }
 
   service { 'fail2ban':
