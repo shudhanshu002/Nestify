@@ -27,4 +27,13 @@ runcmd:
   - apt-get update -y
   - apt-get install -y puppet-agent
   - git clone --branch ${repo_branch} ${repo_url} /opt/nestify || (cd /opt/nestify && git pull)
+  - |
+    cat > /opt/nestify/devops/puppet/hiera/terraform_facts.yaml <<EOF
+    ---
+    nestify::environment: "${environment}"
+    nestify::domain_name: "${domain_name}"
+    nestify::repo_url: "${repo_url}"
+    nestify::repo_branch: "${repo_branch}"
+    nestify::backend_port: ${backend_port}
+    EOF
   - /opt/puppetlabs/bin/puppet apply --modulepath=/opt/nestify/devops/puppet/modules --hiera_config=/opt/nestify/devops/puppet/hiera.yaml /opt/nestify/devops/puppet/manifests/site.pp
