@@ -30,7 +30,8 @@ if [[ ! -f "${PUPPET_DIR}/hiera/secrets.yaml" ]]; then
   echo "Copy ${PUPPET_DIR}/hiera/secrets.yaml.example to ${PUPPET_DIR}/hiera/secrets.yaml before live deployment."
 fi
 
-echo "==> Validating Puppet manifests and EPP templates..."
+echo "==> Validating Puppet manifests, templates, and module metadata..."
+/opt/puppetlabs/bin/puppet module list --modulepath="${PUPPET_DIR}/modules" >/dev/null
 for f in $(find "${PUPPET_DIR}" -name '*.pp'); do
   /opt/puppetlabs/bin/puppet parser validate "${f}"
 done

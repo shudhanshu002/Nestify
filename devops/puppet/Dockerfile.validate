@@ -15,6 +15,7 @@ WORKDIR /puppet
 COPY . /puppet
 
 CMD ["/bin/bash", "-c", "set -e; \
+  echo 'Checking module metadata:'; /opt/puppetlabs/bin/puppet module list --modulepath=/puppet/modules; \
   for f in $(find /puppet -name '*.pp'); do echo \"Validating manifest: $f\"; /opt/puppetlabs/bin/puppet parser validate \"$f\"; done; \
   for t in $(find /puppet -name '*.epp'); do echo \"Validating template: $t\"; /opt/puppetlabs/bin/puppet epp validate \"$t\"; done; \
   echo 'Testing Hiera 5 lookup (nestify::backend_port):'; \

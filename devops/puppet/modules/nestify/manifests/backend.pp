@@ -6,7 +6,7 @@ class nestify::backend {
   $repo_branch  = $nestify::repo_branch
 
   exec { 'clone-or-sync-nestify-repo':
-    command => "/bin/sh -c 'if [ -d ${app_dir}/.git ]; then git -C ${app_dir} fetch origin && git -C ${app_dir} checkout ${repo_branch} && git -C ${app_dir} pull origin ${repo_branch}; else git clone --branch ${repo_branch} ${repo_url} ${app_dir}; fi'",
+    command => "/bin/sh -c 'if [ -d ${app_dir}/.git ]; then git -c safe.directory=${app_dir} -C ${app_dir} fetch origin && git -c safe.directory=${app_dir} -C ${app_dir} checkout ${repo_branch} && git -c safe.directory=${app_dir} -C ${app_dir} pull origin ${repo_branch}; else git clone --branch ${repo_branch} ${repo_url} ${app_dir}; fi'",
     path    => ['/usr/bin', '/bin'],
   }
 

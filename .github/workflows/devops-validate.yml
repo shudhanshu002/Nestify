@@ -53,6 +53,11 @@ jobs:
           sudo apt-get update -y
           sudo apt-get install -y puppet-agent
 
+      - name: Validate Puppet module metadata & lookup
+        run: |
+          /opt/puppetlabs/bin/puppet module list --modulepath=devops/puppet/modules
+          /opt/puppetlabs/bin/puppet lookup --hiera_config=devops/puppet/hiera.yaml --modulepath=devops/puppet/modules nestify::backend_port
+
       - name: Validate Puppet DSL manifests
         run: |
           for f in $(find devops/puppet -name '*.pp'); do
