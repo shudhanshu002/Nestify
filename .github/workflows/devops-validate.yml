@@ -1,0 +1,68 @@
+name: DevOps IaC & Config Validation (Terraform + Puppet)
+
+on:
+  push:
+    branches:
+      - devops_implementation
+    paths:
+      - 'devops/**'
+      - '.github/workflows/devops-validate.yml'
+  pull_request:
+    branches:
+      - main
+      - devops_implementation
+    paths:
+      - 'devops/**'
+
+jobs:
+  terraform-validate:
+    name: Validate Terraform Stack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.5
+
+      - name: Check Terraform formatting
+        working-directory: devops/terraform
+        run: terraform fmt -check -recursive
+
+      - name: Initialize Terraform (no backend)
+        working-directory: devops/terraform
+        run: terraform init -backend=false
+
+      - name: Validate Terraform configuration
+        working-directory: devops/terraform
+        run: terraform validate
+
+  puppet-validate:
+    name: Validate Puppet Manifests & EPP Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Puppet Agent
+        run: |
+          wget -q https://apt.puppet.com/puppet8-release-jammy.deb -O /tmp/puppet8.deb
+          sudo dpkg -i /tmp/puppet8.deb
+          sudo apt-get update -y
+          sudo apt-get install -y puppet-agent
+
+      - name: Validate Puppet DSL manifests
+        run: |
+          for f in $(find devops/puppet -name '*.pp'); do
+            echo "Checking $f"
+            /opt/puppetlabs/bin/puppet parser validate "$f"
+          done
+
+      - name: Validate Puppet EPP templates
+        run: |
+          for t in $(find devops/puppet -name '*.epp'); do
+            echo "Checking $t"
+            /opt/puppetlabs/bin/puppet epp validate "$t"
+          done
