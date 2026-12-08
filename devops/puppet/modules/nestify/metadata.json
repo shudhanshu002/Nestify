@@ -1,0 +1,20 @@
+{
+  "name": "shudhanshu-nestify",
+  "version": "1.0.0",
+  "author": "Nestify DevOps",
+  "summary": "Provisions and manages the Nestify Co-Living full-stack platform (Node.js 20 API, Socket.io, React/Vite SPA, Nginx, UFW).",
+  "license": "MIT",
+  "source": "https://github.com/shudhanshu002/Nestify",
+  "operatingsystem_support": [
+    {
+      "operatingsystem": "Ubuntu",
+      "operatingsystemrelease": ["22.04", "24.04"]
+    }
+  ],
+  "requirements": [
+    {
+      "name": "puppet",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    }
+  ]
+}

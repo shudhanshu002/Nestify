@@ -1,0 +1,28 @@
+<%- |
+  String $app_dir,
+  String $service_user,
+  String $environment,
+| -%>
+[Unit]
+Description=Nestify Co-Living API & Socket.io Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<%= $service_user %>
+Group=<%= $service_user %>
+WorkingDirectory=<%= $app_dir %>/backend
+Environment=NODE_ENV=<%= $environment %>
+EnvironmentFile=<%= $app_dir %>/backend/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nestify-backend
+NoNewPrivileges=true
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

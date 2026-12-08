@@ -1,0 +1,11 @@
+---
+version: 5
+defaults:
+  datadir: hiera
+  data_hash: yaml_data
+
+hierarchy:
+  - name: "Terraform dynamic infrastructure facts"
+    path: "terraform_facts.yaml"
+  - name: "Common platform defaults"
+    path: "common.yaml"

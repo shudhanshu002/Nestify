@@ -1,0 +1,70 @@
+<%- |
+  String  $domain_name,
+  String  $web_root,
+  Integer $backend_port,
+| -%>
+# Managed by Puppet (nestify::nginx)
+upstream nestify_api {
+    server 127.0.0.1:<%= $backend_port %>;
+    keepalive 32;
+}
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name <%= $domain_name %>;
+
+    root <%= $web_root %>/dist;
+    index index.html;
+
+    # Security Headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Compression
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    # Long-lived immutable caching for Vite hashed bundles
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # REST API Reverse Proxy
+    location /api/ {
+        proxy_pass http://nestify_api;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # Real-time Socket.io WebSocket Proxy
+    location /socket.io/ {
+        proxy_pass http://nestify_api;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 86400s;
+    }
+
+    # Healthcheck passthrough
+    location = /healthz {
+        proxy_pass http://nestify_api/;
+    }
+
+    # React Router SPA fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
