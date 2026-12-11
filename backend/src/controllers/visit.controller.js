@@ -35,6 +35,16 @@ export const updateVisitStatus = async (req, res, next) => {
       return res.status(403).json({ message: 'Not authorized' });
     }
 
+    const allowed = ['PENDING', 'APPROVED', 'COMPLETED', 'CANCELLED'];
+    if (!allowed.includes(status)) {
+      return res.status(400).json({ message: 'Invalid visit status' });
+    }
+    // A visitor can only cancel their own visit; approving/completing is the owner's call.
+    const isVisitOwner = visit.owner.toString() === req.user._id.toString();
+    if (!isVisitOwner && status !== 'CANCELLED') {
+      return res.status(403).json({ message: 'Only the property owner can change this visit to ' + status });
+    }
+
     visit.status = status;
     await visit.save();
 

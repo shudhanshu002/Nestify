@@ -5,12 +5,12 @@ import User from '../models/user.model.js';
 import Maintenance from '../models/maintenance.model.js';
 import Notification from '../models/notification.model.js';
 import { resolveDispute, getSystemActivity } from '../services/admin.service.js';
-import { protect, authorize, isSuperAdmin } from '../middlewares/auth.middleware.js';
+import { protect, authorize, isAdmin, isSuperAdmin } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
 // Only Admins can access these - applies to every route below
-router.use(protect, authorize('ADMIN'));
+router.use(protect, authorize('ADMIN'), isAdmin);
 
 const handleDashboardAnalytics = async (req, res, next) => {
   try {

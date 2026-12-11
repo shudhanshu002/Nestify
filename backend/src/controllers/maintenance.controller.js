@@ -249,6 +249,9 @@ export const rateMaintenanceTicket = async (req, res, next) => {
     const ticket = await Maintenance.findById(req.params.id);
 
     if (!ticket) return res.status(404).json({ success: false, message: "Ticket not found" });
+    if (ticket.tenant?.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ success: false, message: "Only the tenant who raised this ticket can rate it" });
+    }
     if (ticket.status !== 'RESOLVED') return res.status(400).json({ success: false, message: "Can only rate resolved tickets" });
 
     ticket.userRating = rating;
