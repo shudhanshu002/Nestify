@@ -47,19 +47,19 @@ const OwnerHome = ({ user }) => {
     : '5.0';
 
   return (
-    <div className="space-y-10 pb-20 text-white">
+    <div className="space-y-10 pb-20 text-ink">
       
       {/* 1. OWNER PORTFOLIO HERO */}
-      <section className="relative rounded-2xl bg-[#15181E] text-white p-6 sm:p-8 overflow-hidden shadow-2xl border border-white/[0.08]">
+      <section className="relative rounded-2xl bg-surface text-ink p-6 sm:p-8 overflow-hidden shadow-[var(--shadow-card)] border border-line">
         <div className="relative z-10 space-y-4">
           <div>
-            <span className="bg-red-950/80 border border-[#E50914]/50 text-[#E50914] text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full flex items-center gap-1 w-fit mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E50914]"></span> OWNER PORTAL • PORTFOLIO CONSOLE
+            <span className="bg-red-50 border border-brand/30 text-brand text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full flex items-center gap-1 w-fit mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand"></span> OWNER PORTAL • PORTFOLIO CONSOLE
             </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-wide text-white">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-wide text-ink">
               PG Portfolio & Management
             </h1>
-            <p className="text-neutral-400 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+            <p className="text-ink-muted text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
               Manage your listed PGs, monitor room capacity, track verification status, and manage active tenant residencies.
             </p>
           </div>
@@ -73,35 +73,35 @@ const OwnerHome = ({ user }) => {
             </Link>
             <Link 
               to="/owner/dashboard?tab=occupancy" 
-              className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-200 border border-white/[0.12] text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
+              className="bg-subtle hover:bg-subtle text-ink border border-line-strong text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
             >
-              <Calendar size={14} className="text-[#E50914]" /> ROOM & DATE SCHEDULE
+              <Calendar size={14} className="text-brand" /> ROOM & DATE SCHEDULE
             </Link>
             <Link 
               to="/owner/my-properties" 
-              className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-200 border border-white/[0.12] text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
+              className="bg-subtle hover:bg-subtle text-ink border border-line-strong text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
             >
-              <Building size={14} className="text-neutral-400" /> INVENTORY
+              <Building size={14} className="text-ink-muted" /> INVENTORY
             </Link>
           </div>
 
           {/* 4 METRIC KPI CARDS */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
-            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
-              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL LISTED PGS</span>
-              <span className="text-2xl sm:text-3xl font-bold text-white mt-1 block">{properties.length}</span>
+            <div className="bg-subtle/90 rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-ink-muted block tracking-wider">TOTAL LISTED PGS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-ink mt-1 block">{properties.length}</span>
             </div>
-            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
-              <span className="text-[11px] uppercase font-bold text-emerald-400 block tracking-wider">LIVE & VERIFIED</span>
-              <span className="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">{verifiedCount}</span>
+            <div className="bg-subtle/90 rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-emerald-600 block tracking-wider">LIVE & VERIFIED</span>
+              <span className="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1 block">{verifiedCount}</span>
             </div>
-            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
-              <span className="text-[11px] uppercase font-bold text-neutral-400 block tracking-wider">TOTAL ROOM UNITS</span>
-              <span className="text-2xl sm:text-3xl font-bold text-white mt-1 block">{totalRooms}</span>
+            <div className="bg-subtle/90 rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-ink-muted block tracking-wider">TOTAL ROOM UNITS</span>
+              <span className="text-2xl sm:text-3xl font-bold text-ink mt-1 block">{totalRooms}</span>
             </div>
-            <div className="bg-[#0E1014]/90 border border-white/[0.08] rounded-2xl p-4">
-              <span className="text-[11px] uppercase font-bold text-amber-400 block tracking-wider">AVG RATING</span>
-              <span className="text-2xl sm:text-3xl font-bold text-amber-400 mt-1 flex items-center gap-1">
+            <div className="bg-subtle/90 rounded-2xl p-4">
+              <span className="text-[11px] uppercase font-bold text-amber-700 block tracking-wider">AVG RATING</span>
+              <span className="text-2xl sm:text-3xl font-bold text-amber-700 mt-1 flex items-center gap-1">
                 ★ {avgRating}
               </span>
             </div>
@@ -110,16 +110,16 @@ const OwnerHome = ({ user }) => {
       </section>
 
       {/* 2. OWNER SEARCH & STATUS FILTER */}
-      <section className="bg-[#15181E] p-4 rounded-2xl border border-white/[0.08] shadow-xl space-y-3">
+      <section className="bg-surface p-4 rounded-2xl border border-line shadow-[var(--shadow-card)] space-y-3">
         <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="relative w-full md:w-96">
-            <Search className="absolute left-3.5 top-3 text-neutral-500" size={16} />
+            <Search className="absolute left-3.5 top-3 text-ink-faint" size={16} />
             <input 
               type="text" 
               placeholder="Search by title, city, room..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#0E1014] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2 text-xs text-white outline-none focus:border-neutral-600 font-medium placeholder:text-neutral-500"
+              className="w-full bg-subtle border border-line rounded-xl pl-10 pr-4 py-2 text-xs text-ink outline-none focus:border-line font-medium placeholder:text-ink-faint"
             />
           </div>
 
@@ -135,10 +135,10 @@ const OwnerHome = ({ user }) => {
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3.5 py-1.5 rounded-full transition cursor-pointer text-[10px] font-semibold uppercase ${
-                  statusFilter === tab.id 
-                    ? 'bg-[#E50914] text-white shadow' 
-                    : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
-                }`}
+ statusFilter === tab.id 
+ ? 'bg-brand text-white shadow' 
+ : 'bg-subtle text-ink-muted hover:text-ink'
+ }`}
               >
                 {tab.label}
               </button>
@@ -151,14 +151,14 @@ const OwnerHome = ({ user }) => {
       <section className="space-y-4">
         <div className="flex justify-between items-center px-1">
           <div>
-            <h2 className="text-xl font-semibold text-white">Your Properties</h2>
-            <p className="text-[10px] font-extrabold text-neutral-500 uppercase tracking-wider mt-0.5">
+            <h2 className="text-xl font-semibold text-ink">Your Properties</h2>
+            <p className="text-[10px] font-extrabold text-ink-faint uppercase tracking-wider mt-0.5">
               SHOWING {filteredProperties.length} OF {properties.length} LISTED ACCOMMODATIONS
             </p>
           </div>
           <Link 
             to="/owner/my-properties" 
-            className="text-xs font-bold text-[#E50914] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-brand hover:underline flex items-center gap-1"
           >
             <span>Manage Inventory &gt;</span>
           </Link>
@@ -166,7 +166,7 @@ const OwnerHome = ({ user }) => {
 
         {loading ? (
           <div className="py-20 flex justify-center items-center">
-            <Loader2 className="animate-spin text-[#E50914]" size={36} />
+            <Loader2 className="animate-spin text-brand" size={36} />
           </div>
         ) : filteredProperties.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -178,11 +178,11 @@ const OwnerHome = ({ user }) => {
               return (
                 <div 
                   key={pg._id} 
-                  className="bg-[#15181E] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between group"
+                  className="bg-surface border border-line rounded-2xl overflow-hidden shadow-[var(--shadow-card)] flex flex-col justify-between group"
                 >
                   <div>
                     {/* Property Image & Status Badges */}
-                    <div className="relative h-44 w-full overflow-hidden bg-[#0E1014]">
+                    <div className="relative h-44 w-full overflow-hidden bg-subtle">
                       <img 
                         src={pg.images?.[0]?.url || 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80'} 
                         alt={pg.title} 
@@ -191,7 +191,7 @@ const OwnerHome = ({ user }) => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40"></div>
                       
                       <div className="absolute top-2.5 left-2.5">
-                        <span className="bg-black/70 backdrop-blur border border-white/20 text-white text-[11px] font-extrabold px-2 py-0.5 rounded uppercase">
+                        <span className="bg-surface/95 shadow-sm backdrop-blur border border-line text-ink text-[11px] font-extrabold px-2 py-0.5 rounded uppercase">
                           {pg.category || 'PG'} • {pg.tier || 'STANDARD'}
                         </span>
                       </div>
@@ -199,19 +199,19 @@ const OwnerHome = ({ user }) => {
                       <div className="absolute top-2.5 right-2.5">
                         <span className={`${
                           isVerified 
-                            ? 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-400' 
+                            ? 'bg-emerald-50 border border-emerald-200 text-emerald-600' 
                             : isRejected 
-                            ? 'bg-red-950/80 border border-red-500/50 text-[#E50914]' 
-                            : 'bg-amber-950/80 border border-amber-500/50 text-amber-400'
+                            ? 'bg-red-50 border border-red-200 text-brand' 
+                            : 'bg-amber-50 border border-amber-200 text-amber-700'
                         } text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full flex items-center gap-1`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${
-                            isVerified ? 'bg-emerald-400' : isRejected ? 'bg-[#E50914]' : 'bg-amber-400'
+                            isVerified ? 'bg-emerald-400' : isRejected ? 'bg-brand' : 'bg-amber-400'
                           }`}></span> {isVerified ? 'LIVE' : isRejected ? 'REJECTED' : 'PENDING'}
                         </span>
                       </div>
 
                       {pg.averageRating > 0 && (
-                        <div className="absolute bottom-2.5 left-2.5 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-semibold text-amber-400 flex items-center gap-1 shadow border border-white/10">
+                        <div className="absolute bottom-2.5 left-2.5 bg-surface/95 shadow-sm px-2 py-0.5 rounded text-[10px] font-semibold text-amber-700 flex items-center gap-1 shadow border border-line">
                           <Star size={11} fill="currentColor" />
                           <span>{pg.averageRating.toFixed(1)}</span>
                         </div>
@@ -221,22 +221,22 @@ const OwnerHome = ({ user }) => {
                     {/* Card Body */}
                     <div className="p-4 space-y-3">
                       <div>
-                        <h3 className="text-base font-semibold text-white group-hover:text-[#E50914] transition line-clamp-1">
+                        <h3 className="text-base font-semibold text-ink group-hover:text-brand transition line-clamp-1">
                           {pg.title}
                         </h3>
-                        <p className="text-xs text-neutral-400 flex items-center gap-1 mt-0.5 line-clamp-1">
-                          <MapPin size={12} className="shrink-0 text-[#E50914]"/> 
+                        <p className="text-xs text-ink-muted flex items-center gap-1 mt-0.5 line-clamp-1">
+                          <MapPin size={12} className="shrink-0 text-brand"/> 
                           <span>{pg.location?.address ? `${pg.location.address}, ` : ''}{pg.location?.city || 'City'}</span>
                         </p>
                       </div>
 
                       {/* Listed Rooms Box */}
-                      <div className="bg-[#0E1014] border border-white/[0.08] rounded-xl p-2.5 text-[11px] space-y-1">
+                      <div className="bg-subtle rounded-xl p-2.5 text-[11px] space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-neutral-300">LISTED ROOMS ({roomsCount})</span>
+                          <span className="font-bold text-ink-soft">LISTED ROOMS ({roomsCount})</span>
                           <Link 
                             to={`/owner/add-room/${pg._id}`}
-                            className="text-[10px] text-[#E50914] font-extrabold hover:underline"
+                            className="text-[10px] text-brand font-extrabold hover:underline"
                           >
                             + ADD ROOM
                           </Link>
@@ -246,35 +246,35 @@ const OwnerHome = ({ user }) => {
                             {pg.rooms.map((r, i) => (
                               <span 
                                 key={r._id || i}
-                                className="text-[11px] font-bold bg-black/60 text-neutral-300 px-2 py-0.5 rounded border border-white/[0.08]"
+                                className="text-[11px] font-bold bg-surface/95 shadow-sm text-ink-muted px-2 py-0.5 rounded border border-line"
                               >
                                 {r.roomType} • ₹{r.basePrice?.toLocaleString()}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[10px] text-neutral-500">No room units added yet. Click Add Room to set pricing.</p>
+                          <p className="text-[10px] text-ink-faint">No room units added yet. Click Add Room to set pricing.</p>
                         )}
                       </div>
                     </div>
                   </div>
 
                   {/* Footer Actions */}
-                  <div className="p-4 pt-0 border-t border-neutral-900 flex items-center justify-between mt-2">
-                    <span className="text-[10px] text-neutral-500 uppercase font-bold">
+                  <div className="p-4 pt-0 border-t border-line flex items-center justify-between mt-2">
+                    <span className="text-[10px] text-ink-faint uppercase font-bold">
                       {roomsCount} Rooms Added
                     </span>
 
                     <div className="flex items-center gap-1.5">
                       <Link 
                         to={`/property/${pg._id}`}
-                        className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/[0.08] transition"
+                        className="bg-subtle hover:bg-subtle text-ink-soft text-xs font-bold px-3 py-1.5 rounded-lg transition"
                       >
                         VIEW
                       </Link>
                       <Link 
                         to={`/owner/dashboard?tab=occupancy&propertyId=${pg._id}`}
-                        className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-white/[0.08] flex items-center gap-1 transition"
+                        className="bg-subtle hover:bg-subtle text-ink-soft text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition"
                         title="Inspect Room Schedule & Bookings"
                       >
                         <Calendar size={12} /> DATES
@@ -293,17 +293,17 @@ const OwnerHome = ({ user }) => {
             })}
           </div>
         ) : (
-          <div className="py-16 text-center bg-[#15181E] rounded-2xl border border-white/[0.08] p-8 space-y-3">
-            <Building size={40} className="mx-auto text-neutral-500"/>
-            <h3 className="text-lg font-semibold text-white">No Matching PGs Found</h3>
-            <p className="font-medium text-neutral-400 text-xs max-w-sm mx-auto">
+          <div className="py-16 text-center bg-surface rounded-2xl border border-line p-8 space-y-3">
+            <Building size={40} className="mx-auto text-ink-faint"/>
+            <h3 className="text-lg font-semibold text-ink">No Matching PGs Found</h3>
+            <p className="font-medium text-ink-muted text-xs max-w-sm mx-auto">
               {search ? "No properties match your search criteria. Try clearing the search filter." : "You have not listed any PGs yet. Add your first PG to start receiving tenant bookings."}
             </p>
             <div className="mt-4 flex justify-center gap-2">
               {search && (
                 <button 
                   onClick={() => setSearch('')}
-                  className="bg-[#0E1014] text-neutral-300 border border-white/[0.08] px-4 py-2 rounded-xl text-xs font-bold uppercase cursor-pointer"
+                  className="bg-subtle text-ink-soft px-4 py-2 rounded-xl text-xs font-bold uppercase cursor-pointer"
                 >
                   Clear Filter
                 </button>

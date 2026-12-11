@@ -40,18 +40,18 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center px-4 py-8 sm:py-12 text-white">
-      <div className="w-full max-w-md space-y-6 bg-[#15181E] p-7 sm:p-9 rounded-2xl shadow-2xl border border-white/[0.08] text-white relative overflow-hidden">
+    <div className="flex min-h-[85vh] items-center justify-center px-4 py-8 sm:py-12 text-ink">
+      <div className="w-full max-w-md space-y-6 bg-surface p-7 sm:p-9 rounded-2xl shadow-[var(--shadow-card)] border border-line text-ink relative overflow-hidden">
         
         {/* Brand Header */}
         <div className="text-center relative z-10 flex flex-col items-center">
           <div className="mb-3">
             <Logo size="lg" />
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-ink tracking-tight">
             Sign in to Nestify
           </h2>
-          <p className="mt-1 text-gray-400 text-xs sm:text-sm">
+          <p className="mt-1 text-ink-muted text-xs sm:text-sm">
             Manage your leases, escrow stays, and requests
           </p>
         </div>
@@ -68,10 +68,10 @@ const Login = () => {
         {/* Divider */}
         <div className="relative my-2">
           <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t border-white/[0.08]"></span>
+            <span className="w-full border-t border-line"></span>
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-[#15181E] px-3 text-gray-400 font-medium">
+            <span className="bg-surface px-3 text-ink-muted font-medium">
               Or continue with email
             </span>
           </div>
@@ -79,8 +79,8 @@ const Login = () => {
 
         {/* Error Notification Banner */}
         {error && (
-          <div className="p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#D91E2A] mt-1.5 shrink-0"></div>
+          <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-xs sm:text-sm border border-red-200 font-medium flex items-start gap-2.5 animate-in fade-in">
+            <div className="w-1.5 h-1.5 rounded-full bg-brand mt-1.5 shrink-0"></div>
             <span>{error}</span>
           </div>
         )}
@@ -88,16 +88,16 @@ const Login = () => {
         {/* Standard Email/Password Form */}
         <form onSubmit={handleEmailLogin} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+            <label className="text-xs font-medium text-ink-soft ml-0.5 block">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-3 text-gray-400" size={17} />
+              <Mail className="absolute left-3.5 top-3 text-ink-muted" size={17} />
               <input
                 type="email"
                 required
                 value={formData.email}
-                className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-4 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-4 text-ink text-sm placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition"
                 placeholder="name@company.com"
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
@@ -106,30 +106,30 @@ const Login = () => {
 
           <div className="space-y-1.5">
             <div className="flex justify-between items-center px-0.5">
-              <label className="text-xs font-medium text-gray-300">
+              <label className="text-xs font-medium text-ink-soft">
                 Password
               </label>
               <Link 
                 to="/forgot-password" 
-                className="text-xs font-medium text-[#E63946] hover:underline"
+                className="text-xs font-medium text-brand hover:underline"
               >
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-3 text-gray-400" size={17} />
+              <Lock className="absolute left-3.5 top-3 text-ink-muted" size={17} />
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={formData.password}
-                className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-11 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-11 text-ink text-sm placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition"
                 placeholder="••••••••"
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-gray-400 hover:text-white transition cursor-pointer"
+                className="absolute right-3.5 top-3 text-ink-muted hover:text-ink transition cursor-pointer"
                 title={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -139,12 +139,12 @@ const Login = () => {
 
           {/* Remember Me */}
           <div className="flex items-center justify-between px-0.5">
-            <label className="flex items-center gap-2 cursor-pointer text-xs text-gray-300 select-none">
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-ink-soft select-none">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-white/20 bg-[#0E1014] text-[#D91E2A] focus:ring-[#D91E2A] accent-[#D91E2A] cursor-pointer"
+                className="w-4 h-4 rounded border-line-strong bg-subtle text-brand focus:ring-brand accent-brand cursor-pointer"
               />
               <span>Keep me signed in</span>
             </label>
@@ -161,9 +161,9 @@ const Login = () => {
         </form>
 
         {/* Bottom Switch Link */}
-        <p className="text-center text-xs sm:text-sm text-gray-400">
+        <p className="text-center text-xs sm:text-sm text-ink-muted">
           New to Nestify?{' '}
-          <Link to="/register" className="text-[#E63946] font-semibold hover:underline">
+          <Link to="/register" className="text-brand font-semibold hover:underline">
             Create an account
           </Link>
         </p>

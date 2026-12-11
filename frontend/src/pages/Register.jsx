@@ -145,18 +145,18 @@ const Register = () => {
   };
 
   return (
-    <div className="flex min-h-[90vh] items-center justify-center px-4 py-8 sm:py-12 text-white">
-      <div className="w-full max-w-xl space-y-6 bg-[#15181E] p-7 sm:p-9 rounded-2xl shadow-2xl border border-white/[0.08] text-white relative overflow-hidden">
+    <div className="flex min-h-[90vh] items-center justify-center px-4 py-8 sm:py-12 text-ink">
+      <div className="w-full max-w-xl space-y-6 bg-surface p-7 sm:p-9 rounded-2xl shadow-[var(--shadow-card)] border border-line text-ink relative overflow-hidden">
         
         {/* Brand Header */}
         <div className="text-center relative z-10 flex flex-col items-center">
           <div className="mb-3">
             <Logo size="lg" />
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-ink tracking-tight">
             {step === 'FORM' ? 'Create your Nestify account' : 'Email Verification'}
           </h2>
-          <p className="mt-1 text-gray-400 text-xs sm:text-sm">
+          <p className="mt-1 text-ink-muted text-xs sm:text-sm">
             {step === 'FORM' 
               ? 'Zero brokerage, verified residences, and escrow move-in protection' 
               : 'Verify your email to secure your account'}
@@ -166,14 +166,14 @@ const Register = () => {
         {step === 'FORM' ? (
           <>
             {/* Role Selector Cards */}
-            <div className="grid grid-cols-2 gap-2.5 p-1.5 bg-[#0E1014] rounded-xl border border-white/[0.08]">
+            <div className="grid grid-cols-2 gap-2.5 p-1.5 bg-subtle rounded-xl ">
               <button 
                 type="button"
                 onClick={() => setRole('TENANT')}
                 className={`flex flex-col items-center sm:flex-row sm:items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   role === 'TENANT' 
-                    ? 'bg-[#D91E2A] text-white shadow-sm' 
-                    : 'text-gray-400 hover:text-white'
+                    ? 'bg-brand text-white shadow-sm' 
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <User size={17} />
@@ -186,7 +186,7 @@ const Register = () => {
                 className={`flex flex-col items-center sm:flex-row sm:items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   role === 'OWNER' 
                     ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm' 
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <ShieldCheck size={17} />
@@ -206,10 +206,10 @@ const Register = () => {
             {/* Divider */}
             <div className="relative my-2">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-white/[0.08]"></span>
+                <span className="w-full border-t border-line"></span>
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[#15181E] px-3 text-gray-400 font-medium">
+                <span className="bg-surface px-3 text-ink-muted font-medium">
                   Or register with email
                 </span>
               </div>
@@ -217,8 +217,8 @@ const Register = () => {
 
             {/* Error Notification Banner */}
             {error && (
-              <div className="p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
-                <AlertCircle size={16} className="text-[#D91E2A] shrink-0 mt-0.5" />
+              <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-xs sm:text-sm border border-red-200 font-medium flex items-start gap-2.5 animate-in fade-in">
+                <AlertCircle size={16} className="text-brand shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
@@ -226,44 +226,44 @@ const Register = () => {
             {/* Registration Form */}
             <form onSubmit={handleInitiateRegistration} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+                <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                   First Name
                 </label>
                 <input 
                   type="text"
                   required 
                   value={formData.firstName}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 px-3.5 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none" 
+                  className="w-full rounded-xl bg-subtle border border-line py-2.5 px-3.5 text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none" 
                   placeholder="First name" 
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} 
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+                <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                   Last Name
                 </label>
                 <input 
                   type="text"
                   required 
                   value={formData.lastName}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 px-3.5 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none" 
+                  className="w-full rounded-xl bg-subtle border border-line py-2.5 px-3.5 text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none" 
                   placeholder="Last name" 
                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} 
                 />
               </div>
 
               <div className="col-span-1 sm:col-span-2 space-y-1.5">
-                <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+                <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                  <Mail className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                   <input 
                     type="email" 
                     required 
                     value={formData.email}
-                    className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none" 
+                    className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-4 text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none" 
                     placeholder="name@company.com" 
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
                   />
@@ -271,23 +271,23 @@ const Register = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+                <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                  <Lock className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                   <input 
                     type={showPassword ? 'text' : 'password'}
                     required 
                     value={formData.password}
-                    className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-10 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none" 
+                    className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-10 text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none" 
                     placeholder="••••••••" 
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })} 
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-gray-400 hover:text-white transition cursor-pointer"
+                    className="absolute right-3 top-3 text-ink-muted hover:text-ink transition cursor-pointer"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -295,16 +295,16 @@ const Register = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+                <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                  <Lock className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                   <input 
                     type={showPassword ? 'text' : 'password'}
                     required 
                     value={formData.confirmPassword}
-                    className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none" 
+                    className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-4 text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none" 
                     placeholder="••••••••" 
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} 
                   />
@@ -313,8 +313,8 @@ const Register = () => {
 
               {/* Password Requirements Checklist */}
               {formData.password && (
-                <div className="col-span-1 sm:col-span-2 p-3 bg-[#0E1014] border border-white/[0.08] rounded-xl space-y-1.5 animate-in fade-in">
-                  <div className="text-[11px] font-semibold uppercase text-gray-400 tracking-wider">
+                <div className="col-span-1 sm:col-span-2 p-3 bg-subtle rounded-xl space-y-1.5 animate-in fade-in">
+                  <div className="text-[11px] font-semibold uppercase text-ink-muted tracking-wider">
                     Password Requirements (Min 8 Characters)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -322,13 +322,13 @@ const Register = () => {
                       <div 
                         key={idx} 
                         className={`flex items-center gap-1.5 text-xs transition-colors ${
-                          rule.met ? 'text-green-400 font-medium' : 'text-gray-500'
+                          rule.met ? 'text-green-600 font-medium' : 'text-ink-faint'
                         }`}
                       >
                         {rule.met ? (
-                          <CheckCircle2 size={13} className="text-green-400 shrink-0" />
+                          <CheckCircle2 size={13} className="text-green-600 shrink-0" />
                         ) : (
-                          <div className="w-3 h-3 rounded-full border border-gray-600 shrink-0"></div>
+                          <div className="w-3 h-3 rounded-full border border-line shrink-0"></div>
                         )}
                         <span>{rule.label}</span>
                       </div>
@@ -339,12 +339,12 @@ const Register = () => {
 
               {/* Terms Agreement Checkbox */}
               <div className="col-span-1 sm:col-span-2 px-1 pt-1">
-                <label className="flex items-start gap-2.5 cursor-pointer text-xs text-gray-300 font-medium select-none">
+                <label className="flex items-start gap-2.5 cursor-pointer text-xs text-ink-soft font-medium select-none">
                   <input
                     type="checkbox"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 rounded border-[#333333] bg-[#222222] text-primary focus:ring-primary accent-primary cursor-pointer shrink-0"
+                    className="w-4 h-4 mt-0.5 rounded border-line bg-subtle text-primary focus:ring-primary accent-primary cursor-pointer shrink-0"
                   />
                   <span>
                     I agree to the <Link to="/help" className="text-primary hover:underline">Terms of Service</Link>, Resident Grievance Policy, and Escrow Move-in Guarantee.
@@ -369,47 +369,47 @@ const Register = () => {
         ) : (
           /* STEP 2: EMAIL OTP VERIFICATION SCREEN */
           <div className="space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <div className="flex items-center justify-between border-b border-line pb-4">
               <button
                 type="button"
                 onClick={() => {
                   setStep('FORM');
                   setError('');
                 }}
-                className="flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink transition cursor-pointer"
               >
                 <ArrowLeft size={15} /> Edit Details
               </button>
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-white/[0.06] text-gray-300 border border-white/[0.1]">
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-subtle text-ink-soft ">
                 Step 2 of 2
               </span>
             </div>
 
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-xl bg-[#D91E2A]/10 border border-[#D91E2A]/25 flex items-center justify-center text-[#E63946] mx-auto">
+              <div className="w-12 h-12 rounded-xl bg-brand/10 border border-brand/30 flex items-center justify-center text-brand mx-auto">
                 <KeyRound size={24} />
               </div>
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-ink">
                 Verify Your Email
               </h3>
-              <p className="text-xs text-gray-400 max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-ink-muted max-w-sm mx-auto leading-relaxed">
                 We sent a 6-digit verification code to:
                 <br />
-                <span className="text-white font-semibold text-sm">{formData.email}</span>
+                <span className="text-ink font-semibold text-sm">{formData.email}</span>
               </p>
             </div>
 
             {/* Error Notification Banner in OTP Step */}
             {error && (
-              <div className="p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
-                <AlertCircle size={16} className="text-[#D91E2A] shrink-0 mt-0.5" />
+              <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-xs sm:text-sm border border-red-200 font-medium flex items-start gap-2.5 animate-in fade-in">
+                <AlertCircle size={16} className="text-brand shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             <form onSubmit={handleVerifyOTP} className="space-y-5">
               <div className="space-y-2 text-center">
-                <label className="text-xs font-medium text-gray-400">
+                <label className="text-xs font-medium text-ink-muted">
                   Enter 6-Digit Verification Code
                 </label>
                 <input
@@ -422,21 +422,21 @@ const Register = () => {
                     const val = e.target.value.replace(/\D/g, '');
                     setOtp(val);
                   }}
-                  className="w-full text-center tracking-[0.4em] sm:tracking-[0.6em] font-mono font-semibold text-2xl sm:text-3xl rounded-xl bg-[#0E1014] border border-white/[0.12] focus:border-[#D91E2A] focus:ring-1 focus:ring-[#D91E2A] py-3.5 text-white outline-none transition"
+                  className="w-full text-center tracking-[0.4em] sm:tracking-[0.6em] font-mono font-semibold text-2xl sm:text-3xl rounded-xl bg-subtle border border-line-strong focus:border-brand focus:ring-1 focus:ring-brand py-3.5 text-ink outline-none transition"
                   placeholder="••••••"
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs text-gray-400 px-1">
+              <div className="flex items-center justify-between text-xs text-ink-muted px-1">
                 <span>Didn't receive the email?</span>
                 {resendTimer > 0 ? (
-                  <span className="font-medium text-gray-500 tabular-nums">Resend in {resendTimer}s</span>
+                  <span className="font-medium text-ink-faint tabular-nums">Resend in {resendTimer}s</span>
                 ) : (
                   <button
                     type="button"
                     onClick={handleResendOTP}
                     disabled={resending}
-                    className="text-[#E63946] font-medium hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-brand font-medium hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <RefreshCw size={12} className={resending ? "animate-spin" : ""} />
                     <span>Resend Code</span>
@@ -460,9 +460,9 @@ const Register = () => {
           </div>
         )}
 
-        <p className="text-center text-xs sm:text-sm text-gray-400">
+        <p className="text-center text-xs sm:text-sm text-ink-muted">
           Already have an account?{' '}
-          <Link to="/login" className="text-[#E63946] font-semibold hover:underline">
+          <Link to="/login" className="text-brand font-semibold hover:underline">
             Sign In
           </Link>
         </p>

@@ -30,14 +30,14 @@ const ReviewModal = ({ booking, onClose }) => {
         <div className="grid grid-cols-2 gap-8 mb-10">
           {Object.keys(review.ratings).map((key) => (
             <div key={key} className="space-y-2">
-              <p className="text-[10px] font-semibold uppercase text-gray-400 tracking-widest">{key}</p>
+              <p className="text-[10px] font-semibold uppercase text-ink-muted tracking-widest">{key}</p>
               <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map(star => (
                   <Star 
                     key={star} 
                     size={20} 
                     onClick={() => setReview({...review, ratings: {...review.ratings, [key]: star}})}
-                    className={`cursor-pointer transition ${star <= review.ratings[key] ? 'text-yellow-400 fill-current' : 'text-gray-200'}`}
+                    className={`cursor-pointer transition ${star <= review.ratings[key] ? 'text-yellow-700 fill-current' : 'text-ink'}`}
                   />
                 ))}
               </div>
@@ -47,7 +47,7 @@ const ReviewModal = ({ booking, onClose }) => {
 
         {/* 2. Safety Signals (The OYO-Grade Details) */}
         <div className="bg-gray-50 p-8 rounded-2xl mb-8 space-y-6">
-           <h4 className="text-xs font-semibold uppercase tracking-widest text-gray-400">Environment Signals</h4>
+           <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Environment Signals</h4>
            <div className="flex flex-wrap gap-4">
               <select className="bg-white p-3 rounded-xl font-bold text-xs outline-none border border-gray-100" onChange={(e) => setReview({...review, safetySignals: {...review.safetySignals, noiseLevel: e.target.value}})}>
                 <option>Low Noise</option><option>Moderate</option><option>High Noise</option>
@@ -66,7 +66,7 @@ const ReviewModal = ({ booking, onClose }) => {
           onChange={(e) => setReview({...review, comment: e.target.value})}
         />
 
-        <button onClick={handleSubmit} className="w-full bg-gray-900 text-white py-6 rounded-2xl font-semibold text-xl hover:bg-primary transition shadow-xl mt-8">
+        <button onClick={handleSubmit} className="w-full bg-ink text-white py-6 rounded-2xl font-semibold text-xl hover:bg-primary hover:text-white transition shadow-xl mt-8">
           Publish Verified Review
         </button>
       </div>

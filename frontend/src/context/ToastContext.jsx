@@ -60,28 +60,28 @@ const ToastItem = ({ toast: t, onRemove }) => {
   // Type-specific icons & colors (Netflix dark aesthetic)
   const typeConfig = {
     success: {
-      border: 'border-emerald-500/40',
-      bgGlow: 'bg-emerald-950/40',
+      border: 'border-emerald-200',
+      bgGlow: 'bg-emerald-50',
       barBg: 'bg-emerald-500',
-      icon: <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
+      icon: <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
     },
     error: {
       border: 'border-primary/50',
-      bgGlow: 'bg-red-950/40',
+      bgGlow: 'bg-red-50',
       barBg: 'bg-primary',
       icon: <AlertOctagon size={18} className="text-primary shrink-0" />
     },
     warning: {
-      border: 'border-amber-500/40',
-      bgGlow: 'bg-amber-950/40',
+      border: 'border-amber-200',
+      bgGlow: 'bg-amber-50',
       barBg: 'bg-amber-500',
-      icon: <AlertTriangle size={18} className="text-amber-400 shrink-0" />
+      icon: <AlertTriangle size={18} className="text-amber-700 shrink-0" />
     },
     info: {
-      border: 'border-blue-500/40',
-      bgGlow: 'bg-blue-950/40',
+      border: 'border-blue-200',
+      bgGlow: 'bg-blue-50',
       barBg: 'bg-blue-500',
-      icon: <Info size={18} className="text-blue-400 shrink-0" />
+      icon: <Info size={18} className="text-blue-600 shrink-0" />
     }
   };
 
@@ -91,32 +91,32 @@ const ToastItem = ({ toast: t, onRemove }) => {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className={`relative overflow-hidden rounded-xl bg-[#15181E]/95 backdrop-blur-md border ${config.border} shadow-2xl shadow-black/70 p-4 text-gray-100 transition-all duration-300 animate-in fade-in slide-in-from-top-4 flex items-start gap-3 w-full group pointer-events-auto`}
+      className={`relative overflow-hidden rounded-xl bg-surface/95 backdrop-blur-md border ${config.border} shadow-[var(--shadow-card)] shadow-black/70 p-4 text-ink transition-all duration-300 animate-in fade-in slide-in-from-top-4 flex items-start gap-3 w-full group pointer-events-auto`}
       role="alert"
     >
       <div className="pt-0.5">{config.icon}</div>
 
       <div className="flex-1 min-w-0 pr-2">
         {title && (
-          <p className="text-xs font-semibold tracking-tight text-white leading-snug mb-0.5">
+          <p className="text-xs font-semibold tracking-tight text-ink leading-snug mb-0.5">
             {title}
           </p>
         )}
-        <p className={`text-xs ${title ? 'text-gray-300 font-normal' : 'text-gray-100 font-medium'} leading-relaxed whitespace-pre-line`}>
+        <p className={`text-xs ${title ? 'text-ink-soft font-normal' : 'text-ink font-medium'} leading-relaxed whitespace-pre-line`}>
           {body}
         </p>
       </div>
 
       <button
         onClick={() => onRemove(t.id)}
-        className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-[#252525] transition-colors cursor-pointer shrink-0"
+        className="p-1 rounded-lg text-ink-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer shrink-0"
         aria-label="Dismiss toast"
       >
         <X size={14} />
       </button>
 
       {/* Animated Remaining Duration Progress Bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#262626]">
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-subtle">
         <div 
           className={`h-full ${config.barBg} transition-all duration-75`}
           style={{ width: `${progress}%` }}

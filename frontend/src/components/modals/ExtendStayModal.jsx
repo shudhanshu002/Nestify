@@ -113,24 +113,24 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
     >
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#15181E] text-white w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/[0.1] space-y-5 animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="bg-surface text-ink w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-[var(--shadow-card)] border border-line space-y-5 animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* HEADER */}
-        <div className="flex justify-between items-start pb-3 border-b border-white/[0.08]">
+        <div className="flex justify-between items-start pb-3 border-b border-line">
           <div>
             <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase text-primary tracking-widest mb-1">
-              <Sparkles size={12} className="text-amber-400" /> Active Residency Extension
+              <Sparkles size={12} className="text-amber-700" /> Active Residency Extension
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               Extend Your Rent.
             </h3>
-            <p className="text-xs font-bold text-gray-400 mt-0.5 truncate max-w-sm">
+            <p className="text-xs font-bold text-ink-muted mt-0.5 truncate max-w-sm">
               {booking.property?.title} • {booking.room?.roomType}
             </p>
           </div>
           <button 
             onClick={onClose}
-            className="p-2.5 rounded-2xl bg-[#1B1F27] hover:bg-[#333] text-gray-300 hover:text-white transition cursor-pointer"
+            className="p-2.5 rounded-2xl bg-subtle hover:bg-subtle text-ink-soft hover:text-ink transition cursor-pointer"
             aria-label="Close extension modal"
           >
             <X size={18} />
@@ -138,10 +138,10 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
         </div>
 
         {/* CURRENT STAY SUMMARY */}
-        <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#0E1014] rounded-2xl border border-[#303030] text-xs">
+        <div className="grid grid-cols-2 gap-3 p-3.5 bg-subtle rounded-2xl text-xs">
           <div>
-            <span className="text-[10px] font-semibold uppercase text-gray-400 block tracking-wider">Scheduled Check-in</span>
-            <p className="font-semibold text-gray-200 mt-0.5">{new Date(booking.checkInDate).toLocaleDateString()}</p>
+            <span className="text-[10px] font-semibold uppercase text-ink-muted block tracking-wider">Scheduled Check-in</span>
+            <p className="font-semibold text-ink mt-0.5">{new Date(booking.checkInDate).toLocaleDateString()}</p>
           </div>
           <div>
             <span className="text-[10px] font-semibold uppercase text-primary block tracking-wider">Current Check-out</span>
@@ -151,7 +151,7 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
 
         {/* EXTENSION OPTIONS */}
         <div className="space-y-2.5">
-          <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-widest block">
+          <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-widest block">
             Choose Extension Duration
           </label>
           
@@ -170,10 +170,10 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
                   key={preset.days}
                   onClick={() => handlePresetDays(preset.days)}
                   className={`py-2 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
-                    isSelected 
-                      ? 'btn-executive shadow-md text-white' 
-                      : 'bg-[#222222] text-gray-300 border border-[#303030] hover:bg-[#2c2c2c] hover:text-white'
-                  }`}
+ isSelected 
+ ? 'btn-executive shadow-md text-white' 
+ : 'bg-subtle text-ink-soft hover:bg-subtle hover:text-ink'
+ }`}
                 >
                   {preset.label}
                 </button>
@@ -194,7 +194,7 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
         </div>
 
         {/* AVAILABILITY & CONFLICT STATUS BOX */}
-        <div className="p-4 sm:p-5 rounded-2xl border border-white/[0.1] bg-[#1a1a1a] transition-all">
+        <div className="p-4 sm:p-5 rounded-2xl border border-line bg-surface transition-all">
           {checking ? (
             <div className="flex items-center gap-3 py-3 justify-center text-primary">
               <Loader2 size={18} className="animate-spin" />
@@ -210,34 +210,34 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
             </div>
           ) : availabilityData?.available ? (
             <div className="space-y-3">
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase text-emerald-400 bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-800/40">
-                  <CheckCircle size={13} className="text-emerald-400" />
+              <div className="flex items-center justify-between pb-2.5 border-b border-line">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                  <CheckCircle size={13} className="text-emerald-600" />
                   Available ({availabilityData.availableUnits} of {availabilityData.totalInventory} units free)
                 </span>
-                <span className="text-xs font-bold text-gray-400">
+                <span className="text-xs font-bold text-ink-muted">
                   +{availabilityData.additionalDays} Days
                 </span>
               </div>
 
               {/* Cost Calculation Breakdown */}
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between text-gray-400 font-bold">
+                <div className="flex justify-between text-ink-muted font-bold">
                   <span>Additional Stay Duration</span>
-                  <span className="font-mono text-white">{availabilityData.additionalDays} Days</span>
+                  <span className="font-mono text-ink">{availabilityData.additionalDays} Days</span>
                 </div>
-                <div className="flex justify-between text-gray-400 font-bold">
+                <div className="flex justify-between text-ink-muted font-bold">
                   <span>Room Tariff Rate</span>
-                  <span className="font-mono text-white">₹{availabilityData.dailyRate?.toLocaleString()} / day</span>
+                  <span className="font-mono text-ink">₹{availabilityData.dailyRate?.toLocaleString()} / day</span>
                 </div>
-                <div className="flex justify-between text-gray-400 font-bold">
+                <div className="flex justify-between text-ink-muted font-bold">
                   <span>New Scheduled Check-out</span>
-                  <span className="font-mono text-emerald-400 font-semibold">
+                  <span className="font-mono text-emerald-600 font-semibold">
                     {new Date(availabilityData.newCheckOutDate).toLocaleDateString()}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2.5 border-t border-white/[0.08]">
-                  <span className="font-semibold text-xs text-white uppercase">Extension Rent Due</span>
+                <div className="flex justify-between items-center pt-2.5 border-t border-line">
+                  <span className="font-semibold text-xs text-ink uppercase">Extension Rent Due</span>
                   <span className="text-2xl font-bold text-primary font-mono">
                     ₹{availabilityData.additionalAmount?.toLocaleString()}
                   </span>

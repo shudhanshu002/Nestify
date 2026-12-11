@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
   const location = useLocation();
 
   if (loading) return (
-    <div className="flex h-screen items-center justify-center bg-[#15181E]">
+    <div className="flex h-screen items-center justify-center bg-surface">
       <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-primary"></div>
     </div>
   );

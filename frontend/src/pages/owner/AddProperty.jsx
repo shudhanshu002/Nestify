@@ -66,15 +66,15 @@ const AddProperty = () => {
   // Identity verification lock (styled to website dark theme)
   if (user?.kycStatus !== 'VERIFIED') {
     return (
-      <div className="max-w-2xl mx-auto py-16 px-4 text-center text-white">
-        <div className="bg-[#15181E] p-8 sm:p-12 rounded-2xl shadow-2xl border border-white/[0.08] space-y-6 relative overflow-hidden">
+      <div className="max-w-2xl mx-auto py-16 px-4 text-center text-ink">
+        <div className="bg-surface p-8 sm:p-12 rounded-2xl shadow-[var(--shadow-card)] border border-line space-y-6 relative overflow-hidden">
           
-          <div className="w-16 h-16 bg-[#0E1014] border border-white/[0.1] text-primary rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-16 h-16 bg-subtle text-primary rounded-2xl flex items-center justify-center mx-auto shadow-inner">
             <ShieldCheck size={32} />
           </div>
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Identity Verification Required</h2>
-            <p className="text-gray-400 font-medium text-xs sm:text-sm mt-2 max-w-md mx-auto leading-relaxed">
+            <p className="text-ink-muted font-medium text-xs sm:text-sm mt-2 max-w-md mx-auto leading-relaxed">
               Your identity must be <span className="text-primary font-bold">VERIFIED</span> by our admin team before listing properties on Nestify.
             </p>
           </div>
@@ -176,39 +176,39 @@ const AddProperty = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 text-white">
+    <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 text-ink">
       {/* Top Header */}
       <div className="mb-8">
         <button 
           onClick={() => navigate(-1)} 
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-white transition-colors cursor-pointer mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted hover:text-ink transition-colors cursor-pointer mb-2"
         >
           <ArrowLeft size={14} /> Back
         </button>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink">
           List New PG / Co-Living
         </h1>
-        <p className="text-gray-400 font-medium text-xs sm:text-sm mt-1">
+        <p className="text-ink-muted font-medium text-xs sm:text-sm mt-1">
           Step 1: Property profile, experience tier, legal verification, & photos
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8 bg-[#15181E] p-6 sm:p-9 rounded-2xl shadow-2xl border border-white/[0.08]">
+      <form onSubmit={handleSubmit} className="space-y-8 bg-surface p-6 sm:p-9 rounded-2xl shadow-[var(--shadow-card)] border border-line">
         
         {/* --- SECTION 1: BASICS --- */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2 pb-2 border-b border-white/[0.08]">
+          <div className="flex items-center gap-2 pb-2 border-b border-line">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">01</span>
-            <h3 className="text-sm sm:text-base font-semibold text-white">Basic Information</h3>
+            <h3 className="text-sm sm:text-base font-semibold text-ink">Basic Information</h3>
           </div>
           
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider flex items-center gap-1.5">
+            <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider flex items-center gap-1.5">
               <Building2 size={12} className="text-primary"/> Building / PG Title
             </label>
             <input 
               required 
-              className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+              className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
               placeholder="e.g. Royal Nest Residency" 
               value={formData.title}
               onChange={e => setFormData({ ...formData, title: e.target.value })} 
@@ -216,13 +216,13 @@ const AddProperty = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider flex items-center gap-1.5">
+            <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider flex items-center gap-1.5">
               <FileText size={12} className="text-primary"/> Description & Highlights
             </label>
             <textarea 
               required 
               rows="3" 
-              className="w-full p-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium resize-none" 
+              className="w-full p-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium resize-none" 
               placeholder="Describe the property ambience, student/corporate friendly facilities, connectivity to metro/tech parks..." 
               value={formData.description}
               onChange={e => setFormData({ ...formData, description: e.target.value })} 
@@ -231,9 +231,9 @@ const AddProperty = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Property Category</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider block">Property Category</label>
               <select 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium cursor-pointer" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium cursor-pointer" 
                 value={formData.category}
                 onChange={e => setFormData({ ...formData, category: e.target.value })}
               >
@@ -245,9 +245,9 @@ const AddProperty = () => {
             </div>
             
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Resident Preference</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider block">Resident Preference</label>
               <select 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium cursor-pointer" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium cursor-pointer" 
                 value={formData.genderPreference}
                 onChange={e => setFormData({ ...formData, genderPreference: e.target.value })}
               >
@@ -260,8 +260,8 @@ const AddProperty = () => {
 
           {/* EXPLICIT TIER SELECTION */}
           <div className="space-y-2 pt-2">
-            <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider flex items-center gap-1.5">
-              <Sparkles size={12} className="text-amber-400" />
+            <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider flex items-center gap-1.5">
+              <Sparkles size={12} className="text-amber-700" />
               Property Experience Tier (Collection Type)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -273,16 +273,16 @@ const AddProperty = () => {
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     formData.tier === t.id 
                       ? 'border-primary bg-primary/10 shadow-sm ring-1 ring-primary/30 text-white' 
-                      : 'border-[#303030] bg-[#222222] hover:border-[#444444] text-gray-300'
+                      : 'border-line bg-subtle hover:border-line text-ink-soft'
                   }`}
                 >
                   <div className="flex justify-between items-center mb-1">
                     <span className="font-bold text-xs">{t.title}</span>
-                    <span className="text-[11px] font-semibold uppercase px-1.5 py-0.2 rounded-md bg-[#2c2c2c] text-gray-300">
+                    <span className="text-[11px] font-semibold uppercase px-1.5 py-0.2 rounded-md bg-subtle text-ink-soft">
                       {t.badge}
                     </span>
                   </div>
-                  <p className="text-[10px] text-gray-400 font-normal leading-snug">
+                  <p className="text-[10px] text-ink-muted font-normal leading-snug">
                     {t.desc}
                   </p>
                 </button>
@@ -292,10 +292,10 @@ const AddProperty = () => {
         </section>
 
         {/* --- SECTION 2: LEGAL DOCS --- */}
-        <section className="space-y-3 pt-6 border-t border-white/[0.08]">
+        <section className="space-y-3 pt-6 border-t border-line">
           <div className="flex items-center gap-2 pb-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-secondary">02</span>
-            <h3 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-semibold text-ink flex items-center gap-2">
               <ShieldCheck size={16} className="text-secondary"/> Legal Verification Document
             </h3>
           </div>
@@ -304,33 +304,33 @@ const AddProperty = () => {
             onClick={() => legalInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-6 text-center transition cursor-pointer ${
               legalDoc 
-                ? 'border-emerald-500/60 bg-emerald-950/20 text-emerald-400' 
-                : 'border-[#383838] hover:border-primary/50 bg-[#202020]'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-600' 
+                : 'border-line hover:border-primary/50 bg-subtle'
             }`}
           >
             <input type="file" ref={legalInputRef} onChange={handleLegalChange} className="hidden" />
-            <FileText size={24} className={`mx-auto mb-1.5 ${legalDoc ? 'text-emerald-400' : 'text-gray-400'}`} />
-            <p className="font-bold text-xs sm:text-sm text-gray-200">
+            <FileText size={24} className={`mx-auto mb-1.5 ${legalDoc ? 'text-emerald-600' : 'text-ink-muted'}`} />
+            <p className="font-bold text-xs sm:text-sm text-ink">
               {legalDoc ? legalDoc.name : "Click to Upload Ownership Proof (Registry / Utility Bill / Tax Receipt)"}
             </p>
-            <p className="text-[10px] text-gray-500 mt-0.5">PDF or high-resolution photo supported</p>
+            <p className="text-[10px] text-ink-faint mt-0.5">PDF or high-resolution photo supported</p>
           </div>
         </section>
 
         {/* --- SECTION 3: LOCATION --- */}
-        <section className="space-y-4 pt-6 border-t border-white/[0.08]">
+        <section className="space-y-4 pt-6 border-t border-line">
           <div className="flex items-center gap-2 pb-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">03</span>
-            <h3 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-semibold text-ink flex items-center gap-2">
               <MapPin size={16} className="text-primary"/> Precise Location
             </h3>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Street Address</label>
+            <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Street Address</label>
             <input 
               required 
-              className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+              className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
               placeholder="e.g. Plot 42, Sector 62, Near Metro Station" 
               value={formData.address} 
               onChange={e => setFormData({ ...formData, address: e.target.value })} 
@@ -339,20 +339,20 @@ const AddProperty = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">City</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">City</label>
               <input 
                 required 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
                 placeholder="e.g. Noida / Bengaluru" 
                 value={formData.city} 
                 onChange={e => setFormData({ ...formData, city: e.target.value })} 
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">State</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">State</label>
               <input 
                 required 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
                 placeholder="e.g. Uttar Pradesh" 
                 value={formData.state} 
                 onChange={e => setFormData({ ...formData, state: e.target.value })} 
@@ -362,22 +362,22 @@ const AddProperty = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Longitude</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Longitude</label>
               <input 
                 type="number" 
                 step="any" 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
                 placeholder="77.36" 
                 value={formData.lng} 
                 onChange={e => setFormData({ ...formData, lng: e.target.value })} 
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Latitude</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Latitude</label>
               <input 
                 type="number" 
                 step="any" 
-                className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+                className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
                 placeholder="28.62" 
                 value={formData.lat} 
                 onChange={e => setFormData({ ...formData, lat: e.target.value })} 
@@ -387,20 +387,20 @@ const AddProperty = () => {
         </section>
 
         {/* --- SECTION 4: AMENITIES & SPECS --- */}
-        <section className="space-y-4 pt-6 border-t border-white/[0.08]">
+        <section className="space-y-4 pt-6 border-t border-line">
           <div className="flex items-center gap-2 pb-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">04</span>
-            <h3 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-semibold text-ink flex items-center gap-2">
               <Wifi size={16} className="text-primary"/> Amenities & Infrastructure
             </h3>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">
+            <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">
               Amenities (Comma Separated)
             </label>
             <input 
-              className="w-full py-2.5 px-3.5 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
+              className="w-full py-2.5 px-3.5 bg-subtle border border-line rounded-xl text-xs sm:text-sm text-ink placeholder-ink-faint focus:ring-1 focus:ring-primary focus:border-primary outline-none transition font-medium" 
               placeholder="WiFi, CCTV, Power Backup, Laundry, Gym, Meals" 
               value={formData.amenities} 
               onChange={e => setFormData({ ...formData, amenities: e.target.value })} 
@@ -408,7 +408,7 @@ const AddProperty = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <label className="flex items-center gap-2 p-2.5 bg-[#0E1014] rounded-xl border border-white/[0.1] cursor-pointer text-xs font-bold text-gray-300">
+            <label className="flex items-center gap-2 p-2.5 bg-subtle rounded-xl cursor-pointer text-xs font-bold text-ink-soft">
               <input 
                 type="checkbox" 
                 checked={formData.powerBackup} 
@@ -418,7 +418,7 @@ const AddProperty = () => {
               <span>Power Backup</span>
             </label>
 
-            <label className="flex items-center gap-2 p-2.5 bg-[#0E1014] rounded-xl border border-white/[0.1] cursor-pointer text-xs font-bold text-gray-300">
+            <label className="flex items-center gap-2 p-2.5 bg-subtle rounded-xl cursor-pointer text-xs font-bold text-ink-soft">
               <input 
                 type="checkbox" 
                 checked={formData.cctv} 
@@ -429,9 +429,9 @@ const AddProperty = () => {
             </label>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase text-gray-400 tracking-wider block">Internet Speed</label>
+              <label className="text-[11px] font-semibold uppercase text-ink-muted tracking-wider block">Internet Speed</label>
               <select 
-                className="w-full py-1.5 px-2 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs text-white outline-none cursor-pointer"
+                className="w-full py-1.5 px-2 bg-subtle border border-line rounded-xl text-xs text-ink outline-none cursor-pointer"
                 value={formData.internetSpeed}
                 onChange={e => setFormData({ ...formData, internetSpeed: e.target.value })}
               >
@@ -442,9 +442,9 @@ const AddProperty = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase text-gray-400 tracking-wider block">Noise Level</label>
+              <label className="text-[11px] font-semibold uppercase text-ink-muted tracking-wider block">Noise Level</label>
               <select 
-                className="w-full py-1.5 px-2 bg-[#0E1014] border border-white/[0.1] rounded-xl text-xs text-white outline-none cursor-pointer"
+                className="w-full py-1.5 px-2 bg-subtle border border-line rounded-xl text-xs text-ink outline-none cursor-pointer"
                 value={formData.noiseLevel}
                 onChange={e => setFormData({ ...formData, noiseLevel: e.target.value })}
               >
@@ -457,28 +457,28 @@ const AddProperty = () => {
         </section>
 
         {/* --- SECTION 5: PHOTOS --- */}
-        <section className="space-y-4 pt-6 border-t border-white/[0.08]">
+        <section className="space-y-4 pt-6 border-t border-line">
           <div className="flex items-center gap-2 pb-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">05</span>
-            <h3 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-semibold text-ink flex items-center gap-2">
               <ImageIcon size={16} className="text-primary"/> Building Photographs
             </h3>
           </div>
 
           <div 
             onClick={() => fileInputRef.current?.click()} 
-            className="border-2 border-dashed border-[#383838] hover:border-primary/60 rounded-2xl p-8 text-center cursor-pointer group transition bg-[#1B1F27]"
+            className="border-2 border-dashed border-line hover:border-primary/60 rounded-2xl p-8 text-center cursor-pointer group transition bg-subtle"
           >
             <input type="file" multiple ref={fileInputRef} onChange={handleFileChange} className="hidden" />
-            <UploadCloud size={32} className="mx-auto text-gray-400 group-hover:text-primary mb-2 transition-colors"/>
-            <p className="font-bold text-gray-200 text-xs sm:text-sm">Click to Upload Building Exterior & Common Areas</p>
-            <p className="text-[10px] text-gray-500 mt-0.5">JPG, PNG, or WEBP up to 10MB per photo</p>
+            <UploadCloud size={32} className="mx-auto text-ink-muted group-hover:text-primary mb-2 transition-colors"/>
+            <p className="font-bold text-ink text-xs sm:text-sm">Click to Upload Building Exterior & Common Areas</p>
+            <p className="text-[10px] text-ink-faint mt-0.5">JPG, PNG, or WEBP up to 10MB per photo</p>
           </div>
 
           {images.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
               {images.map((img, idx) => (
-                <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-white/[0.1] group bg-[#111]">
+                <div key={idx} className="relative aspect-square rounded-xl overflow-hidden group bg-subtle">
                   <img src={img.preview} className="w-full h-full object-cover" alt={`Preview ${idx + 1}`} />
                   <button 
                     type="button" 

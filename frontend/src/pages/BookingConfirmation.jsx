@@ -34,13 +34,13 @@ const BookingConfirmation = () => {
   if (!state || !state.room) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-4 px-4 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#15181E] border border-white/[0.08] flex items-center justify-center text-[#D91E2A]">
+        <div className="w-14 h-14 rounded-2xl bg-surface border border-line flex items-center justify-center text-brand">
           <Calendar size={26} />
         </div>
-        <p className="font-semibold text-gray-400 uppercase tracking-wider text-xs">Session Expired or Missing Details</p>
+        <p className="font-semibold text-ink-muted uppercase tracking-wider text-xs">Session Expired or Missing Details</p>
         <button 
           onClick={() => navigate(propertyId ? `/property/${propertyId}` : '/')} 
-          className="bg-[#15181E] hover:bg-[#1C2028] text-white px-6 py-3 rounded-xl font-medium transition border border-white/[0.1] flex items-center gap-2 cursor-pointer"
+          className="bg-surface hover:bg-subtle text-ink px-6 py-3 rounded-xl font-medium transition border border-line flex items-center gap-2 cursor-pointer"
         >
           <ArrowLeft size={16} /> Return to Property
         </button>
@@ -179,7 +179,7 @@ const BookingConfirmation = () => {
       {/* Back button */}
       <button 
         onClick={() => navigate(-1)}
-        className="mb-6 inline-flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition cursor-pointer"
+        className="mb-6 inline-flex items-center gap-2 text-xs font-bold text-ink-muted hover:text-ink transition cursor-pointer"
       >
         <ArrowLeft size={16} /> Back to details
       </button>
@@ -187,22 +187,22 @@ const BookingConfirmation = () => {
       <div className="grid grid-cols-1 lg:grid-cols-[1.5fr,1fr] gap-10">
         <div className="space-y-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D91E2A]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
               <Sparkles size={13} /> Step 2 of 2 • Secure Checkout
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Review your stay</h1>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Review your stay</h1>
           </div>
 
           {/* CONFLICT MANAGEMENT BANNER */}
           {conflictData && (
-            <div className="p-6 rounded-2xl bg-[#15181E] border border-amber-500/40 shadow-xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-6 rounded-2xl bg-surface border border-amber-200 shadow-[var(--shadow-card)] space-y-4 animate-in fade-in zoom-in-95 duration-200">
               <div className="flex items-start gap-3">
-                <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={22} />
+                <AlertTriangle className="text-amber-700 shrink-0 mt-0.5" size={22} />
                 <div className="space-y-1">
-                  <h4 className="font-semibold text-amber-300 text-base">
+                  <h4 className="font-semibold text-amber-700 text-base">
                     {conflictData.code === 'DUAL_BOOKING_CONFLICT' ? 'Dual Booking Detected' : 'Booking Conflict Detected'}
                   </h4>
-                  <p className="text-xs text-gray-300 leading-relaxed">
+                  <p className="text-xs text-ink-soft leading-relaxed">
                     {conflictData.message}
                   </p>
                 </div>
@@ -218,7 +218,7 @@ const BookingConfirmation = () => {
                   </button>
                   <button 
                     onClick={() => navigate(`/property/${property._id}`)}
-                    className="px-4 py-2 rounded-xl bg-[#1C2028] hover:bg-[#252A34] text-white font-medium text-xs transition border border-white/[0.1] flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-subtle hover:bg-subtle text-ink font-medium text-xs transition flex items-center gap-2 cursor-pointer"
                   >
                     <RefreshCw size={14} /> Choose Different Dates
                   </button>
@@ -240,15 +240,15 @@ const BookingConfirmation = () => {
           {(!isFullyVerified || verificationMissing) ? (
             <div 
               id="verification-card" 
-              className="p-6 rounded-2xl bg-[#15181E] border border-amber-500/35 shadow-xl space-y-4 animate-in fade-in zoom-in-95 duration-200"
+              className="p-6 rounded-2xl bg-surface border border-amber-200 shadow-[var(--shadow-card)] space-y-4 animate-in fade-in zoom-in-95 duration-200"
             >
               <div className="flex items-start gap-3">
-                <ShieldAlert className="text-amber-400 shrink-0 mt-0.5" size={22} />
+                <ShieldAlert className="text-amber-700 shrink-0 mt-0.5" size={22} />
                 <div className="space-y-1">
-                  <h4 className="font-semibold text-amber-300 text-base">
+                  <h4 className="font-semibold text-amber-700 text-base">
                     Verification Required Before Booking
                   </h4>
-                  <p className="text-xs text-gray-300 leading-relaxed">
+                  <p className="text-xs text-ink-soft leading-relaxed">
                     To maintain community safety and prevent booking fraud, Nestify requires verified residents prior to checkout.
                   </p>
                 </div>
@@ -257,12 +257,12 @@ const BookingConfirmation = () => {
               {/* Checklist Items */}
               <div className="space-y-3 pt-1">
                 {/* 1. Mobile Phone Check */}
-                <div className="p-3.5 rounded-xl bg-[#0E1014] border border-white/[0.08] flex items-center justify-between gap-4">
+                <div className="p-3.5 rounded-xl bg-subtle flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <Smartphone className={isPhoneVerified ? "text-emerald-400 shrink-0" : "text-amber-400 shrink-0"} size={19} />
+                    <Smartphone className={isPhoneVerified ? "text-emerald-600 shrink-0" : "text-amber-700 shrink-0"} size={19} />
                     <div>
-                      <p className="text-xs font-semibold text-white">Mobile Phone (WhatsApp OTP)</p>
-                      <p className="text-[11px] text-gray-400">
+                      <p className="text-xs font-semibold text-ink">Mobile Phone (WhatsApp OTP)</p>
+                      <p className="text-[11px] text-ink-muted">
                         {isPhoneVerified 
                           ? `Verified ${user?.phone ? `(${user.phone})` : 'successfully'}` 
                           : 'Receive instant verification OTP on WhatsApp'}
@@ -270,7 +270,7 @@ const BookingConfirmation = () => {
                     </div>
                   </div>
                   {isPhoneVerified ? (
-                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-medium flex items-center gap-1 shrink-0">
+                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-[11px] font-medium flex items-center gap-1 shrink-0">
                       <CheckCircle2 size={12} /> Verified
                     </span>
                   ) : (
@@ -284,12 +284,12 @@ const BookingConfirmation = () => {
                 </div>
 
                 {/* 2. Government ID Check */}
-                <div className="p-3.5 rounded-xl bg-[#0E1014] border border-white/[0.08] flex items-center justify-between gap-4">
+                <div className="p-3.5 rounded-xl bg-subtle flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <Award className={isKycVerified ? "text-emerald-400 shrink-0" : "text-amber-400 shrink-0"} size={19} />
+                    <Award className={isKycVerified ? "text-emerald-600 shrink-0" : "text-amber-700 shrink-0"} size={19} />
                     <div>
-                      <p className="text-xs font-semibold text-white">Government ID (Aadhaar / Passport)</p>
-                      <p className="text-[11px] text-gray-400">
+                      <p className="text-xs font-semibold text-ink">Government ID (Aadhaar / Passport)</p>
+                      <p className="text-[11px] text-ink-muted">
                         {isKycVerified 
                           ? 'ID verified and approved for all property bookings'
                           : user?.kycStatus === 'SUBMITTED'
@@ -299,11 +299,11 @@ const BookingConfirmation = () => {
                     </div>
                   </div>
                   {isKycVerified ? (
-                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-medium flex items-center gap-1 shrink-0">
+                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-[11px] font-medium flex items-center gap-1 shrink-0">
                       <CheckCircle2 size={12} /> Verified
                     </span>
                   ) : user?.kycStatus === 'SUBMITTED' ? (
-                    <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[11px] font-medium shrink-0">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-200 text-amber-700 text-[11px] font-medium shrink-0">
                       Pending Review
                     </span>
                   ) : (
@@ -318,33 +318,33 @@ const BookingConfirmation = () => {
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-[#15181E] border border-emerald-500/30 flex items-center gap-3">
-              <CheckCircle2 className="text-emerald-400 shrink-0" size={19} />
-              <p className="text-xs text-gray-300">
-                <strong className="text-emerald-400 font-semibold">Resident Verification Complete:</strong> Your mobile number and government ID are verified. You are pre-approved for instant booking.
+            <div className="p-4 rounded-xl bg-surface border border-emerald-200 flex items-center gap-3">
+              <CheckCircle2 className="text-emerald-600 shrink-0" size={19} />
+              <p className="text-xs text-ink-soft">
+                <strong className="text-emerald-600 font-semibold">Resident Verification Complete:</strong> Your mobile number and government ID are verified. You are pre-approved for instant booking.
               </p>
             </div>
           )}
 
           {/* STAY DETAILS CARD */}
-          <div className="bg-[#15181E] p-6 sm:p-7 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col sm:flex-row gap-6">
+          <div className="bg-surface p-6 sm:p-7 rounded-2xl border border-line shadow-[var(--shadow-card)] flex flex-col sm:flex-row gap-6">
             <img 
               src={property.images?.[0]?.url || 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80'} 
               alt={property.title}
-              className="w-full sm:w-40 h-40 rounded-xl object-cover border border-white/[0.08]" 
+              className="w-full sm:w-40 h-40 rounded-xl object-cover border border-line" 
             />
             <div className="space-y-2 flex-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#E63946] px-2.5 py-0.5 rounded-md bg-[#D91E2A]/10 border border-[#D91E2A]/20">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-brand px-2.5 py-0.5 rounded-md bg-brand/10 border border-brand/30">
                 {room.roomType || 'Standard'} Room
               </span>
-              <h3 className="text-2xl font-bold text-white">{property.title}</h3>
-              <p className="text-gray-400 font-medium text-xs tabular-nums">
+              <h3 className="text-2xl font-bold text-ink">{property.title}</h3>
+              <p className="text-ink-muted font-medium text-xs tabular-nums">
                 {new Date(checkIn).toLocaleDateString()} — {new Date(checkOut).toLocaleDateString()} ({days} {days === 1 ? 'Night' : 'Nights'})
               </p>
               
-              <div className="mt-4 p-3.5 bg-[#0E1014] rounded-xl border border-white/[0.06] flex gap-3 items-center">
-                 <ShieldCheck className="text-emerald-400 shrink-0" size={19}/>
-                 <p className="text-xs text-gray-400 leading-tight">
+              <div className="mt-4 p-3.5 bg-subtle rounded-xl flex gap-3 items-center">
+                 <ShieldCheck className="text-emerald-600 shrink-0" size={19}/>
+                 <p className="text-xs text-ink-muted leading-tight">
                    Protected by Nestify Concurrency Guard & Move-in Escrow Guarantee.
                  </p>
               </div>
@@ -353,27 +353,27 @@ const BookingConfirmation = () => {
         </div>
 
         {/* BILLING SIDEBAR */}
-        <div className="bg-[#15181E] p-6 sm:p-8 rounded-2xl border border-white/[0.08] shadow-xl space-y-6 h-fit">
-          <h4 className="font-semibold text-lg text-white">Billing Summary</h4>
+        <div className="bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-[var(--shadow-card)] space-y-6 h-fit">
+          <h4 className="font-semibold text-lg text-ink">Billing Summary</h4>
           
-          <div className="space-y-3.5 border-b border-white/[0.08] pb-5 text-sm">
-             <div className="flex justify-between text-gray-400">
+          <div className="space-y-3.5 border-b border-line pb-5 text-sm">
+             <div className="flex justify-between text-ink-muted">
                <span>Base Rent ({days} × ₹{room.basePrice})</span>
-               <span className="text-white font-semibold tabular-nums">₹{room.basePrice * days}</span>
+               <span className="text-ink font-semibold tabular-nums">₹{room.basePrice * days}</span>
              </div>
-             <div className="flex justify-between text-gray-400">
+             <div className="flex justify-between text-ink-muted">
                <span>Platform Service Fee</span>
-               <span className="text-white font-semibold tabular-nums">₹149</span>
+               <span className="text-ink font-semibold tabular-nums">₹149</span>
              </div>
-             <div className="flex justify-between text-gray-400">
+             <div className="flex justify-between text-ink-muted">
                <span>Occupancy Assurance</span>
-               <span className="text-emerald-400 font-semibold">Included</span>
+               <span className="text-emerald-600 font-semibold">Included</span>
              </div>
           </div>
 
           <div className="flex justify-between items-center pt-1">
-            <span className="text-gray-400 font-medium text-xs uppercase tracking-wider">Grand Total</span>
-            <span className="text-3xl font-bold text-white tabular-nums tracking-tight">₹{grandTotal}</span>
+            <span className="text-ink-muted font-medium text-xs uppercase tracking-wider">Grand Total</span>
+            <span className="text-3xl font-bold text-ink tabular-nums tracking-tight">₹{grandTotal}</span>
           </div>
 
           {!isFullyVerified ? (
@@ -393,7 +393,7 @@ const BookingConfirmation = () => {
               onClick={handleFinalizeBooking}
               className={`w-full py-3.5 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer ${
                 isProcessing 
-                  ? 'bg-[#1C2028] text-gray-400 cursor-not-allowed' 
+                  ? 'bg-subtle text-ink-muted cursor-not-allowed' 
                   : 'btn-executive text-white'
               }`}
             >
@@ -402,7 +402,7 @@ const BookingConfirmation = () => {
             </button>
           )}
 
-          <p className="text-[11px] text-center text-gray-500 font-medium">
+          <p className="text-[11px] text-center text-ink-faint font-medium">
             {!isFullyVerified 
               ? 'Complete WhatsApp OTP & ID verification to unlock payment' 
               : 'Zero Double-Booking Guarantee • Instant Escrow Protection'}

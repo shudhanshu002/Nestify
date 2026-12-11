@@ -135,7 +135,7 @@ const ReceiptModal = ({ booking, onClose }) => {
               <FileText size={16} className="text-primary"/> Official Tax Invoice & Ledger
             </span>
             {extensions.length > 0 && (
-              <span className="bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+              <span className="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                 <CalendarPlus size={11} /> Extended ({extensions.length}x)
               </span>
             )}
@@ -150,7 +150,7 @@ const ReceiptModal = ({ booking, onClose }) => {
             </button>
             <button
               onClick={onClose}
-              className="p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full transition active:scale-95 cursor-pointer"
+              className="p-2.5 bg-subtle hover:bg-muted text-ink rounded-full transition active:scale-95 cursor-pointer"
               title="Close Receipt"
             >
               <X size={20} />
@@ -176,23 +176,23 @@ const ReceiptModal = ({ booking, onClose }) => {
                   <Logo size="sm" to={null} />
                   <span className="bg-primary/10 text-primary text-[10px] font-semibold px-2.5 py-0.5 rounded-md uppercase tracking-widest">Verified</span>
                 </div>
-                <p className="text-xs text-gray-400 font-medium mt-1">Nestify Living & Housing Platform Pvt. Ltd.</p>
-                <p className="text-[11px] text-gray-400">GSTIN: 07AABCN8934L1Z1 • Support: care@nestify.com</p>
+                <p className="text-xs text-ink-muted font-medium mt-1">Nestify Living & Housing Platform Pvt. Ltd.</p>
+                <p className="text-[11px] text-ink-muted">GSTIN: 07AABCN8934L1Z1 • Support: care@nestify.com</p>
               </div>
 
               <div className="text-left md:text-right">
-                <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-widest block">Accommodation Receipt & Tax Invoice</span>
+                <span className="text-[10px] font-semibold uppercase text-ink-muted tracking-widest block">Accommodation Receipt & Tax Invoice</span>
                 <div className="flex items-center md:justify-end gap-2 mt-1">
                   <h2 className="text-xl font-semibold font-mono tracking-tight text-gray-900">{receiptNumber}</h2>
                   <button 
                     onClick={handleCopyId} 
-                    className="no-print text-gray-400 hover:text-primary transition cursor-pointer" 
+                    className="no-print text-ink-muted hover:text-primary transition cursor-pointer" 
                     title="Copy Receipt Number"
                   >
                     {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
                   </button>
                 </div>
-                <p className="text-xs text-gray-500 font-bold mt-1">
+                <p className="text-xs text-ink-faint font-bold mt-1">
                   Issued: {new Date(booking.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                 </p>
                 <div className="flex flex-wrap items-center md:justify-end gap-2 mt-2">
@@ -212,33 +212,33 @@ const ReceiptModal = ({ booking, onClose }) => {
           {/* 2. BILLED TO & PROPERTY DETAILS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 bg-gray-50/70 p-6 rounded-2xl border border-gray-100">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1.5">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-ink-muted mb-2 flex items-center gap-1.5">
                 <User size={12} className="text-primary"/> Resident / Billed To
               </p>
               <h3 className="text-lg font-semibold text-gray-900">
                 {tenant.firstName ? `${tenant.firstName} ${tenant.lastName || ''}` : 'Resident Guest'}
               </h3>
-              <p className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mt-1">
-                <Mail size={12} className="text-gray-400"/> {tenant.email || 'N/A'}
+              <p className="text-xs font-semibold text-ink-faint flex items-center gap-1.5 mt-1">
+                <Mail size={12} className="text-ink-muted"/> {tenant.email || 'N/A'}
               </p>
               {tenant.phone && (
-                <p className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mt-0.5">
-                  <Phone size={12} className="text-gray-400"/> {tenant.phone}
+                <p className="text-xs font-semibold text-ink-faint flex items-center gap-1.5 mt-0.5">
+                  <Phone size={12} className="text-ink-muted"/> {tenant.phone}
                 </p>
               )}
-              <p className="text-[10px] font-mono text-gray-400 mt-2">Resident ID: {tenant._id || booking.tenant || 'GUEST-ID'}</p>
+              <p className="text-[10px] font-mono text-ink-muted mt-2">Resident ID: {tenant._id || booking.tenant || 'GUEST-ID'}</p>
             </div>
 
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1.5">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-ink-muted mb-2 flex items-center gap-1.5">
                 <Building size={12} className="text-primary"/> Property & Host Details
               </p>
               <h3 className="text-lg font-semibold text-gray-900">{property.title || 'Residency Accommodation'}</h3>
-              <p className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mt-1">
-                <MapPin size={12} className="text-gray-400 shrink-0"/> 
+              <p className="text-xs font-semibold text-ink-faint flex items-center gap-1.5 mt-1">
+                <MapPin size={12} className="text-ink-muted shrink-0"/> 
                 <span>{property.location?.address ? `${property.location.address}, ` : ''}{property.location?.city || 'City'}, {property.location?.state || 'State'}</span>
               </p>
-              <p className="text-xs font-semibold text-gray-600 mt-1">
+              <p className="text-xs font-semibold text-ink-faint mt-1">
                 Host: <span className="font-bold">{owner.firstName ? `${owner.firstName} ${owner.lastName || ''}` : 'Verified Partner'}</span>
               </p>
               <p className="text-[10px] font-semibold text-primary uppercase mt-1">Category: {property.category || 'PG / Hostel'}</p>
@@ -248,25 +248,25 @@ const ReceiptModal = ({ booking, onClose }) => {
           {/* 3. STAY DURATION SNAPSHOT */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl border border-gray-100 bg-white mb-8 shadow-sm">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 block">Check-in</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">Check-in</span>
               <p className="text-sm font-semibold text-gray-900 mt-0.5">
                 {checkIn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
               </p>
             </div>
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 block">Check-out (Final)</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">Check-out (Final)</span>
               <p className="text-sm font-semibold text-primary mt-0.5">
                 {checkOut.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
               </p>
             </div>
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 block">Unit Type</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">Unit Type</span>
               <p className="text-sm font-semibold text-gray-900 mt-0.5">
                 {room.roomType || 'Standard'} {room.roomNumber ? `• R-${room.roomNumber}` : ''}
               </p>
             </div>
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 block">Duration</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">Duration</span>
               <p className="text-sm font-semibold text-gray-900 mt-0.5">
                 {diffDays} {diffDays === 1 ? 'Night' : 'Nights'}
                 {extensions.length > 0 && (
@@ -282,7 +282,7 @@ const ReceiptModal = ({ booking, onClose }) => {
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-gray-200 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                <tr className="border-b border-gray-200 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                   <th className="py-3 px-2">Description</th>
                   <th className="py-3 px-2 text-center">HSN/SAC</th>
                   <th className="py-3 px-2 text-center">Qty</th>
@@ -295,11 +295,11 @@ const ReceiptModal = ({ booking, onClose }) => {
                 <tr>
                   <td className="py-4 px-2">
                     <p className="font-bold text-gray-900">Room Stay & Initial Accommodation Tariff</p>
-                    <p className="text-[10px] text-gray-400">
+                    <p className="text-[10px] text-ink-muted">
                       Furnished {room.roomType || 'Unit'} living ({checkIn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} → {new Date(extensions[0]?.previousCheckOutDate || checkOut).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })})
                     </p>
                   </td>
-                  <td className="py-4 px-2 text-center text-gray-500 font-mono">996311</td>
+                  <td className="py-4 px-2 text-center text-ink-faint font-mono">996311</td>
                   <td className="py-4 px-2 text-center font-bold text-gray-700">{initialDays} Days</td>
                   <td className="py-4 px-2 text-right text-gray-700 font-mono">₹{initialDailyRate.toLocaleString()}</td>
                   <td className="py-4 px-2 text-right font-semibold text-gray-900 font-mono">₹{initialBaseTariff.toLocaleString()}</td>
@@ -318,12 +318,12 @@ const ReceiptModal = ({ booking, onClose }) => {
                           </span>
                           <p className="font-bold text-gray-900">Residency Stay Extension (+{ext.additionalDays} Days)</p>
                         </div>
-                        <p className="text-[10px] text-gray-600 mt-1">
+                        <p className="text-[10px] text-ink-faint mt-1">
                           Through {new Date(ext.newCheckOutDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                           {ext.transactionId ? ` • Ref: ${ext.transactionId}` : ''}
                         </p>
                       </td>
-                      <td className="py-4 px-2 text-center text-gray-500 font-mono">996311</td>
+                      <td className="py-4 px-2 text-center text-ink-faint font-mono">996311</td>
                       <td className="py-4 px-2 text-center font-bold text-emerald-700 font-mono">+{ext.additionalDays} Days</td>
                       <td className="py-4 px-2 text-right text-gray-700 font-mono">₹{extDailyRate.toLocaleString()}</td>
                       <td className="py-4 px-2 text-right font-semibold text-emerald-800 font-mono">₹{extBaseTariff.toLocaleString()}</td>
@@ -335,9 +335,9 @@ const ReceiptModal = ({ booking, onClose }) => {
                 <tr>
                   <td className="py-4 px-2">
                     <p className="font-bold text-gray-900">Platform Technology & Convenience Charges</p>
-                    <p className="text-[10px] text-gray-400">Direct booking management, cloud billing, and 24/7 concierge support</p>
+                    <p className="text-[10px] text-ink-muted">Direct booking management, cloud billing, and 24/7 concierge support</p>
                   </td>
-                  <td className="py-4 px-2 text-center text-gray-500 font-mono">998599</td>
+                  <td className="py-4 px-2 text-center text-ink-faint font-mono">998599</td>
                   <td className="py-4 px-2 text-center font-bold text-gray-700">1 Stay</td>
                   <td className="py-4 px-2 text-right text-gray-700 font-mono">₹{platformFee.toLocaleString()}</td>
                   <td className="py-4 px-2 text-right font-semibold text-gray-900 font-mono">₹{platformFee.toLocaleString()}</td>
@@ -347,9 +347,9 @@ const ReceiptModal = ({ booking, onClose }) => {
                 <tr>
                   <td className="py-4 px-2">
                     <p className="font-bold text-gray-900">Building Maintenance & Escrow Guarantee Fund</p>
-                    <p className="text-[10px] text-gray-400">Zero-overbooking assurance, security deposit escrow, and facility upkeep charges</p>
+                    <p className="text-[10px] text-ink-muted">Zero-overbooking assurance, security deposit escrow, and facility upkeep charges</p>
                   </td>
-                  <td className="py-4 px-2 text-center text-gray-500 font-mono">997133</td>
+                  <td className="py-4 px-2 text-center text-ink-faint font-mono">997133</td>
                   <td className="py-4 px-2 text-center font-bold text-gray-700">1 Stay</td>
                   <td className="py-4 px-2 text-right text-gray-700 font-mono">₹{otherCharges.toLocaleString()}</td>
                   <td className="py-4 px-2 text-right font-semibold text-gray-900 font-mono">₹{otherCharges.toLocaleString()}</td>
@@ -361,7 +361,7 @@ const ReceiptModal = ({ booking, onClose }) => {
           {/* 5. TOTALS AND TRANSACTION HISTORY */}
           <div className="flex flex-col md:flex-row justify-between items-start gap-6 border-t border-gray-200 pt-6 mb-8">
             <div className="space-y-3 w-full md:max-w-md">
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase text-gray-500 tracking-wider">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase text-ink-faint tracking-wider">
                 <CreditCard size={14} className="text-primary"/> Recorded Ledger Transactions ({transactions.length > 0 ? transactions.length : 1})
               </div>
 
@@ -371,11 +371,11 @@ const ReceiptModal = ({ booking, onClose }) => {
                   transactions.map((txn, idx) => (
                     <div key={idx} className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between text-xs font-mono">
                       <div>
-                        <span className="text-[11px] font-sans font-bold uppercase tracking-wider block text-gray-400">
+                        <span className="text-[11px] font-sans font-bold uppercase tracking-wider block text-ink-muted">
                           {txn.type === 'STAY_EXTENSION' ? 'Extension Payment' : 'Initial Reservation'}
                         </span>
                         <span className="text-gray-800 font-semibold">{txn.transactionId}</span>
-                        <span className="text-[11px] text-gray-400 font-sans block">
+                        <span className="text-[11px] text-ink-muted font-sans block">
                           {new Date(txn.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </span>
                       </div>
@@ -388,7 +388,7 @@ const ReceiptModal = ({ booking, onClose }) => {
                 ) : (
                   <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between text-xs font-mono">
                     <div>
-                      <span className="text-[11px] font-sans font-bold uppercase tracking-wider block text-gray-400">Primary Transaction</span>
+                      <span className="text-[11px] font-sans font-bold uppercase tracking-wider block text-ink-muted">Primary Transaction</span>
                       <span className="text-gray-800 font-semibold">{defaultTxnId}</span>
                     </div>
                     <div className="text-right">
@@ -401,7 +401,7 @@ const ReceiptModal = ({ booking, onClose }) => {
 
               <div className="flex items-center gap-2 mt-2 p-3 bg-blue-50/70 rounded-2xl border border-blue-100">
                 <ShieldCheck size={18} className="text-primary shrink-0"/>
-                <p className="text-[10px] font-bold text-gray-600">
+                <p className="text-[10px] font-bold text-ink-faint">
                   Protected by 100% Verified Escrow Protection & Strict Zero-Overbooking SLA.
                 </p>
               </div>
@@ -409,23 +409,23 @@ const ReceiptModal = ({ booking, onClose }) => {
 
             {/* Financial summary */}
             <div className="w-full md:w-80 space-y-2 text-xs">
-              <div className="flex justify-between text-gray-500 font-medium">
+              <div className="flex justify-between text-ink-faint font-medium">
                 <span>Base Accommodation Tariff:</span>
                 <span className="font-mono">₹{baseTariff.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-gray-500 font-medium">
+              <div className="flex justify-between text-ink-faint font-medium">
                 <span>Platform Convenience Charges:</span>
                 <span className="font-mono text-gray-800 font-bold">₹{platformFee.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-gray-500 font-medium">
+              <div className="flex justify-between text-ink-faint font-medium">
                 <span>Other Facilities & Escrow Charges:</span>
                 <span className="font-mono text-gray-800 font-bold">₹{otherCharges.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-gray-500 font-medium">
+              <div className="flex justify-between text-ink-faint font-medium">
                 <span>CGST (5%):</span>
                 <span className="font-mono">₹{cgst.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-gray-500 font-medium">
+              <div className="flex justify-between text-ink-faint font-medium">
                 <span>SGST (5%):</span>
                 <span className="font-mono">₹{sgst.toLocaleString()}</span>
               </div>
@@ -433,7 +433,7 @@ const ReceiptModal = ({ booking, onClose }) => {
                 <span>Total Tax & Regulatory Charges:</span>
                 <span className="font-mono">₹{totalTax.toLocaleString()}</span>
               </div>
-              <div className="border-t-2 border-gray-900 pt-2 flex justify-between text-base font-semibold text-gray-900">
+              <div className="border-t-2 border-line pt-2 flex justify-between text-base font-semibold text-gray-900">
                 <span>Total Amount Paid:</span>
                 <span className="text-primary font-mono text-lg">₹{totalAmount.toLocaleString()}</span>
               </div>
@@ -445,13 +445,13 @@ const ReceiptModal = ({ booking, onClose }) => {
           </div>
 
           {/* 6. LEGAL NOTICE & DIGITAL SIGNATURE */}
-          <div className="border-t border-gray-100 pt-6 text-[10px] text-gray-400 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="border-t border-gray-100 pt-6 text-[10px] text-ink-muted flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-center md:text-left leading-relaxed">
               This is an electronically generated Tax Invoice and Accommodation Voucher.<br/>
               Valid across all properties in the Nestify network. No physical signature required.
             </p>
             <div className="text-center md:text-right shrink-0">
-              <div className="inline-block border-2 border-dashed border-gray-200 rounded-xl px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-gray-500 bg-gray-50">
+              <div className="inline-block border-2 border-dashed border-gray-200 rounded-xl px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-ink-faint bg-gray-50">
                 [ Digitally Certified & Verified ]
               </div>
             </div>

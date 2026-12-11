@@ -116,20 +116,20 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-10 px-4">
-      <div className="w-full max-w-md bg-[#15181E] border border-white/[0.08] p-6 sm:p-8 rounded-2xl shadow-2xl relative overflow-hidden space-y-6">
+      <div className="w-full max-w-md bg-surface border border-line p-6 sm:p-8 rounded-2xl shadow-[var(--shadow-card)] relative overflow-hidden space-y-6">
         
         {/* Top Accent Line */}
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#D91E2A]"></div>
+        <div className="absolute top-0 left-0 right-0 h-0.5 bg-brand"></div>
 
         {/* Brand Header */}
         <div className="text-center flex flex-col items-center">
           <div className="mb-3">
             <Logo size="lg" />
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-ink tracking-tight">
             {step === 'SUCCESS' ? 'Password Reset Complete' : 'Reset Password'}
           </h2>
-          <p className="mt-1 text-gray-400 text-xs sm:text-sm">
+          <p className="mt-1 text-ink-muted text-xs sm:text-sm">
             {step === 'EMAIL' && 'Enter your registered email to receive a recovery code'}
             {step === 'OTP' && `Verification code sent to ${email}`}
             {step === 'SUCCESS' && 'Your credentials have been securely updated'}
@@ -138,8 +138,8 @@ const ForgotPassword = () => {
 
         {/* Error Notification */}
         {error && (
-          <div className="p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
-            <AlertCircle className="w-4 h-4 text-[#D91E2A] shrink-0 mt-0.5" />
+          <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-xs sm:text-sm border border-red-200 font-medium flex items-start gap-2.5 animate-in fade-in">
+            <AlertCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
@@ -148,17 +148,17 @@ const ForgotPassword = () => {
         {step === 'EMAIL' && (
           <form onSubmit={handleRequestOTP} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+              <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                 Registered Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                <Mail className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-4 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                  className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-4 text-ink text-sm placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition"
                   placeholder="name@company.com"
                   autoFocus
                 />
@@ -177,7 +177,7 @@ const ForgotPassword = () => {
             <div className="text-center pt-2">
               <Link 
                 to="/login"
-                className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition font-medium"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink transition font-medium"
               >
                 <ArrowLeft size={14} /> Back to Sign In
               </Link>
@@ -192,28 +192,28 @@ const ForgotPassword = () => {
             {/* 6-Digit OTP */}
             <div className="space-y-1.5">
               <div className="flex justify-between items-center px-0.5">
-                <label className="text-xs font-medium text-gray-300">
+                <label className="text-xs font-medium text-ink-soft">
                   Verification Code (OTP)
                 </label>
                 <button
                   type="button"
                   onClick={handleResendOTP}
                   disabled={resendTimer > 0 || resending}
-                  className="text-xs font-medium text-[#E63946] hover:underline disabled:text-gray-500 flex items-center gap-1 cursor-pointer tabular-nums"
+                  className="text-xs font-medium text-brand hover:underline disabled:text-ink-faint flex items-center gap-1 cursor-pointer tabular-nums"
                 >
                   <RefreshCw size={11} className={resending ? 'animate-spin' : ''} />
                   {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend Code'}
                 </button>
               </div>
               <div className="relative">
-                <KeyRound className="absolute left-3.5 top-3.5 text-gray-400" size={16} />
+                <KeyRound className="absolute left-3.5 top-3.5 text-ink-muted" size={16} />
                 <input
                   type="text"
                   required
                   maxLength={6}
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-3 pl-10 pr-4 text-white text-base tracking-[0.35em] font-mono placeholder-gray-600 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition font-semibold"
+                  className="w-full rounded-xl bg-subtle border border-line py-3 pl-10 pr-4 text-ink text-base tracking-[0.35em] font-mono placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition font-semibold"
                   placeholder="••••••"
                   autoFocus
                 />
@@ -222,23 +222,23 @@ const ForgotPassword = () => {
 
             {/* New Password */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+              <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                 New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                <Lock className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-10 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                  className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-10 text-ink text-sm placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition"
                   placeholder="Create strong password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-gray-400 hover:text-white transition cursor-pointer"
+                  className="absolute right-3 top-3 text-ink-muted hover:text-ink transition cursor-pointer"
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -248,8 +248,8 @@ const ForgotPassword = () => {
 
             {/* Live Password Strength Criteria Checklist */}
             {newPassword && (
-              <div className="p-3 bg-[#111116] border border-[#22222d] rounded-2xl space-y-1.5 animate-in fade-in">
-                <div className="text-[10px] font-bold uppercase text-gray-400 tracking-wider">
+              <div className="p-3 bg-subtle rounded-2xl space-y-1.5 animate-in fade-in">
+                <div className="text-[10px] font-bold uppercase text-ink-muted tracking-wider">
                   Password Requirements
                 </div>
                 <div className="grid grid-cols-1 gap-1">
@@ -257,13 +257,13 @@ const ForgotPassword = () => {
                     <div 
                       key={idx} 
                       className={`flex items-center gap-2 text-xs transition-colors ${
-                        rule.met ? 'text-green-400 font-medium' : 'text-gray-500'
+                        rule.met ? 'text-green-600 font-medium' : 'text-ink-faint'
                       }`}
                     >
                       {rule.met ? (
-                        <CheckCircle2 size={13} className="text-green-400 shrink-0" />
+                        <CheckCircle2 size={13} className="text-green-600 shrink-0" />
                       ) : (
-                        <div className="w-3 h-3 rounded-full border border-gray-600 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full border border-line shrink-0"></div>
                       )}
                       <span>{rule.label}</span>
                     </div>
@@ -274,30 +274,30 @@ const ForgotPassword = () => {
 
             {/* Confirm New Password */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-gray-300 ml-0.5 block">
+              <label className="text-xs font-medium text-ink-soft ml-0.5 block">
                 Confirm New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 text-gray-400" size={16} />
+                <Lock className="absolute left-3.5 top-3 text-ink-muted" size={16} />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full rounded-xl bg-[#0E1014] border border-white/[0.1] py-2.5 pl-10 pr-10 text-white text-sm placeholder-gray-500 focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] outline-none transition"
+                  className="w-full rounded-xl bg-subtle border border-line py-2.5 pl-10 pr-10 text-ink text-sm placeholder-ink-faint focus:ring-1 focus:ring-brand focus:border-brand outline-none transition"
                   placeholder="Re-enter new password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-3 text-gray-400 hover:text-white transition cursor-pointer"
+                  className="absolute right-3 top-3 text-ink-muted hover:text-ink transition cursor-pointer"
                   title={showConfirmPassword ? "Hide password" : "Show password"}
                 >
                   {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
               {confirmPassword && newPassword !== confirmPassword && (
-                <p className="text-xs text-red-400 font-medium px-0.5">Passwords do not match</p>
+                <p className="text-xs text-red-600 font-medium px-0.5">Passwords do not match</p>
               )}
             </div>
 
@@ -314,7 +314,7 @@ const ForgotPassword = () => {
               <button
                 type="button"
                 onClick={() => { setStep('EMAIL'); setError(''); }}
-                className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink transition font-medium cursor-pointer"
               >
                 <ArrowLeft size={14} /> Change Email
               </button>
@@ -325,13 +325,13 @@ const ForgotPassword = () => {
         {/* Step 3: Success Screen */}
         {step === 'SUCCESS' && (
           <div className="text-center space-y-6 py-4 animate-in zoom-in-95">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600">
               <CheckCircle2 size={30} />
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-white">Password Updated</h3>
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xs mx-auto">
+              <h3 className="text-lg font-bold text-ink">Password Updated</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed max-w-xs mx-auto">
                 Your password has been reset successfully. You can now sign in with your new credentials.
               </p>
             </div>

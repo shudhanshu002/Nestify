@@ -23,9 +23,9 @@ const SearchBar = ({ onSearch }) => {
         </div>
 
         <div className="md:w-48 flex items-center gap-3 px-3 py-2 bg-gray-50 rounded-xl">
-          <Filter className="text-gray-400" size={18} />
+          <Filter className="text-ink-muted" size={18} />
           <select 
-            className="bg-transparent w-full outline-none text-sm font-medium text-gray-600"
+            className="bg-transparent w-full outline-none text-sm font-medium text-ink-faint"
             onChange={(e) => setQuery({ ...query, category: e.target.value })}
           >
             <option value="">All Categories</option>

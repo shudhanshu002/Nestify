@@ -194,37 +194,37 @@ const MyBookings = () => {
   };
 
   if (loading) return (
-    <div className="h-screen flex items-center justify-center bg-[#15181E]">
+    <div className="h-screen flex items-center justify-center bg-surface">
       <Loader2 className="animate-spin text-primary" size={40}/>
     </div>
   );
 
   return (
-    <div className="max-w-5xl mx-auto py-6 sm:py-10 px-4 sm:px-6 text-white space-y-6">
+    <div className="max-w-5xl mx-auto py-6 sm:py-10 px-4 sm:px-6 text-ink space-y-6">
       {/* Header Bar */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+      <div className="flex items-center justify-between border-b border-line pb-4">
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#E50914] block">RESIDENT PORTAL</span>
-          <h1 className="text-3xl font-bold text-white tracking-wide mt-0.5">
-            My Stays<span className="text-[#E50914] not-">.</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-brand block">RESIDENT PORTAL</span>
+          <h1 className="text-3xl font-bold text-ink tracking-wide mt-0.5">
+            My Stays<span className="text-brand not-">.</span>
           </h1>
-          <p className="text-xs text-neutral-400 font-medium mt-0.5">
+          <p className="text-xs text-ink-muted font-medium mt-0.5">
             Manage your room keys, extend stay duration, and raise direct maintenance tickets.
           </p>
         </div>
-        <div className="bg-[#0E1014] border border-white/[0.08] text-neutral-300 text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase shadow-sm">
+        <div className="bg-subtle text-ink-soft text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase shadow-sm">
           {bookings.length} {bookings.length === 1 ? 'Stay' : 'Stays'}
         </div>
       </div>
 
       {/* Booking Cards (Landscape Layout) */}
       {bookings.length === 0 ? (
-        <div className="bg-[#15181E] rounded-2xl border border-white/[0.08] p-12 sm:p-16 text-center space-y-4 max-w-lg mx-auto shadow-2xl">
-          <div className="w-16 h-16 rounded-2xl bg-[#E50914]/10 border border-[#E50914]/20 text-[#E50914] flex items-center justify-center mx-auto">
+        <div className="bg-surface rounded-2xl border border-line p-12 sm:p-16 text-center space-y-4 max-w-lg mx-auto shadow-[var(--shadow-card)]">
+          <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/30 text-brand flex items-center justify-center mx-auto">
             <Calendar size={28} />
           </div>
-          <h3 className="text-2xl font-bold tracking-tight text-white">No active bookings yet</h3>
-          <p className="text-xs text-neutral-400 font-medium leading-relaxed max-w-sm mx-auto">
+          <h3 className="text-2xl font-bold tracking-tight text-ink">No active bookings yet</h3>
+          <p className="text-xs text-ink-muted font-medium leading-relaxed max-w-sm mx-auto">
             You don't have any stays booked right now. Explore audited rooms, student housing, and verified coliving suites across India.
           </p>
           <div className="pt-2">
@@ -245,12 +245,12 @@ const MyBookings = () => {
             return (
               <div 
                 key={book._id} 
-                className="bg-[#15181E] rounded-2xl border border-white/[0.08] p-4 sm:p-5 shadow-2xl overflow-hidden hover:border-white/[0.12] transition-all duration-300 flex flex-col md:flex-row gap-5 group"
+                className="bg-surface rounded-2xl border border-line p-4 sm:p-5 shadow-[var(--shadow-card)] overflow-hidden hover:border-line-strong transition-all duration-300 flex flex-col md:flex-row gap-5 group"
               >
                 {/* 1. Thumbnail */}
                 <Link 
                   to={propertyLink}
-                  className="block relative w-full md:w-56 h-36 rounded-xl overflow-hidden flex-shrink-0 bg-[#0E1014] cursor-pointer"
+                  className="block relative w-full md:w-56 h-36 rounded-xl overflow-hidden flex-shrink-0 bg-subtle cursor-pointer"
                   title="Click to view property details"
                 >
                   <img 
@@ -262,9 +262,9 @@ const MyBookings = () => {
                   {/* Status Badge */}
                   <div className="absolute top-2 left-2 z-10">
                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shadow ${
-                      book.status === 'CONFIRMED' ? 'bg-[#E50914] text-white' : 
+                      book.status === 'CONFIRMED' ? 'bg-brand text-white' : 
                       book.status === 'CHECKED_IN' ? 'bg-emerald-500 text-black' : 
-                      book.status === 'COMPLETED' ? 'bg-neutral-900 text-neutral-400 border border-neutral-700' : 'bg-neutral-900 text-white'
+                      book.status === 'COMPLETED' ? 'bg-surface text-ink-muted border border-line' : 'bg-surface text-ink'
                     }`}>
                       {book.status === 'COMPLETED' ? 'CHECKED OUT' : book.status.replace('_', ' ')}
                     </span>
@@ -272,7 +272,7 @@ const MyBookings = () => {
 
                   {/* Booking Reference Pill */}
                   <div className="absolute bottom-2 left-2 z-10">
-                    <span className="text-[11px] font-mono text-neutral-300 bg-black/70 px-2 py-0.5 rounded border border-white/10 font-bold">
+                    <span className="text-[11px] font-mono text-ink-muted bg-surface/95 shadow-sm px-2 py-0.5 rounded border border-line font-bold">
                       #{book._id.slice(-6).toUpperCase()}
                     </span>
                   </div>
@@ -289,30 +289,30 @@ const MyBookings = () => {
                         className="inline-block group/link"
                         title="Click to view property details"
                       >
-                        <h3 className="text-xl font-semibold text-white group-hover/link:text-[#E50914] transition line-clamp-1 cursor-pointer">
+                        <h3 className="text-xl font-semibold text-ink group-hover/link:text-brand transition line-clamp-1 cursor-pointer">
                           {book.property?.title || 'Audited Stay'}
                         </h3>
                       </Link>
-                      <p className="text-neutral-400 font-medium flex items-center gap-1 text-xs mt-0.5">
-                        <MapPin size={13} className="text-[#E50914] shrink-0" /> 
+                      <p className="text-ink-muted font-medium flex items-center gap-1 text-xs mt-0.5">
+                        <MapPin size={13} className="text-brand shrink-0" /> 
                         <span>{book.property?.location?.city || 'City'}, {book.property?.location?.state || 'State'}</span>
                       </p>
 
                       {/* Dates & Unit Meta Badges */}
                       <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
-                        <div className="flex items-center gap-1.5 text-neutral-300 bg-[#0E1014] px-2.5 py-1 rounded border border-white/[0.08] text-xs">
-                          <Calendar size={13} className="text-[#E50914] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-ink-soft bg-subtle px-2.5 py-1 rounded text-xs">
+                          <Calendar size={13} className="text-brand shrink-0" />
                           <span>
                             {formatDate(book.checkInDate)} → {formatDate(book.checkOutDate)}
                           </span>
                         </div>
 
-                        <div className="bg-[#0E1014] border border-white/[0.08] px-2 py-1 rounded text-neutral-400 font-bold text-[10px]">
-                          UNIT: <strong className="text-white">{book.room?.roomType || 'Standard'}</strong>
+                        <div className="bg-subtle px-2 py-1 rounded text-ink-muted font-bold text-[10px]">
+                          UNIT: <strong className="text-ink">{book.room?.roomType || 'Standard'}</strong>
                         </div>
 
                         {book.extensions?.length > 0 && (
-                          <div className="flex items-center gap-1 text-emerald-400 text-[10px] font-bold bg-emerald-950/70 px-2 py-1 rounded border border-emerald-500/40">
+                          <div className="flex items-center gap-1 text-emerald-600 text-[10px] font-bold bg-emerald-50 px-2 py-1 rounded border border-emerald-200">
                             <CalendarPlus size={11} />
                             <span>Extended (+{book.extensions.length}x)</span>
                           </div>
@@ -322,20 +322,20 @@ const MyBookings = () => {
 
                     {/* Total Rent Paid */}
                     <div className="text-right shrink-0">
-                      <span className="text-[11px] text-neutral-400 font-bold uppercase block">TOTAL PAID</span>
-                      <span className="text-xl font-semibold text-white">
+                      <span className="text-[11px] text-ink-muted font-bold uppercase block">TOTAL PAID</span>
+                      <span className="text-xl font-semibold text-ink">
                         ₹{book.totalAmount ? book.totalAmount.toLocaleString() : '0'}
                       </span>
                     </div>
                   </div>
 
                   {/* Actions Toolbar */}
-                  <div className="pt-2 border-t border-white/[0.08]/80 flex flex-wrap items-center gap-2">
+                  <div className="pt-2 border-t border-line flex flex-wrap items-center gap-2">
                     {/* 1. EXTEND RENT / STAY */}
                     {(book.status === 'CHECKED_IN' || book.status === 'CONFIRMED') && (
                       <button 
                         onClick={() => setSelectedExtendBooking(book)}
-                        className="bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-400 border border-emerald-500/40 text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
+                        className="bg-emerald-50 hover:bg-emerald-50 text-emerald-600 border border-emerald-200 text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                       >
                         <CalendarPlus size={13} /> EXTEND STAY
                       </button>
@@ -353,10 +353,10 @@ const MyBookings = () => {
                     <button 
                       onClick={() => handleChatWithLandlord(book)}
                       disabled={chatLoadingId === book._id}
-                      className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/[0.08] flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                      className="bg-subtle hover:bg-subtle text-ink-soft text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
                     >
                       {chatLoadingId === book._id ? (
-                        <Loader2 size={13} className="animate-spin text-[#E50914]" />
+                        <Loader2 size={13} className="animate-spin text-brand" />
                       ) : (
                         <MessageSquare size={13} />
                       )}
@@ -372,13 +372,13 @@ const MyBookings = () => {
                       <>
                         <button 
                           onClick={() => { setShowIssueModal(book); setIssueData({ type: 'WIFI', desc: '', priority: 'MEDIUM' }); }}
-                          className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/[0.08] flex items-center gap-1 transition cursor-pointer"
+                          className="bg-subtle hover:bg-subtle text-ink-soft text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                         >
-                          <Wrench size={13} className="text-[#E50914]" /> Raise Issue
+                          <Wrench size={13} className="text-brand" /> Raise Issue
                         </button>
                         <button 
                           onClick={() => fetchAndShowTickets(book)} 
-                          className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/[0.08] flex items-center gap-1 transition cursor-pointer"
+                          className="bg-subtle hover:bg-subtle text-ink-muted text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                         >
                           <Search size={13} /> Issues
                         </button>
@@ -390,13 +390,13 @@ const MyBookings = () => {
                       <>
                         <button 
                           onClick={() => setShowReviewModal(book)}
-                          className="bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
+                          className="bg-amber-500/20 border border-amber-200 text-amber-700 text-xs font-bold uppercase px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                         >
                           <Star size={13} fill="currentColor" /> Rate Stay
                         </button>
                         <button 
                           onClick={() => fetchAndShowTickets(book)} 
-                          className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/[0.08] flex items-center gap-1 transition cursor-pointer"
+                          className="bg-subtle hover:bg-subtle text-ink-muted text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer"
                         >
                           <Search size={13} /> History
                         </button>
@@ -418,24 +418,24 @@ const MyBookings = () => {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#15181E] border border-white/[0.08] text-white w-full max-w-lg rounded-2xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto no-scrollbar relative animate-in zoom-in-95 duration-200 shadow-2xl space-y-5"
+            className="bg-surface border border-line text-ink w-full max-w-lg rounded-2xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto no-scrollbar relative animate-in zoom-in-95 duration-200 shadow-[var(--shadow-card)] space-y-5"
           >
             {/* Header */}
-            <div className="flex justify-between items-start pb-3 border-b border-white/[0.08]">
+            <div className="flex justify-between items-start pb-3 border-b border-line">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase text-[#E50914] tracking-widest mb-1">
-                  <Wrench size={12} className="text-[#E50914]" /> Grievance Tracker
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase text-brand tracking-widest mb-1">
+                  <Wrench size={12} className="text-brand" /> Grievance Tracker
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-wide text-white">
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-wide text-ink">
                   Issue Hub.
                 </h3>
-                <p className="text-xs font-semibold text-neutral-400 mt-0.5">
+                <p className="text-xs font-semibold text-ink-muted mt-0.5">
                   Live query status & updates from owner
                 </p>
               </div>
               <button 
                 onClick={() => setShowTracker(false)} 
-                className="p-2.5 bg-[#0E1014] text-neutral-300 hover:text-white rounded-xl hover:bg-neutral-800 transition cursor-pointer"
+                className="p-2.5 bg-subtle text-ink-soft hover:text-ink rounded-xl hover:bg-subtle transition cursor-pointer"
                 aria-label="Close Issue Hub"
               >
                 <X size={18}/>
@@ -447,33 +447,33 @@ const MyBookings = () => {
               {activeTickets.length > 0 ? activeTickets.map(t => (
                 <div 
                   key={t._id} 
-                  className="p-4 sm:p-4.5 bg-[#1B1F27] rounded-2xl border border-[#2d2d2d] hover:border-primary/40 transition space-y-3 shadow-md"
+                  className="p-4 sm:p-4.5 bg-subtle rounded-2xl hover:border-primary/40 transition space-y-3 shadow-md"
                 >
                   {/* Top Bar of Query Card */}
                   <div className="flex justify-between items-center gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-semibold uppercase text-white bg-black/60 px-2 py-0.5 rounded border border-white/10 flex items-center gap-1">
-                        {t.issueType === 'WIFI' ? <Wifi size={10} className="text-primary"/> : t.issueType === 'ELECTRIC' ? <Zap size={10} className="text-amber-400"/> : <Wrench size={10} className="text-primary"/>}
+                      <span className="text-[11px] font-semibold uppercase text-ink bg-surface/95 shadow-sm px-2 py-0.5 rounded border border-line flex items-center gap-1">
+                        {t.issueType === 'WIFI' ? <Wifi size={10} className="text-primary"/> : t.issueType === 'ELECTRIC' ? <Zap size={10} className="text-amber-700"/> : <Wrench size={10} className="text-primary"/>}
                         {t.issueType}
                       </span>
                       {t.priority && (
                         <span className={`text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded border ${
-                          t.priority === 'HIGH' ? 'bg-red-950/60 text-red-400 border-red-800/40' :
-                          t.priority === 'MEDIUM' ? 'bg-amber-950/60 text-amber-400 border-amber-800/40' :
-                          'bg-blue-950/60 text-blue-400 border-blue-800/40'
+                          t.priority === 'HIGH' ? 'bg-red-50 text-red-600 border-red-200' :
+                          t.priority === 'MEDIUM' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                          'bg-blue-50 text-blue-600 border-blue-200'
                         }`}>
                           {t.priority}
                         </span>
                       )}
-                      <span className="text-[10px] font-mono text-gray-400 font-bold">
+                      <span className="text-[10px] font-mono text-ink-muted font-bold">
                         #{t._id.slice(-6).toUpperCase()}
                       </span>
                     </div>
 
                     <span className={`text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shrink-0 ${
                       t.status === 'RESOLVED' 
-                        ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/50' 
-                        : 'bg-amber-950/80 text-amber-400 border border-amber-800/50 animate-pulse'
+                        ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' 
+                        : 'bg-amber-50 text-amber-700 border border-amber-200 animate-pulse'
                     }`}>
                       {t.status === 'RESOLVED' ? <CheckCircle2 size={11} /> : <Clock size={11} />}
                       {t.status === 'RESOLVED' ? 'Solved' : 'In Progress'}
@@ -481,17 +481,17 @@ const MyBookings = () => {
                   </div>
                   
                   {/* Description */}
-                  <p className="text-xs text-gray-200 leading-relaxed bg-[#15181E] p-3 rounded-xl border border-white/5 font-medium">
+                  <p className="text-xs text-ink leading-relaxed bg-surface p-3 rounded-xl border border-line font-medium">
                     "{t.description}"
                   </p>
                   
                   {/* Resolution note */}
                   {t.resolutionNote && (
-                    <div className="bg-emerald-950/30 border-l-3 border-emerald-500 p-2.5 rounded-r-xl text-xs space-y-1">
-                      <p className="text-[11px] font-semibold uppercase text-emerald-400 flex items-center gap-1.5">
+                    <div className="bg-emerald-50 border-l-3 border-emerald-500 p-2.5 rounded-r-xl text-xs space-y-1">
+                      <p className="text-[11px] font-semibold uppercase text-emerald-600 flex items-center gap-1.5">
                         <MessageSquare size={11}/> Owner Reply & Resolution:
                       </p>
-                      <p className="text-xs text-gray-300 font-medium leading-relaxed">
+                      <p className="text-xs text-ink-soft font-medium leading-relaxed">
                         "{t.resolutionNote}"
                       </p>
                     </div>
@@ -499,8 +499,8 @@ const MyBookings = () => {
 
                   {/* Rating Section */}
                   {t.status === 'RESOLVED' && !t.userRating && (
-                    <div className="p-2.5 bg-[#15181E] rounded-xl border border-dashed border-[#333] flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-semibold uppercase text-amber-400 tracking-wider flex items-center gap-1">
+                    <div className="p-2.5 bg-surface rounded-xl border border-dashed border-line flex items-center justify-between gap-2">
+                      <p className="text-[11px] font-semibold uppercase text-amber-700 tracking-wider flex items-center gap-1">
                         <Star size={11} fill="currentColor" /> Rate Resolution
                       </p>
                       <div className="flex gap-1">
@@ -521,19 +521,19 @@ const MyBookings = () => {
                   )}
 
                   {t.userRating && (
-                    <div className="flex items-center justify-between bg-[#15181E] px-3 py-1.5 rounded-xl border border-white/5 text-xs">
-                      <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Your Rating</span>
-                      <div className="flex text-amber-400 gap-1">
+                    <div className="flex items-center justify-between bg-surface px-3 py-1.5 rounded-xl border border-line text-xs">
+                      <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Your Rating</span>
+                      <div className="flex text-amber-700 gap-1">
                         {[...Array(t.userRating)].map((_, i) => <Star key={i} size={13} fill="currentColor"/>)}
                       </div>
                     </div>
                   )}
                 </div>
               )) : (
-                <div className="text-center py-12 bg-[#1B1F27] rounded-2xl border border-white/[0.08] space-y-2">
-                  <Clock size={36} className="mx-auto text-gray-500"/>
-                  <p className="font-semibold uppercase text-xs tracking-wider text-gray-300">No queries raised yet</p>
-                  <p className="text-[11px] text-gray-500">Need help? Raise a maintenance ticket from your booking card.</p>
+                <div className="text-center py-12 bg-subtle rounded-2xl space-y-2">
+                  <Clock size={36} className="mx-auto text-ink-faint"/>
+                  <p className="font-semibold uppercase text-xs tracking-wider text-ink-soft">No queries raised yet</p>
+                  <p className="text-[11px] text-ink-faint">Need help? Raise a maintenance ticket from your booking card.</p>
                 </div>
               )}
             </div>
@@ -549,23 +549,23 @@ const MyBookings = () => {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#15181E] border border-white/[0.08] text-white w-full max-w-md rounded-2xl p-6 sm:p-8 space-y-5 relative animate-in zoom-in-95 duration-200 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar"
+            className="bg-surface border border-line text-ink w-full max-w-md rounded-2xl p-6 sm:p-8 space-y-5 relative animate-in zoom-in-95 duration-200 shadow-[var(--shadow-card)] max-h-[90vh] overflow-y-auto no-scrollbar"
           >
-            <div className="flex justify-between items-start pb-3 border-b border-white/[0.08]">
+            <div className="flex justify-between items-start pb-3 border-b border-line">
               <div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase text-[#E50914] tracking-widest mb-1">
-                  <Wrench size={12} className="text-[#E50914]"/> Maintenance Request
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase text-brand tracking-widest mb-1">
+                  <Wrench size={12} className="text-brand"/> Maintenance Request
                 </span>
-                <h3 className="text-2xl font-bold tracking-wide text-white leading-none">
+                <h3 className="text-2xl font-bold tracking-wide text-ink leading-none">
                   Raise Ticket.
                 </h3>
-                <p className="text-xs font-semibold text-neutral-400 mt-1 truncate max-w-xs">
+                <p className="text-xs font-semibold text-ink-muted mt-1 truncate max-w-xs">
                   {showIssueModal.property?.title} ({showIssueModal.room?.roomType || 'Room'})
                 </p>
               </div>
               <button 
                 onClick={() => setShowIssueModal(null)} 
-                className="p-2 rounded-xl bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 hover:text-white transition cursor-pointer"
+                className="p-2 rounded-xl bg-subtle hover:bg-subtle text-ink-soft hover:text-ink transition cursor-pointer"
                 aria-label="Close ticket modal"
               >
                 <X size={18}/>
@@ -573,7 +573,7 @@ const MyBookings = () => {
             </div>
             
             <div className="space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Issue Category</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Issue Category</label>
               <div className="grid grid-cols-3 gap-2">
                 {['WIFI', 'PLUMBING', 'CLEANING', 'ELECTRIC', 'OTHER'].map(t => (
                   <button 
@@ -581,10 +581,10 @@ const MyBookings = () => {
                     type="button"
                     onClick={() => setIssueData({...issueData, type: t})} 
                     className={`py-2 px-2.5 rounded-xl text-[10px] font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      issueData.type === t 
-                        ? 'btn-executive shadow-md' 
-                        : 'bg-[#222222] text-gray-300 border border-[#303030] hover:text-white hover:bg-[#2c2c2c]'
-                    }`}
+ issueData.type === t 
+ ? 'btn-executive shadow-md' 
+ : 'bg-subtle text-ink-soft hover:text-ink hover:bg-subtle'
+ }`}
                   >
                     {t}
                   </button>
@@ -593,7 +593,7 @@ const MyBookings = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Priority Level</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Priority Level</label>
               <div className="flex gap-2">
                 {['LOW', 'MEDIUM', 'HIGH'].map(p => (
                   <button
@@ -601,10 +601,10 @@ const MyBookings = () => {
                     type="button"
                     onClick={() => setIssueData({...issueData, priority: p})}
                     className={`flex-1 py-1.5 rounded-xl text-[10px] font-semibold uppercase tracking-wider transition cursor-pointer ${
-                      issueData.priority === p 
-                        ? (p === 'HIGH' ? 'bg-primary text-white shadow-md' : p === 'MEDIUM' ? 'bg-amber-600 text-white' : 'bg-blue-600 text-white') 
-                        : 'bg-[#222222] text-gray-400 border border-[#303030]'
-                    }`}
+ issueData.priority === p 
+ ? (p === 'HIGH' ? 'bg-primary text-white shadow-md' : p === 'MEDIUM' ? 'bg-amber-600 text-white' : 'bg-blue-600 text-white') 
+ : 'bg-subtle text-ink-muted '
+ }`}
                   >
                     {p}
                   </button>
@@ -613,9 +613,9 @@ const MyBookings = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">Describe the issue</label>
+              <label className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider">Describe the issue</label>
               <textarea 
-                className="w-full bg-[#0E1014] border border-[#303030] p-3.5 rounded-2xl text-xs font-medium outline-none h-28 text-white placeholder-gray-500 focus:border-primary transition-all resize-none" 
+                className="w-full bg-subtle border border-line p-3.5 rounded-2xl text-xs font-medium outline-none h-28 text-ink placeholder-ink-faint focus:border-primary transition-all resize-none" 
                 placeholder="What seems to be broken? E.g. Hot water geyser not working..."
                 value={issueData.desc}
                 onChange={(e) => setIssueData({...issueData, desc: e.target.value})}
@@ -642,20 +642,20 @@ const MyBookings = () => {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#15181E] border border-white/[0.08] text-white w-full max-w-xl rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-y-auto max-h-[90vh] no-scrollbar shadow-2xl animate-in zoom-in-95 duration-200"
+            className="bg-surface border border-line text-ink w-full max-w-xl rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-y-auto max-h-[90vh] no-scrollbar shadow-[var(--shadow-card)] animate-in zoom-in-95 duration-200"
           >
-            <div className="flex justify-between items-start pb-3 border-b border-white/[0.08]">
+            <div className="flex justify-between items-start pb-3 border-b border-line">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase text-[#E50914] tracking-widest mb-1">
-                  <ShieldCheck size={12} className="text-[#E50914]"/> Resident Feedback
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase text-brand tracking-widest mb-1">
+                  <ShieldCheck size={12} className="text-brand"/> Resident Feedback
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-wide text-white">
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-wide text-ink">
                   Rate Your Stay.
                 </h3>
               </div>
               <button 
                 onClick={() => setShowReviewModal(null)} 
-                className="p-2 rounded-xl bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 hover:text-white transition cursor-pointer"
+                className="p-2 rounded-xl bg-subtle hover:bg-subtle text-ink-soft hover:text-ink transition cursor-pointer"
               >
                 <X size={18}/>
               </button>
@@ -663,13 +663,13 @@ const MyBookings = () => {
 
             <div className="grid grid-cols-2 gap-4">
               {Object.keys(reviewData.ratings).map(key => (
-                <div key={key} className="bg-[#0E1014] p-3 rounded-xl border border-[#2f2f2f]">
-                  <p className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-1.5">{key}</p>
+                <div key={key} className="bg-subtle p-3 rounded-xl ">
+                  <p className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider mb-1.5">{key}</p>
                   <div className="flex gap-1">
                     {[1, 2, 3, 4, 5].map(s => (
                       <Star 
                         key={s} size={18} 
-                        className={`cursor-pointer transition-all hover:scale-110 ${s <= reviewData.ratings[key] ? 'text-amber-400 fill-current' : 'text-gray-600'}`}
+                        className={`cursor-pointer transition-all hover:scale-110 ${s <= reviewData.ratings[key] ? 'text-ink fill-current' : 'text-ink-faint'}`}
                         onClick={() => setReviewData({...reviewData, ratings: {...reviewData.ratings, [key]: s}})}
                       />
                     ))}
@@ -679,7 +679,7 @@ const MyBookings = () => {
             </div>
 
             <textarea 
-               className="w-full bg-[#0E1014] border border-[#303030] p-4 rounded-2xl text-xs font-medium outline-none h-28 text-white placeholder-gray-500 focus:border-primary transition-all resize-none" 
+               className="w-full bg-subtle border border-line p-4 rounded-2xl text-xs font-medium outline-none h-28 text-ink placeholder-ink-faint focus:border-primary transition-all resize-none" 
                placeholder="What should the next resident know about this stay?"
                value={reviewData.comment}
                onChange={e => setReviewData({...reviewData, comment: e.target.value})}

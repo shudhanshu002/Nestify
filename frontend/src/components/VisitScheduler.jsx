@@ -18,15 +18,15 @@ const VisitScheduler = ({ propertyId }) => {
   };
 
   if (scheduled) return (
-    <div className="bg-emerald-950/40 p-4 rounded-2xl flex items-center gap-3 border border-emerald-800/40 text-emerald-400">
+    <div className="bg-emerald-50 p-4 rounded-2xl flex items-center gap-3 border border-emerald-200 text-emerald-600">
       <CheckCircle2 size={18} />
-      <p className="text-xs font-bold text-emerald-300">Visit requested! The owner will call you shortly.</p>
+      <p className="text-xs font-bold text-emerald-600">Visit requested! The owner will call you shortly.</p>
     </div>
   );
 
   return (
-    <div className="bg-[#15181E] p-5 rounded-2xl border border-white/[0.08] space-y-3 text-white">
-      <h3 className="font-bold text-xs uppercase tracking-wider text-gray-200 flex items-center gap-2">
+    <div className="bg-surface p-5 rounded-2xl border border-line space-y-3 text-ink">
+      <h3 className="font-bold text-xs uppercase tracking-wider text-ink flex items-center gap-2">
         <Calendar size={15} className="text-primary" /> Schedule a Physical Visit
       </h3>
       <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ const VisitScheduler = ({ propertyId }) => {
           <Send size={15} />
         </button>
       </div>
-      <p className="text-[10px] text-gray-400 font-medium tracking-wider">
+      <p className="text-[10px] text-ink-muted font-medium tracking-wider">
         Free service • Zero commitment • No charges
       </p>
     </div>

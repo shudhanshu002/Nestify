@@ -144,23 +144,23 @@ const SearchResults = () => {
     <div className="max-w-[1680px] mx-auto px-4 sm:px-6 py-6 space-y-6">
       
       {/* 1. TOP SEARCH & CONTROLS HEADER */}
-      <section className="bg-[#15181E] rounded-2xl p-5 sm:p-6 border border-white/[0.08] shadow-lg text-white space-y-4">
+      <section className="bg-surface rounded-2xl p-5 sm:p-6 border border-line shadow-[var(--shadow-card)] text-ink space-y-4">
         <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
           
           {/* Debounced Search Input */}
           <div className="relative w-full lg:w-[480px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" size={18} />
             <input 
               type="text" 
               placeholder="Search by city, locality, PG name, sector..." 
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-11 pr-10 py-3 bg-[#0E1014] rounded-xl font-medium text-sm text-white outline-none focus:ring-1 focus:ring-[#D91E2A] focus:border-[#D91E2A] border border-white/[0.1] transition placeholder-gray-500"
+              className="w-full pl-11 pr-10 py-3 bg-subtle rounded-xl font-medium text-sm text-ink outline-none focus:ring-1 focus:ring-brand focus:border-brand border border-line transition placeholder-ink-faint"
             />
             {searchInput && (
               <button 
                 onClick={() => setSearchInput('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink p-1"
               >
                 <X size={16} />
               </button>
@@ -173,39 +173,39 @@ const SearchResults = () => {
             {/* Mobile Filter Button */}
             <button
               onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 bg-[#0E1014] hover:bg-[#1C2028] text-white border border-white/[0.1] px-4 py-2.5 rounded-xl font-medium text-xs"
+              className="lg:hidden flex items-center gap-2 bg-subtle hover:bg-subtle text-ink px-4 py-2.5 rounded-xl font-medium text-xs"
             >
               <SlidersHorizontal size={14} /> Filters
               {activeChips.length > 0 && (
-                <span className="w-5 h-5 rounded-full bg-[#D91E2A] text-white text-[10px] flex items-center justify-center tabular-nums">
+                <span className="w-5 h-5 rounded-full bg-brand text-white text-[10px] flex items-center justify-center tabular-nums">
                   {activeChips.length}
                 </span>
               )}
             </button>
 
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-2 bg-[#0E1014] px-3.5 py-2.5 rounded-xl border border-white/[0.1]">
-              <span className="text-xs font-medium text-gray-400">Sort:</span>
+            <div className="flex items-center gap-2 bg-subtle px-3.5 py-2.5 rounded-xl ">
+              <span className="text-xs font-medium text-ink-muted">Sort:</span>
               <select 
                 value={sortBy} 
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent font-medium text-xs text-white outline-none cursor-pointer"
+                className="bg-transparent font-medium text-xs text-ink outline-none cursor-pointer"
               >
-                <option value="popular" className="bg-[#15181E] text-white">Recommended</option>
-                <option value="price_asc" className="bg-[#15181E] text-white">Price: Low to High</option>
-                <option value="price_desc" className="bg-[#15181E] text-white">Price: High to Low</option>
-                <option value="rating_desc" className="bg-[#15181E] text-white">Guest Rating: High to Low</option>
-                <option value="newest" className="bg-[#15181E] text-white">Newest Stays</option>
+                <option value="popular" className="bg-surface text-ink">Recommended</option>
+                <option value="price_asc" className="bg-surface text-ink">Price: Low to High</option>
+                <option value="price_desc" className="bg-surface text-ink">Price: High to Low</option>
+                <option value="rating_desc" className="bg-surface text-ink">Guest Rating: High to Low</option>
+                <option value="newest" className="bg-surface text-ink">Newest Stays</option>
               </select>
             </div>
 
             {/* View Switcher: List, Split, Map */}
-            <div className="flex bg-[#0E1014] p-1 rounded-xl border border-white/[0.08]">
+            <div className="flex bg-subtle p-1 rounded-xl ">
               <button 
                 onClick={() => setView('list')}
                 title="List View"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium text-xs transition-all cursor-pointer ${
-                  view === 'list' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                  view === 'list' ? 'bg-brand text-white shadow-sm' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <List size={14} /> <span className="hidden sm:inline">List</span>
@@ -215,7 +215,7 @@ const SearchResults = () => {
                 onClick={() => setView('split')}
                 title="Split View (List + Map)"
                 className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium text-xs transition-all cursor-pointer ${
-                  view === 'split' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                  view === 'split' ? 'bg-brand text-white shadow-sm' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <Columns size={14} /> <span>Split</span>
@@ -225,7 +225,7 @@ const SearchResults = () => {
                 onClick={() => setView('map')}
                 title="Map View"
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium text-xs transition-all cursor-pointer ${
-                  view === 'map' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                  view === 'map' ? 'bg-brand text-white shadow-sm' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <MapIcon size={14} /> <span className="hidden sm:inline">Map</span>
@@ -237,8 +237,8 @@ const SearchResults = () => {
 
         {/* Quick City Selector Rail */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          <span className="text-xs font-medium text-gray-400 shrink-0 mr-1 flex items-center gap-1">
-            <MapPin size={12} className="text-[#D91E2A]" /> Hubs:
+          <span className="text-xs font-medium text-ink-muted shrink-0 mr-1 flex items-center gap-1">
+            <MapPin size={12} className="text-brand" /> Hubs:
           </span>
           {POPULAR_CITIES.map((c) => {
             const isSelected = (searchInput === c) || (c === 'All Cities' && !searchInput);
@@ -247,10 +247,10 @@ const SearchResults = () => {
                 key={c}
                 onClick={() => handleCitySelect(c)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-all cursor-pointer ${
-                  isSelected 
-                    ? 'bg-[#D91E2A] text-white shadow-sm' 
-                    : 'bg-[#0E1014] text-gray-300 border border-white/[0.08] hover:text-white hover:bg-[#1C2028]'
-                }`}
+ isSelected 
+ ? 'bg-brand text-white shadow-sm' 
+ : 'bg-subtle text-ink-soft hover:text-ink hover:bg-subtle'
+ }`}
               >
                 {c}
               </button>
@@ -260,22 +260,22 @@ const SearchResults = () => {
 
         {/* Active Filter Chips Bar */}
         {activeChips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.08]">
-            <span className="text-xs font-medium text-gray-400">Active:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-line">
+            <span className="text-xs font-medium text-ink-muted">Active:</span>
             {activeChips.map((chip, idx) => (
               <span 
                 key={idx}
-                className="inline-flex items-center gap-1.5 bg-[#D91E2A]/15 text-red-300 text-xs font-medium px-2.5 py-1 rounded-md border border-[#D91E2A]/30"
+                className="inline-flex items-center gap-1.5 bg-brand/15 text-red-600 text-xs font-medium px-2.5 py-1 rounded-md border border-brand/30"
               >
                 <span>{chip.label}</span>
-                <button onClick={chip.remove} className="hover:text-white cursor-pointer">
+                <button onClick={chip.remove} className="hover:text-ink cursor-pointer">
                   <X size={12} />
                 </button>
               </span>
             ))}
             <button 
               onClick={handleResetFilters}
-              className="text-xs font-semibold text-[#E63946] hover:underline ml-2 cursor-pointer"
+              className="text-xs font-semibold text-brand hover:underline ml-2 cursor-pointer"
             >
               Clear All
             </button>
@@ -288,7 +288,7 @@ const SearchResults = () => {
         
         {/* DESKTOP SIDEBAR FILTERS */}
         {view !== 'map' && (
-          <aside className="hidden lg:block w-[300px] shrink-0 sticky top-24 bg-[#15181E] p-6 rounded-2xl border border-white/[0.08] shadow-xl text-white max-h-[calc(100vh-120px)] overflow-y-auto">
+          <aside className="hidden lg:block w-[300px] shrink-0 sticky top-24 bg-surface p-6 rounded-2xl border border-line shadow-xl text-ink max-h-[calc(100vh-120px)] overflow-y-auto">
             <SidebarFilters 
               filters={filters} 
               setFilters={setFilters} 
@@ -303,10 +303,10 @@ const SearchResults = () => {
           {/* Header Count Banner */}
           <div className="flex justify-between items-center px-1">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                 {searchInput ? `Residences in ${searchInput}` : 'Verified Accommodations'}
               </h2>
-              <p className="text-xs text-gray-400 mt-0.5 tabular-nums">
+              <p className="text-xs text-ink-muted mt-0.5 tabular-nums">
                 {loading ? 'Searching live inventory...' : `${properties.length} verified properties available`}
               </p>
             </div>
@@ -314,20 +314,20 @@ const SearchResults = () => {
 
           {/* LOADING STATE */}
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-28 bg-[#15181E] rounded-2xl border border-white/[0.08]">
-              <Loader2 className="animate-spin text-[#D91E2A] mb-3" size={38} />
-              <p className="text-gray-400 font-medium text-xs">
+            <div className="flex flex-col items-center justify-center py-28 bg-surface rounded-2xl border border-line">
+              <Loader2 className="animate-spin text-brand mb-3" size={38} />
+              <p className="text-ink-muted font-medium text-xs">
                 Checking live room inventory...
               </p>
             </div>
           ) : properties.length === 0 ? (
             /* EMPTY STATE */
-            <div className="text-center py-24 bg-[#15181E] rounded-2xl border border-white/[0.08] p-8 space-y-4">
-              <div className="w-14 h-14 bg-[#1B1F27] rounded-xl flex items-center justify-center mx-auto text-gray-400 border border-white/[0.08]">
+            <div className="text-center py-24 bg-surface rounded-2xl border border-line p-8 space-y-4">
+              <div className="w-14 h-14 bg-subtle rounded-xl flex items-center justify-center mx-auto text-ink-muted ">
                 <SlidersHorizontal size={24} />
               </div>
-              <h3 className="text-xl font-bold text-white tracking-tight">No Residences Found</h3>
-              <p className="text-gray-400 text-xs sm:text-sm max-w-sm mx-auto">
+              <h3 className="text-xl font-bold text-ink tracking-tight">No Residences Found</h3>
+              <p className="text-ink-muted text-xs sm:text-sm max-w-sm mx-auto">
                 No properties match your current combination of city, budget, and amenities.
               </p>
               <button 
@@ -345,7 +345,7 @@ const SearchResults = () => {
                   <div 
                     key={pg._id}
                     onMouseEnter={() => setSelectedPropertyId(pg._id)}
-                    className={selectedPropertyId === pg._id ? 'ring-1 ring-[#D91E2A] rounded-2xl' : ''}
+                    className={selectedPropertyId === pg._id ? 'ring-1 ring-brand rounded-2xl' : ''}
                   >
                     <PropertyHorizontalCard property={pg} />
                   </div>
@@ -363,7 +363,7 @@ const SearchResults = () => {
             </div>
           ) : view === 'map' ? (
             /* FULL MAP VIEW */
-            <div className="h-[78vh] relative rounded-2xl overflow-hidden shadow-xl border border-white/[0.08]">
+            <div className="h-[78vh] relative rounded-2xl overflow-hidden shadow-xl border border-line">
               <PropertyMap 
                 properties={properties} 
                 selectedPropertyId={selectedPropertyId}
@@ -386,16 +386,16 @@ const SearchResults = () => {
       {/* 3. MOBILE FILTER MODAL DRAWER */}
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex justify-end">
-          <div className="w-full max-w-md bg-[#15181E] text-white border-l border-white/[0.1] h-full p-6 flex flex-col justify-between overflow-y-auto shadow-2xl animate-in slide-in-from-right duration-300">
+          <div className="w-full max-w-md bg-surface text-ink border-l border-line h-full p-6 flex flex-col justify-between overflow-y-auto shadow-[var(--shadow-card)] animate-in slide-in-from-right duration-300">
             <div>
-              <div className="flex justify-between items-center mb-6 pb-4 border-b border-white/[0.08]">
+              <div className="flex justify-between items-center mb-6 pb-4 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal size={18} className="text-[#D91E2A]" />
-                  <h3 className="text-lg font-semibold text-white">Filters</h3>
+                  <SlidersHorizontal size={18} className="text-brand" />
+                  <h3 className="text-lg font-semibold text-ink">Filters</h3>
                 </div>
                 <button 
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="p-2 rounded-lg bg-[#1C2028] text-gray-300 hover:text-white cursor-pointer"
+                  className="p-2 rounded-lg bg-subtle text-ink-soft hover:text-ink cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -408,7 +408,7 @@ const SearchResults = () => {
               />
             </div>
 
-            <div className="pt-5 border-t border-white/[0.08] mt-6 sticky bottom-0 bg-[#15181E]">
+            <div className="pt-5 border-t border-line mt-6 sticky bottom-0 bg-surface">
               <button 
                 onClick={() => setIsMobileFilterOpen(false)}
                 className="w-full btn-executive py-3 rounded-xl font-semibold text-xs transition cursor-pointer tabular-nums"

@@ -122,45 +122,45 @@ const Notifications = () => {
     if (type === 'MAINTENANCE' || title.toLowerCase().includes('ticket') || title.toLowerCase().includes('maintenance')) {
       if (title.toLowerCase().includes('solved') || title.toLowerCase().includes('resolved')) {
         return {
-          icon: <CheckCircle className="w-5 h-5 text-emerald-400" />,
-          boxClass: 'bg-emerald-950/40 border border-emerald-500/40',
+          icon: <CheckCircle className="w-5 h-5 text-emerald-600" />,
+          boxClass: 'bg-emerald-50 border border-emerald-200',
           category: 'MAINTENANCE',
         };
       }
       return {
-        icon: <Wrench className="w-5 h-5 text-amber-400" />,
-        boxClass: 'bg-amber-950/40 border border-amber-500/40',
+        icon: <Wrench className="w-5 h-5 text-amber-700" />,
+        boxClass: 'bg-amber-50 border border-amber-200',
         category: 'MAINTENANCE',
       };
     }
 
     if (title.toLowerCase().includes('approved') || title.toLowerCase().includes('verified') || type === 'KYC_UPDATE') {
       return {
-        icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
-        boxClass: 'bg-emerald-950/40 border border-emerald-500/40',
+        icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+        boxClass: 'bg-emerald-50 border border-emerald-200',
         category: 'BOOKINGS',
       };
     }
 
     if (type === 'BOOKING' || title.toLowerCase().includes('booking') || title.toLowerCase().includes('extend')) {
       return {
-        icon: <CalendarCheck className="w-5 h-5 text-[#E50914]" />,
-        boxClass: 'bg-red-950/40 border border-[#E50914]/40',
+        icon: <CalendarCheck className="w-5 h-5 text-brand" />,
+        boxClass: 'bg-red-50 border border-brand/30',
         category: 'BOOKINGS',
       };
     }
 
     if (title.toLowerCase().includes('rejected') || title.toLowerCase().includes('failed') || title.toLowerCase().includes('blocked')) {
       return {
-        icon: <XCircle className="w-5 h-5 text-[#E50914]" />,
-        boxClass: 'bg-red-950/40 border border-[#E50914]/40',
+        icon: <XCircle className="w-5 h-5 text-brand" />,
+        boxClass: 'bg-red-50 border border-brand/30',
         category: 'SYSTEM',
       };
     }
 
     return {
-      icon: <Bell className="w-5 h-5 text-neutral-300" />,
-      boxClass: 'bg-neutral-900 border border-neutral-700',
+      icon: <Bell className="w-5 h-5 text-ink-soft" />,
+      boxClass: 'bg-surface border border-line',
       category: 'SYSTEM',
     };
   };
@@ -238,40 +238,40 @@ const Notifications = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#0E1014]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-subtle">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="animate-spin text-[#D91E2A]" size={32} />
-          <p className="text-xs font-medium text-gray-400">Loading Notifications...</p>
+          <Loader2 className="animate-spin text-brand" size={32} />
+          <p className="text-xs font-medium text-ink-muted">Loading Notifications...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="pt-2 px-2 sm:px-4 md:px-8 max-w-4xl mx-auto space-y-6 text-white pb-20">
+    <div className="pt-2 px-2 sm:px-4 md:px-8 max-w-4xl mx-auto space-y-6 text-ink pb-20">
       
       {/* Back button */}
       <button 
         onClick={() => navigate(-1)} 
-        className="text-gray-400 hover:text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+        className="text-ink-muted hover:text-ink text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
 
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold text-ink">
               Activity & Notifications
             </h1>
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#D91E2A]/15 text-[#E63946] border border-[#D91E2A]/30 tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand/15 text-brand border border-brand/30 tabular-nums">
                 {unreadCount} unread
               </span>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Stay updated with lease updates, maintenance tickets, and resident alerts.
           </p>
         </div>
@@ -282,10 +282,10 @@ const Notifications = () => {
             <button
               onClick={markAllRead}
               disabled={actionLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15181E] hover:bg-[#1C2028] border border-white/[0.1] text-xs font-medium text-gray-200 hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-subtle border border-line text-xs font-medium text-ink hover:text-ink transition cursor-pointer"
               title="Mark all notifications as read"
             >
-              <CheckCheck className="w-3.5 h-3.5 text-[#D91E2A]" />
+              <CheckCheck className="w-3.5 h-3.5 text-brand" />
               <span>Mark all read</span>
             </button>
           )}
@@ -294,7 +294,7 @@ const Notifications = () => {
             <button
               onClick={clearAll}
               disabled={actionLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15181E] hover:bg-[#1C2028] border border-white/[0.1] text-gray-400 hover:text-white text-xs font-medium transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-subtle border border-line text-ink-muted hover:text-ink text-xs font-medium transition cursor-pointer"
               title="Clear all notifications"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -319,8 +319,8 @@ const Notifications = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-1.5 rounded-lg whitespace-nowrap transition cursor-pointer ${
                 isActive
-                  ? 'bg-[#D91E2A] text-white'
-                  : 'bg-[#15181E] border border-white/[0.08] text-gray-400 hover:text-white'
+                  ? 'bg-brand text-white'
+                  : 'bg-surface border border-line text-ink-muted hover:text-ink'
               }`}
             >
               {tab.label}
@@ -340,10 +340,10 @@ const Notifications = () => {
               <div
                 key={n._id}
                 onClick={() => handleCardClick(n)}
-                className={`bg-[#15181E] border rounded-xl p-4 sm:p-5 flex items-start gap-4 transition cursor-pointer group ${
+                className={`bg-surface border rounded-xl p-4 sm:p-5 flex items-start gap-4 transition cursor-pointer group ${
                   isUnread
-                    ? 'border-[#D91E2A]/45 ring-1 ring-[#D91E2A]/20'
-                    : 'border-white/[0.08] hover:border-white/20'
+                    ? 'border-brand/30 ring-1 ring-brand/20'
+                    : 'border-line hover:border-line-strong'
                 }`}
               >
                 {/* Icon Container */}
@@ -355,19 +355,19 @@ const Notifications = () => {
                 <div className="flex-1 space-y-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <h3 className="text-sm font-semibold text-white truncate">
+                      <h3 className="text-sm font-semibold text-ink truncate">
                         {n.title}
                       </h3>
                       {isUnread && (
-                        <span className="w-2 h-2 rounded-full bg-[#D91E2A] shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
                       )}
                     </div>
-                    <span className="text-xs text-gray-500 flex items-center gap-1 shrink-0 tabular-nums">
+                    <span className="text-xs text-ink-faint flex items-center gap-1 shrink-0 tabular-nums">
                       <Clock size={12} /> {formatTimeAgo(n.createdAt)}
                     </span>
                   </div>
 
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     {n.message}
                   </p>
 
@@ -375,7 +375,7 @@ const Notifications = () => {
                     <button
                       type="button"
                       onClick={(e) => handleActionClick(n, e)}
-                      className="text-[#E63946] text-xs font-medium hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-brand text-xs font-medium hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>
                         {user?.role === 'OWNER'
@@ -391,7 +391,7 @@ const Notifications = () => {
                       type="button"
                       onClick={(e) => deleteNotification(n._id, e)}
                       title="Delete notification"
-                      className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-[#1C2028] text-gray-400 hover:text-rose-400 transition cursor-pointer"
+                      className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-subtle text-ink-muted hover:text-rose-600 transition cursor-pointer"
                     >
                       <Trash2 size={13} />
                     </button>
@@ -401,14 +401,14 @@ const Notifications = () => {
             );
           })
         ) : (
-          <div className="py-16 text-center bg-[#15181E] rounded-2xl border border-white/[0.08] px-4 flex flex-col items-center">
-            <div className="w-12 h-12 rounded-xl bg-[#0E1014] border border-white/[0.08] flex items-center justify-center text-gray-500 mb-3">
+          <div className="py-16 text-center bg-surface rounded-2xl border border-line px-4 flex flex-col items-center">
+            <div className="w-12 h-12 rounded-xl bg-subtle flex items-center justify-center text-ink-faint mb-3">
               <Inbox size={24} />
             </div>
-            <h3 className="text-sm font-semibold text-white mb-1">
+            <h3 className="text-sm font-semibold text-ink mb-1">
               {activeTab === 'UNREAD' ? 'All Caught Up' : 'No Notifications Yet'}
             </h3>
-            <p className="text-xs text-gray-400 max-w-sm">
+            <p className="text-xs text-ink-muted max-w-sm">
               {activeTab === 'UNREAD' 
                 ? 'You have read all your recent notifications. New updates will appear here.'
                 : 'There is no recorded activity in this category yet.'}

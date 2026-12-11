@@ -67,16 +67,16 @@ const HotelPage = () => {
             <h1 className="text-3xl font-black text-red-600 italic">OYO</h1>
             <div className="relative w-80">
               <input type="text" placeholder="Search by city, hotel, or neighborhood" className="w-full pl-6 pr-12 py-3 border border-gray-200 rounded-full text-sm outline-none focus:ring-2 focus:ring-red-100" />
-              <button className="absolute right-3 top-1/2 -translate-y-1/2 bg-gray-100 text-gray-500 p-2 rounded-full flex items-center gap-1.5 text-xs font-bold hover:bg-gray-200 transition">
+              <button className="absolute right-3 top-1/2 -translate-y-1/2 bg-gray-100 text-ink-faint p-2 rounded-full flex items-center gap-1.5 text-xs font-bold hover:bg-gray-200 transition">
                 <Crosshair size={14} /> Near me
               </button>
             </div>
           </div>
           <div className="flex items-center gap-4 bg-gray-50 border border-gray-100 p-2 rounded-full text-sm font-bold text-gray-700">
-            <CalendarDays size={18} className="text-gray-400" />
+            <CalendarDays size={18} className="text-ink-muted" />
             <span>{hotelData.dates.checkin} – {hotelData.dates.checkout}</span>
             <div className="h-6 w-px bg-gray-200"></div>
-            <Users size={18} className="text-gray-400" />
+            <Users size={18} className="text-ink-muted" />
             <span>{hotelData.guestsRooms}</span>
             <button className="bg-[#2ecc71] text-white px-8 py-3 rounded-full hover:bg-[#27ae60] transition flex items-center gap-2">
               <Search size={18} /> Search
@@ -113,23 +113,23 @@ const HotelPage = () => {
           <section className="grid grid-cols-1 lg:grid-cols-[1fr,auto] gap-6 items-start">
             <div className="space-y-3">
               <h2 className="text-4xl font-black text-gray-900 tracking-tighter">{hotelData.name}</h2>
-              <p className="text-sm text-gray-500 font-medium leading-relaxed max-w-xl">{hotelData.address}</p>
+              <p className="text-sm text-ink-faint font-medium leading-relaxed max-w-xl">{hotelData.address}</p>
               <div className="flex flex-wrap gap-2.5 pt-2">
-                <span className="bg-gray-100 text-gray-600 px-3.5 py-1.5 rounded-full text-xs font-black uppercase flex items-center gap-1.5">
-                  <Shield size={14} className="text-gray-400" />
+                <span className="bg-gray-100 text-ink-faint px-3.5 py-1.5 rounded-full text-xs font-black uppercase flex items-center gap-1.5">
+                  <Shield size={14} className="text-ink-muted" />
                   Company-Serviced
                 </span>
                 <span className="bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-xs font-black uppercase">
                   WIZARD MEMBER
                 </span>
-                <span className="text-gray-400 text-xs font-bold pt-1.5">5.0 · {hotelData.subRating.type} &gt; {hotelData.subRating.experience}</span>
+                <span className="text-ink-muted text-xs font-bold pt-1.5">5.0 · {hotelData.subRating.type} &gt; {hotelData.subRating.experience}</span>
               </div>
             </div>
             <div className="flex items-center gap-4 bg-gray-100 p-2 rounded-2xl border border-gray-100">
               <div className="bg-[#2ecc71] text-white px-5 py-3 rounded-xl text-2xl font-black flex items-center gap-1.5">
                 {hotelData.rating} <Star size={18} className="fill-white" />
               </div>
-              <p className="text-xs text-gray-600 font-bold uppercase tracking-wider">{hotelData.numRatings} Ratings</p>
+              <p className="text-xs text-ink-faint font-bold uppercase tracking-wider">{hotelData.numRatings} Ratings</p>
             </div>
           </section>
 
@@ -150,10 +150,10 @@ const HotelPage = () => {
           {/* About This OYO */}
           <section className="space-y-6">
             <h3 className="text-2xl font-black text-gray-900 tracking-tight">About this OYO</h3>
-            <p className="text-gray-500 font-medium leading-relaxed italic">{hotelData.about.short}</p>
+            <p className="text-ink-faint font-medium leading-relaxed italic">{hotelData.about.short}</p>
             <div className="space-y-3">
               <h4 className="font-black text-lg text-gray-800">About Property</h4>
-              <p className="text-gray-500 font-medium leading-relaxed max-w-3xl">{hotelData.about.property}</p>
+              <p className="text-ink-faint font-medium leading-relaxed max-w-3xl">{hotelData.about.property}</p>
             </div>
             <button className="text-red-600 font-black text-sm hover:underline">Read more</button>
           </section>
@@ -164,7 +164,7 @@ const HotelPage = () => {
               <h3 className="text-2xl font-black text-gray-900 tracking-tight">Choose your room</h3>
               <div className="flex gap-2 bg-gray-100 p-1.5 rounded-full border border-gray-100">
                 {navTabs.map(tab => (
-                  <button key={tab} className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest ${tab === "Choose your room" ? 'bg-primary text-white shadow-lg shadow-red-100' : 'text-gray-500 hover:bg-gray-200'}`}>{tab}</button>
+                  <button key={tab} className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest ${tab === "Choose your room" ? 'bg-primary text-white shadow-lg shadow-red-100' : 'text-ink-faint hover:bg-gray-200'}`}>{tab}</button>
                 ))}
               </div>
             </div>
@@ -177,11 +177,11 @@ const HotelPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="space-y-1">
                           <h4 className="flex items-center gap-2.5 text-2xl font-black text-gray-900">{room.type} <CheckCircle2 size={20} className="text-[#2ecc71]" /></h4>
-                          <p className="text-sm text-gray-400 font-bold">Room size: {room.size} approx</p>
+                          <p className="text-sm text-ink-muted font-bold">Room size: {room.size} approx</p>
                         </div>
                         <div className="flex gap-4">
-                           <div className="flex items-center gap-2 text-xs font-bold text-gray-600"><AirVent size={16} className="text-gray-400" /> AC</div>
-                           <div className="flex items-center gap-2 text-xs font-bold text-gray-600"><Tv size={16} className="text-gray-400" /> TV</div>
+                           <div className="flex items-center gap-2 text-xs font-bold text-ink-faint"><AirVent size={16} className="text-ink-muted" /> AC</div>
+                           <div className="flex items-center gap-2 text-xs font-bold text-ink-faint"><Tv size={16} className="text-ink-muted" /> TV</div>
                         </div>
                       </div>
                       
@@ -192,12 +192,12 @@ const HotelPage = () => {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-sm justify-end">
                           <span className="font-black text-3xl text-gray-900">₹{room.finalPrice}</span>
-                          <span className="text-gray-400 line-through">₹{room.originalPrice}</span>
+                          <span className="text-ink-muted line-through">₹{room.originalPrice}</span>
                         </div>
-                        <p className="text-xs text-gray-400 font-bold">+ {room.taxes} taxes & fee</p>
+                        <p className="text-xs text-ink-muted font-bold">+ {room.taxes} taxes & fee</p>
                       </div>
                       
-                      <button className={`w-full lg:w-auto px-10 py-4 rounded-full font-black text-sm uppercase flex items-center gap-2 ${room.isSelected ? 'bg-primary text-white shadow-lg' : room.isSoldOut ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-900 text-white hover:bg-gray-700 transition'}`}>
+                      <button className={`w-full lg:w-auto px-10 py-4 rounded-full font-black text-sm uppercase flex items-center gap-2 ${room.isSelected ? 'bg-primary text-white shadow-lg' : room.isSoldOut ? 'bg-gray-100 text-ink-muted cursor-not-allowed' : 'bg-surface text-ink hover:bg-muted transition'}`}>
                         {room.isSelected && <CheckCircle2 size={18} />} {room.isSelected ? "SELECTED" : room.isSoldOut ? "SOLD OUT" : "Select Room"}
                       </button>
                     </div>
@@ -216,8 +216,8 @@ const HotelPage = () => {
                   {hotelData.rating} <Star size={22} className="fill-white" />
                 </div>
                 <div className="text-center md:text-left">
-                    <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">{hotelData.overallReviewText}</p>
-                    <p className="text-xs text-gray-400 font-medium">{hotelData.numRatings} ratings</p>
+                    <p className="text-xs text-ink-faint font-bold uppercase tracking-wider">{hotelData.overallReviewText}</p>
+                    <p className="text-xs text-ink-muted font-medium">{hotelData.numRatings} ratings</p>
                 </div>
               </div>
               
@@ -226,11 +226,11 @@ const HotelPage = () => {
               <div className="grid grid-cols-1 gap-1.5 text-xs">
                 {hotelData.reviews.breakdown.map(item => (
                     <div key={item.stars} className="flex items-center gap-3">
-                        <p className="font-bold text-gray-600 flex items-center gap-1.5 w-6">{item.stars} <Star size={14} className="text-gray-400" /></p>
+                        <p className="font-bold text-ink-faint flex items-center gap-1.5 w-6">{item.stars} <Star size={14} className="text-ink-muted" /></p>
                         <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                             <div className="h-full bg-orange-400 rounded-full" style={{ width: `${item.percentage}%` }}></div>
                         </div>
-                        <p className="text-gray-400 font-medium w-10 text-right">{item.percentage}%</p>
+                        <p className="text-ink-muted font-medium w-10 text-right">{item.percentage}%</p>
                     </div>
                 ))}
               </div>
@@ -239,13 +239,13 @@ const HotelPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {hotelData.reviews.items.map((review, i) => (
                 <div key={i} className="flex gap-5 bg-gray-50 p-6 rounded-3xl border border-gray-100">
-                    <div className="h-12 w-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-400"><UserCircle size={28} /></div>
+                    <div className="h-12 w-12 bg-gray-100 rounded-full flex items-center justify-center text-ink-muted"><UserCircle size={28} /></div>
                     <div className="space-y-2 flex-1">
                         <div className="flex items-center justify-between">
                             <h5 className="font-bold text-gray-800">{review.name}</h5>
-                            <span className="text-xs text-gray-400 font-medium">{review.date}</span>
+                            <span className="text-xs text-ink-muted font-medium">{review.date}</span>
                         </div>
-                        <p className="text-xs text-gray-500 font-medium">{review.review}</p>
+                        <p className="text-xs text-ink-faint font-medium">{review.review}</p>
                         {review.hasImage && <img src={hotelData.images[0]} className="h-16 w-24 object-cover rounded-xl mt-3 border border-gray-100 shadow-inner" />}
                     </div>
                 </div>
@@ -259,11 +259,11 @@ const HotelPage = () => {
             <h3 className="text-2xl font-black text-gray-900 tracking-tight">Hotel policies</h3>
             <div className="flex flex-wrap gap-4">
               <div className="bg-white px-8 py-5 rounded-3xl border border-gray-100 space-y-1">
-                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest">Check-in</p>
+                <p className="text-[10px] text-ink-muted font-black uppercase tracking-widest">Check-in</p>
                 <p className="font-black text-xl text-gray-900">{hotelData.policies.checkin}</p>
               </div>
               <div className="bg-white px-8 py-5 rounded-3xl border border-gray-100 space-y-1">
-                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest">Check-out</p>
+                <p className="text-[10px] text-ink-muted font-black uppercase tracking-widest">Check-out</p>
                 <p className="font-black text-xl text-gray-900">{hotelData.policies.checkout}</p>
               </div>
             </div>
@@ -277,15 +277,15 @@ const HotelPage = () => {
             <div className="space-y-1">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="font-black text-3xl text-gray-900">₹{hotelData.pricing.final}</span>
-                  <span className="text-gray-400 line-through">₹{hotelData.pricing.original}</span>
+                  <span className="text-ink-muted line-through">₹{hotelData.pricing.original}</span>
                 </div>
-                <p className="text-xs text-gray-400 font-bold">+ taxes & fee: ₹{hotelData.pricing.taxes}</p>
+                <p className="text-xs text-ink-muted font-bold">+ taxes & fee: ₹{hotelData.pricing.taxes}</p>
             </div>
             
             <div className="grid grid-cols-[1fr,auto] gap-4 bg-gray-50 border border-gray-100 p-4 rounded-full text-xs font-bold text-gray-700">
-                <div className="flex items-center gap-1.5"><CalendarDays size={16} className="text-gray-400" /> {hotelData.dates.checkin} – {hotelData.dates.checkout}</div>
+                <div className="flex items-center gap-1.5"><CalendarDays size={16} className="text-ink-muted" /> {hotelData.dates.checkin} – {hotelData.dates.checkout}</div>
                 <div className="h-6 w-px bg-gray-200"></div>
-                <div className="flex items-center gap-1.5"><Users size={16} className="text-gray-400" /> {hotelData.guestsRooms}</div>
+                <div className="flex items-center gap-1.5"><Users size={16} className="text-ink-muted" /> {hotelData.guestsRooms}</div>
             </div>
 
             <div className="h-px bg-gray-100"></div>

@@ -174,7 +174,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-40 px-4 md:px-10 py-3 flex items-center justify-between bg-[#0E1014]/90 backdrop-blur-md border-b border-white/[0.08] transition-all">
+    <header className="sticky top-0 left-0 right-0 z-40 px-4 md:px-10 py-3 flex items-center justify-between bg-canvas/90 backdrop-blur-md border-b border-line transition-all">
       {/* Left: Brand Logo & Primary Nav Tabs */}
       <div className="flex items-center gap-6 lg:gap-8">
         <Link 
@@ -183,34 +183,34 @@ const Navbar = () => {
           className="flex items-center gap-2.5 group cursor-pointer"
         >
           <Logo size="md" />
-          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.06] text-gray-300 border border-white/[0.1] hidden sm:inline-block">
+          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-subtle text-ink-soft hidden sm:inline-block">
             {roleBadge()}
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-[13px] font-medium text-gray-400">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-[13px] font-medium text-ink-muted">
           {(!user || user.role === 'TENANT' || (user.role === 'OWNER' && activeMode === 'TENANT')) && (
             <>
               <Link 
                 to="/search" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/search') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/search') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 Browse Stays
               </Link>
               <Link 
                 to="/" 
                 onClick={handleMenuClick}
-                className={`transition-colors flex items-center gap-1.5 py-1 ${location.pathname === '/' ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors flex items-center gap-1.5 py-1 ${location.pathname === '/' ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
-                <Flame size={13} className="text-[#D91E2A]" /> Featured
+                <Flame size={13} className="text-brand" /> Featured
               </Link>
               {user && (
                 <Link 
                   to="/my-bookings" 
                   onClick={handleMenuClick}
-                  className={`transition-colors py-1 ${isActive('/my-bookings') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                  className={`transition-colors py-1 ${isActive('/my-bookings') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
                 >
                   My Stays
                 </Link>
@@ -219,11 +219,11 @@ const Navbar = () => {
                 <Link 
                   to="/profile?tab=wishlist" 
                   onClick={handleMenuClick}
-                  className={`transition-colors flex items-center gap-1.5 py-1 ${location.search.includes('wishlist') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                  className={`transition-colors flex items-center gap-1.5 py-1 ${location.search.includes('wishlist') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
                 >
                   <span>Saved</span>
                   {wishlistIds && wishlistIds.size > 0 && (
-                    <span className="text-[10px] font-semibold bg-[#D91E2A] text-white px-1.5 py-0.2 rounded-full tabular-nums">
+                    <span className="text-[10px] font-semibold bg-brand text-white px-1.5 py-0.2 rounded-full tabular-nums">
                       {wishlistIds.size}
                     </span>
                   )}
@@ -232,7 +232,7 @@ const Navbar = () => {
               <Link 
                 to="/help" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/help') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/help') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 Help Centre
               </Link>
@@ -244,28 +244,28 @@ const Navbar = () => {
               <Link 
                 to="/owner/my-properties" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/owner/my-properties') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/owner/my-properties') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 Portfolio
               </Link>
               <Link 
                 to="/owner/dashboard" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/owner/dashboard') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/owner/dashboard') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 Dashboard
               </Link>
               <Link 
                 to="/owner/add-property" 
                 onClick={handleMenuClick}
-                className={`transition-colors flex items-center gap-1.5 py-1 ${isActive('/owner/add-property') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors flex items-center gap-1.5 py-1 ${isActive('/owner/add-property') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
-                <PlusCircle size={14} className="text-[#D91E2A]" /> List Property
+                <PlusCircle size={14} className="text-brand" /> List Property
               </Link>
               <Link 
                 to="/verify-identity" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/verify-identity') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/verify-identity') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 KYC & Compliance
               </Link>
@@ -277,21 +277,21 @@ const Navbar = () => {
               <Link 
                 to="/admin/dashboard" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/admin/dashboard') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/admin/dashboard') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 Command Console
               </Link>
               <Link 
                 to="/admin/verify-users" 
                 onClick={handleMenuClick}
-                className={`transition-colors py-1 ${isActive('/admin/verify-users') ? 'text-white font-semibold border-b-2 border-[#D91E2A]' : 'hover:text-white'}`}
+                className={`transition-colors py-1 ${isActive('/admin/verify-users') ? 'text-ink font-semibold border-b-2 border-brand' : 'hover:text-ink'}`}
               >
                 KYC Approvals
               </Link>
               <Link 
                 to="/admin/dashboard?tab=deals" 
                 onClick={handleMenuClick}
-                className="hover:text-white transition-colors py-1"
+                className="hover:text-ink transition-colors py-1"
               >
                 Commercial Deals
               </Link>
@@ -307,11 +307,11 @@ const Navbar = () => {
           <button
             onClick={handleToggleRole}
             disabled={switchingRole}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition bg-[#15181E] border-white/[0.1] hover:border-white/25 text-gray-200 cursor-pointer group"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition bg-surface border-line hover:border-line-strong text-ink cursor-pointer group"
             title={user.role === 'OWNER' ? "Currently Landlord. Click to switch to Resident Mode (browse & book PGs)" : "Currently Resident. Click to switch to Landlord Mode (list PGs & manage rooms)"}
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${user.role === 'OWNER' ? 'bg-emerald-400' : 'bg-[#D91E2A]'}`}></span>
-            <span className="group-hover:text-white transition">
+            <span className={`w-1.5 h-1.5 rounded-full ${user.role === 'OWNER' ? 'bg-emerald-400' : 'bg-brand'}`}></span>
+            <span className="group-hover:text-ink transition">
               {switchingRole ? 'Switching...' : user.role === 'OWNER' ? 'Switch to Resident' : 'Switch to Landlord'}
             </span>
           </button>
@@ -320,11 +320,11 @@ const Navbar = () => {
         {/* Concierge Chat Trigger */}
         <button 
           onClick={() => setIsChatOpen(!isChatOpen)}
-          className="relative flex items-center gap-1.5 bg-[#15181E] border border-white/[0.1] hover:border-white/25 text-gray-200 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer"
+          className="relative flex items-center gap-1.5 bg-surface border border-line hover:border-line-strong text-ink px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer"
           title="Open Concierge Support"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <MessageSquare className="w-3.5 h-3.5 text-gray-300" />
+          <MessageSquare className="w-3.5 h-3.5 text-ink-soft" />
           <span className="hidden sm:inline">Concierge</span>
         </button>
 
@@ -335,12 +335,12 @@ const Navbar = () => {
               handleMenuClick();
               navigate('/notifications');
             }}
-            className="relative p-2 rounded-lg bg-[#15181E] border border-white/[0.1] hover:border-white/25 text-gray-300 hover:text-white transition cursor-pointer"
+            className="relative p-2 rounded-lg bg-surface border border-line hover:border-line-strong text-ink-soft hover:text-ink transition cursor-pointer"
             title="Activity & Notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#D91E2A]" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand" />
             )}
           </button>
         )}
@@ -350,41 +350,41 @@ const Navbar = () => {
           <div className="relative" ref={dropdownRef}>
             <button 
               onClick={() => setIsOpen(!isOpen)}
-              className="flex items-center gap-2 p-1 pr-2.5 rounded-lg bg-[#15181E] border border-white/[0.1] hover:border-white/25 transition cursor-pointer group"
+              className="flex items-center gap-2 p-1 pr-2.5 rounded-lg bg-surface border border-line hover:border-line-strong transition cursor-pointer group"
               title={`${user.firstName} ${user.lastName} - Profile`}
             >
               {user.avatar ? (
                 <img 
                   src={user.avatar} 
                   alt={user.firstName}
-                  className="w-7 h-7 rounded-md object-cover border border-white/10" 
+                  className="w-7 h-7 rounded-md object-cover border border-line" 
                 />
               ) : (
-                <div className="w-7 h-7 rounded-md bg-[#D91E2A] text-white flex items-center justify-center font-semibold text-xs">
+                <div className="w-7 h-7 rounded-md bg-brand text-white flex items-center justify-center font-semibold text-xs">
                   {getInitials()}
                 </div>
               )}
-              <span className="text-xs font-medium text-gray-200 hidden sm:inline max-w-[90px] truncate">
+              <span className="text-xs font-medium text-ink hidden sm:inline max-w-[90px] truncate">
                 {user.firstName}
               </span>
-              <ChevronDown size={13} className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-white' : ''}`} />
+              <ChevronDown size={13} className={`text-ink-muted transition-transform duration-200 ${isOpen ? 'rotate-180 text-ink' : ''}`} />
             </button>
 
             {/* Dropdown Menu */}
             {isOpen && (
-              <div className="absolute right-0 top-11 w-64 bg-[#15181E] rounded-xl shadow-2xl border border-white/[0.1] p-2 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-3 py-2.5 border-b border-white/[0.08] mb-1.5 bg-[#1B1F27] rounded-lg flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#D91E2A] text-white flex items-center justify-center font-semibold text-sm shrink-0">
+              <div className="absolute right-0 top-11 w-64 bg-surface rounded-xl shadow-[var(--shadow-card)] border border-line p-2 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="px-3 py-2.5 border-b border-line mb-1.5 bg-subtle rounded-lg flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-brand text-white flex items-center justify-center font-semibold text-sm shrink-0">
                     {getInitials()}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <p className="text-xs font-semibold text-white truncate">{user.firstName} {user.lastName}</p>
-                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/[0.08] text-gray-300">
+                      <p className="text-xs font-semibold text-ink truncate">{user.firstName} {user.lastName}</p>
+                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-subtle text-ink-soft">
                         {user.role}
                       </span>
                     </div>
-                    <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
+                    <p className="text-[11px] text-ink-muted truncate">{user.email}</p>
                   </div>
                 </div>
 
@@ -392,9 +392,9 @@ const Navbar = () => {
                   <Link 
                     to="/profile" 
                     onClick={handleMenuClick} 
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition group"
+                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition group"
                   >
-                    <User size={15} className="text-gray-400 group-hover:text-white" /> Profile Details
+                    <User size={15} className="text-ink-muted group-hover:text-ink" /> Profile Details
                   </Link>
 
                   {user.role === 'TENANT' && (
@@ -405,33 +405,33 @@ const Navbar = () => {
                           handleToggleRole();
                         }}
                         disabled={switchingRole}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-amber-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition cursor-pointer text-left"
+                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-amber-700 hover:text-ink hover:bg-muted rounded-lg transition cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Building2 size={15} className="text-amber-400" />
+                          <Building2 size={15} className="text-amber-700" />
                           <span>{switchingRole ? 'Switching...' : 'Switch to Landlord'}</span>
                         </div>
-                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 border border-amber-200">
                           Partner
                         </span>
                       </button>
                       <Link 
                         to="/my-bookings" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <HomeIcon size={15} className="text-gray-400" /> My Stays
+                        <HomeIcon size={15} className="text-ink-muted" /> My Stays
                       </Link>
                       <Link 
                         to="/profile?tab=wishlist" 
                         onClick={handleMenuClick} 
-                        className="flex items-center justify-between px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition group"
+                        className="flex items-center justify-between px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition group"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Heart size={15} className="text-gray-400 group-hover:text-white" /> Saved Stays
+                          <Heart size={15} className="text-ink-muted group-hover:text-ink" /> Saved Stays
                         </div>
                         {wishlistIds && wishlistIds.size > 0 && (
-                          <span className="text-[10px] font-semibold bg-[#D91E2A] text-white px-1.5 py-0.2 rounded-full tabular-nums">
+                          <span className="text-[10px] font-semibold bg-brand text-white px-1.5 py-0.2 rounded-full tabular-nums">
                             {wishlistIds.size}
                           </span>
                         )}
@@ -447,36 +447,36 @@ const Navbar = () => {
                           handleToggleRole();
                         }}
                         disabled={switchingRole}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-emerald-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition cursor-pointer text-left"
+                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-emerald-600 hover:text-ink hover:bg-muted rounded-lg transition cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-2.5">
-                          <HomeIcon size={15} className="text-emerald-400" />
+                          <HomeIcon size={15} className="text-emerald-600" />
                           <span>{switchingRole ? 'Switching...' : 'Switch to Resident'}</span>
                         </div>
-                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 border border-emerald-200">
                           Resident
                         </span>
                       </button>
                       <Link 
                         to="/owner/dashboard" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <LayoutDashboard size={15} className="text-gray-400" /> Owner Console
+                        <LayoutDashboard size={15} className="text-ink-muted" /> Owner Console
                       </Link>
                       <Link 
                         to="/my-bookings" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <HomeIcon size={15} className="text-gray-400" /> My Personal Stays
+                        <HomeIcon size={15} className="text-ink-muted" /> My Personal Stays
                       </Link>
                       <Link 
                         to="/verify-identity" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <ShieldCheck size={15} className="text-emerald-400" /> KYC Verification
+                        <ShieldCheck size={15} className="text-emerald-600" /> KYC Verification
                       </Link>
                     </>
                   )}
@@ -486,16 +486,16 @@ const Navbar = () => {
                       <Link 
                         to="/admin/dashboard" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <BarChart3 size={15} className="text-gray-400" /> Admin Dashboard
+                        <BarChart3 size={15} className="text-ink-muted" /> Admin Dashboard
                       </Link>
                       <Link 
                         to="/admin/verify-users" 
                         onClick={handleMenuClick} 
-                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-soft hover:text-ink hover:bg-muted rounded-lg transition"
                       >
-                        <ShieldCheck size={15} className="text-emerald-400" /> KYC Approvals
+                        <ShieldCheck size={15} className="text-emerald-600" /> KYC Approvals
                       </Link>
                     </>
                   )}
@@ -503,16 +503,16 @@ const Navbar = () => {
                   <Link 
                     to="/help" 
                     onClick={handleMenuClick} 
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-400 hover:text-white hover:bg-white/[0.06] rounded-lg transition"
+                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-muted hover:text-ink hover:bg-muted rounded-lg transition"
                   >
                     <HelpCircle size={15} /> Help Centre
                   </Link>
                 </div>
 
-                <div className="border-t border-white/[0.08] mt-1.5 pt-1.5">
+                <div className="border-t border-line mt-1.5 pt-1.5">
                   <button 
                     onClick={handleSignOut} 
-                    className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-500/10 rounded-lg transition cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-500/10 rounded-lg transition cursor-pointer text-left"
                   >
                     <LogOut size={15} /> Sign Out
                   </button>
@@ -535,7 +535,7 @@ const Navbar = () => {
         {/* Mobile Menu Toggle Button */}
         <button 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white transition cursor-pointer"
+          className="md:hidden p-2 rounded-xl bg-surface border border-line text-ink-soft hover:text-ink transition cursor-pointer"
           aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -544,7 +544,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed top-[60px] left-0 right-0 bg-[#0d0d0d] border-b border-neutral-800 p-5 space-y-3 shadow-2xl z-50 animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden fixed top-[60px] left-0 right-0 bg-subtle border-b border-line p-5 space-y-3 shadow-2xl z-50 animate-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col space-y-2 text-sm font-semibold">
             {user && user.role !== 'ADMIN' && (
               <button
@@ -553,10 +553,10 @@ const Navbar = () => {
                   handleToggleRole();
                 }}
                 disabled={switchingRole}
-                className="w-full text-left py-2.5 px-3 rounded-xl bg-neutral-900 border border-neutral-800 text-amber-300 font-bold text-xs flex items-center justify-between transition cursor-pointer mb-2"
+                className="w-full text-left py-2.5 px-3 rounded-xl bg-surface border border-line text-amber-700 font-bold text-xs flex items-center justify-between transition cursor-pointer mb-2"
               >
                 <span>Profile: {user.role === 'OWNER' ? 'Landlord / Owner' : 'Resident / Tenant'}</span>
-                <span className="text-[10px] bg-neutral-800 px-2 py-0.5 rounded text-white border border-neutral-700">
+                <span className="text-[10px] bg-subtle px-2 py-0.5 rounded text-ink ">
                   {switchingRole ? 'Switching...' : user.role === 'OWNER' ? 'Switch to Resident' : 'Switch to Landlord'}
                 </span>
               </button>
@@ -564,23 +564,23 @@ const Navbar = () => {
 
             {(!user || user.role === 'TENANT' || (user.role === 'OWNER' && activeMode === 'TENANT')) && (
               <>
-                <Link to="/search" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/search" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Browse Stays
                 </Link>
-                <Link to="/" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Trending
                 </Link>
                 {user && (
-                  <Link to="/my-bookings" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                  <Link to="/my-bookings" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                     My Stays
                   </Link>
                 )}
                 {user && (
-                  <Link to="/profile?tab=wishlist" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                  <Link to="/profile?tab=wishlist" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                     Wishlist ({wishlistIds ? wishlistIds.size : 0})
                   </Link>
                 )}
-                <Link to="/help" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/help" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Help Centre
                 </Link>
               </>
@@ -588,16 +588,16 @@ const Navbar = () => {
 
             {user && user.role === 'OWNER' && activeMode === 'OWNER' && (
               <>
-                <Link to="/owner/my-properties" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/owner/my-properties" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Portfolio
                 </Link>
-                <Link to="/owner/dashboard" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/owner/dashboard" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Console Dashboard
                 </Link>
-                <Link to="/owner/add-property" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/owner/add-property" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   + List PG
                 </Link>
-                <Link to="/verify-identity" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/verify-identity" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   KYC & Compliance
                 </Link>
               </>
@@ -605,13 +605,13 @@ const Navbar = () => {
 
             {user && user.role === 'ADMIN' && (
               <>
-                <Link to="/admin/dashboard" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/admin/dashboard" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Command Console
                 </Link>
-                <Link to="/admin/verify-users" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/admin/verify-users" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   KYC & Deeds Queue
                 </Link>
-                <Link to="/admin/dashboard?tab=deals" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-neutral-900 text-neutral-200">
+                <Link to="/admin/dashboard?tab=deals" onClick={handleMenuClick} className="py-2 px-3 rounded-lg hover:bg-surface text-ink">
                   Deals & Commercials
                 </Link>
               </>

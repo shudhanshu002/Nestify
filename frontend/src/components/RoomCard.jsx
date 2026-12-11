@@ -35,7 +35,7 @@ const RoomCard = ({ room, propertyId }) => {
       <div className="flex justify-between items-start mb-3">
         <div>
           <h4 className="font-bold text-gray-900">{room.roomType.replace('_', ' ')}</h4>
-          <p className="text-xs text-gray-500 flex items-center gap-1">
+          <p className="text-xs text-ink-faint flex items-center gap-1">
             <Users size={12} /> Capacity: {room.capacity}
           </p>
         </div>
@@ -44,7 +44,7 @@ const RoomCard = ({ room, propertyId }) => {
 
       <div className="flex flex-wrap gap-2 mb-4">
         {room.amenities?.slice(0, 3).map((amenity, idx) => (
-          <span key={idx} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+          <span key={idx} className="text-[10px] bg-gray-100 text-ink-faint px-2 py-0.5 rounded-full">
             {amenity}
           </span>
         ))}
@@ -55,8 +55,8 @@ const RoomCard = ({ room, propertyId }) => {
         disabled={isBooking || room.availableInventory === 0}
         className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold transition ${
           room.availableInventory === 0 
-          ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-          : 'bg-gray-900 text-white hover:bg-primary'
+          ? 'bg-gray-100 text-ink-muted cursor-not-allowed'
+          : 'bg-ink text-white hover:bg-primary hover:text-white'
         }`}
       >
         {isBooking ? <Loader2 className="animate-spin" size={18} /> : <CreditCard size={18} />}

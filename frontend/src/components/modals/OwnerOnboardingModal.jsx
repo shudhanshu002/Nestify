@@ -194,7 +194,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
   const modalContent = (
     <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#16161a] border border-[#262838] rounded-2xl p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-subtle rounded-2xl p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
         
         {/* Accent Bar */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-500 rounded-t-3xl"></div>
@@ -204,24 +204,24 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
           type="button"
           onClick={onClose}
           disabled={loading}
-          className="absolute right-5 top-5 p-2 rounded-full text-gray-400 hover:text-white hover:bg-[#222432] transition cursor-pointer"
+          className="absolute right-5 top-5 p-2 rounded-full text-ink-muted hover:text-ink hover:bg-muted transition cursor-pointer"
         >
           <X size={18} />
         </button>
 
         {/* Header */}
         <div className="flex items-start gap-4 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-1">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
             <Building2 size={24} />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-semibold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-200 text-emerald-600 text-[10px] font-semibold uppercase tracking-wider mb-1">
               <ShieldCheck size={12} /> Host Identity &amp; Business Verification
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
               Convert to Landlord Account
             </h3>
-            <p className="text-xs sm:text-sm text-gray-400 mt-1">
+            <p className="text-xs sm:text-sm text-ink-muted mt-1">
               Before converting, your user profile, government identity, and banking payout details must be fully verified.
             </p>
           </div>
@@ -229,7 +229,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
         {/* Error Notification */}
         {error && (
-          <div className="mb-6 p-3.5 bg-red-950/40 text-red-300 rounded-xl text-xs sm:text-sm border border-red-800/40 font-medium flex items-start gap-2.5 animate-in fade-in">
+          <div className="mb-6 p-3.5 bg-red-50 text-red-600 rounded-xl text-xs sm:text-sm border border-red-200 font-medium flex items-start gap-2.5 animate-in fade-in">
             <AlertCircle size={16} className="text-primary shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
@@ -237,13 +237,13 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
         {/* Verification Warning Notice */}
         {(!isEmailVerified || !isPhoneValid || !hasExistingKyc) && (
-          <div className="mb-5 p-4 bg-amber-950/40 border border-amber-600/50 rounded-2xl flex items-start gap-3 text-amber-200">
-            <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
+          <div className="mb-5 p-4 bg-amber-50 border border-amber-600/50 rounded-2xl flex items-start gap-3 text-amber-200">
+            <AlertTriangle size={18} className="text-amber-700 shrink-0 mt-0.5" />
             <div className="text-xs leading-relaxed">
-              <span className="font-semibold uppercase tracking-wider block text-amber-300 mb-0.5">
+              <span className="font-semibold uppercase tracking-wider block text-amber-700 mb-0.5">
                 Warning: Verification Required Before Landlord Switch
               </span>
-              You must verify your resident details (Email, Phone Number, and Government Identity) before switching to a Landlord account. Complete the required fields below or visit the <a href="/verify-identity" className="underline font-bold text-amber-300 hover:text-white">Verification Hub</a>.
+              You must verify your resident details (Email, Phone Number, and Government Identity) before switching to a Landlord account. Complete the required fields below or visit the <a href="/verify-identity" className="underline font-bold text-amber-700 hover:text-ink">Verification Hub</a>.
             </div>
           </div>
         )}
@@ -251,27 +251,27 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
         <form onSubmit={handleSubmit} className="space-y-6">
           
           {/* Section 1: User Level Verification Checklist & Identity */}
-          <div className="p-4 bg-[#111218] border border-[#232635] rounded-2xl space-y-3.5">
+          <div className="p-4 bg-subtle rounded-2xl space-y-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                <UserCheck size={14} className="text-emerald-400" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft flex items-center gap-1.5">
+                <UserCheck size={14} className="text-emerald-600" />
                 Step 1: User Identity &amp; Contact Verification
               </span>
-              <span className="text-[10px] font-bold text-gray-500">MANDATORY</span>
+              <span className="text-[10px] font-bold text-ink-faint">MANDATORY</span>
             </div>
 
             {/* Email Verification Status */}
-            <div className="flex items-center justify-between p-2.5 bg-[#181a24] rounded-xl border border-[#282b3c] text-xs">
+            <div className="flex items-center justify-between p-2.5 bg-subtle rounded-xl text-xs">
               <div className="flex items-center gap-2">
-                <Mail size={15} className="text-gray-400" />
-                <span className="text-gray-300 font-medium">{user?.email || 'Registered Email'}</span>
+                <Mail size={15} className="text-ink-muted" />
+                <span className="text-ink-soft font-medium">{user?.email || 'Registered Email'}</span>
               </div>
               {isEmailVerified ? (
-                <span className="inline-flex items-center gap-1 text-emerald-400 font-bold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-200">
                   <CheckCircle2 size={12} /> Verified
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-red-400 font-bold text-[11px] bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
+                <span className="inline-flex items-center gap-1 text-red-600 font-bold text-[11px] bg-red-500/10 px-2 py-0.5 rounded-full border border-red-200">
                   <AlertTriangle size={12} /> Action Required
                 </span>
               )}
@@ -280,7 +280,7 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
             {/* Name Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Legal First Name *
                 </label>
                 <input
@@ -289,12 +289,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="First name"
                   value={formData.firstName}
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  className="w-full rounded-xl bg-[#1d1f2b] border border-[#2e3245] py-2 px-3 text-white text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2 px-3 text-ink text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Legal Last Name
                 </label>
                 <input
@@ -302,61 +302,61 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="Last name"
                   value={formData.lastName}
                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  className="w-full rounded-xl bg-[#1d1f2b] border border-[#2e3245] py-2 px-3 text-white text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2 px-3 text-ink text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1 flex items-center justify-between">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1 flex items-center justify-between">
                   <span>Primary Host Contact Phone *</span>
                   {isPhoneValid && (
-                    <span className="text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                    <span className="text-emerald-600 text-[10px] font-semibold flex items-center gap-1">
                       <CheckCircle2 size={11} /> 10 Digits Validated
                     </span>
                   )}
                 </label>
                 <div className="relative">
-                  <Phone size={14} className="absolute left-3.5 top-2.5 text-gray-400" />
+                  <Phone size={14} className="absolute left-3.5 top-2.5 text-ink-muted" />
                   <input
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '') })}
-                    className="w-full rounded-xl bg-[#1d1f2b] border border-[#2e3245] py-2 pl-9 pr-3 text-white text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                    className="w-full rounded-xl bg-surface border border-line py-2 pl-9 pr-3 text-ink text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* KYC Government Document Verification Section */}
-            <div className="pt-2 border-t border-[#232635] space-y-2.5">
+            <div className="pt-2 border-t border-line space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-gray-300 flex items-center gap-1.5">
-                  <FileText size={13} className="text-emerald-400" />
+                <span className="text-[11px] font-bold text-ink-soft flex items-center gap-1.5">
+                  <FileText size={13} className="text-emerald-600" />
                   Government Identity Document (KYC)
                 </span>
                 {user?.kycStatus === 'VERIFIED' ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-400 font-bold text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-200">
                     <CheckCircle2 size={11} /> KYC Cleared
                   </span>
                 ) : user?.kycStatus === 'PENDING' ? (
-                  <span className="inline-flex items-center gap-1 text-amber-400 font-bold text-[10px] bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                  <span className="inline-flex items-center gap-1 text-amber-700 font-bold text-[10px] bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-200">
                     ⏳ Document Under Review
                   </span>
                 ) : (
-                  <span className="text-amber-400 font-bold text-[10px]">Upload Required</span>
+                  <span className="text-amber-700 font-bold text-[10px]">Upload Required</span>
                 )}
               </div>
 
               {user?.kycStatus !== 'VERIFIED' && (
-                <div className="p-3 bg-[#181a24] rounded-xl border border-[#282b3c] space-y-2.5">
+                <div className="p-3 bg-subtle rounded-xl space-y-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase text-gray-400">Document Type:</span>
+                    <span className="text-[10px] font-bold uppercase text-ink-muted">Document Type:</span>
                     <select
                       value={kycDocType}
                       onChange={(e) => setKycDocType(e.target.value)}
-                      className="rounded-lg bg-[#222432] border border-[#33374c] py-1 px-2.5 text-white text-[11px] font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                      className="rounded-lg bg-subtle border border-line py-1 px-2.5 text-ink text-[11px] font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                     >
                       <option value="AADHAAR">Aadhaar Card (Front/Back)</option>
                       <option value="PAN">PAN Card</option>
@@ -374,19 +374,19 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                     />
                     <label
                       htmlFor="owner-kyc-upload"
-                      className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-dashed border-[#3a3f57] hover:border-emerald-500/60 bg-[#14151e] hover:bg-[#1a1c29] text-gray-300 hover:text-white transition cursor-pointer text-xs font-medium"
+                      className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-dashed border-line hover:border-emerald-200 bg-subtle hover:bg-muted text-ink-soft hover:text-ink transition cursor-pointer text-xs font-medium"
                     >
-                      <Upload size={14} className="text-emerald-400" />
+                      <Upload size={14} className="text-emerald-600" />
                       <span>{kycFileName ? `Selected: ${kycFileName}` : 'Click to Upload Aadhaar / Govt ID (Max 5MB)'}</span>
                     </label>
                   </div>
                   {kycFileName && (
-                    <div className="flex items-center justify-between text-[11px] text-emerald-400 font-medium px-1">
+                    <div className="flex items-center justify-between text-[11px] text-emerald-600 font-medium px-1">
                       <span>✓ Document attached: {kycFileName}</span>
                       <button
                         type="button"
                         onClick={() => { setKycFile(null); setKycFileName(''); }}
-                        className="text-red-400 hover:underline text-[10px]"
+                        className="text-red-600 hover:underline text-[10px]"
                       >
                         Remove
                       </button>
@@ -399,20 +399,20 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
 
           {/* Section 2: Entity & Operations */}
           <div className="space-y-3.5 pt-1">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-gray-400 tracking-wider">
-              <Building2 size={14} className="text-emerald-400" />
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-ink-muted tracking-wider">
+              <Building2 size={14} className="text-emerald-600" />
               <span>Step 2: Landlord &amp; Business Profile</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Entity Category
                 </label>
                 <select
                   value={formData.entityType}
                   onChange={(e) => setFormData({ ...formData, entityType: e.target.value })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                 >
                   <option value="INDIVIDUAL">Individual Property Host</option>
                   <option value="REGISTERED_BUSINESS">Commercial Real Estate Firm</option>
@@ -421,20 +421,20 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Primary Operating City
                 </label>
                 <select
                   value={formData.operatingCity}
                   onChange={(e) => setFormData({ ...formData, operatingCity: e.target.value })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-medium focus:ring-1 focus:ring-emerald-500 outline-none"
                 >
                   {INDIAN_CITIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
 
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Brand / Business Name {formData.entityType === 'INDIVIDUAL' && '(Optional)'}
                 </label>
                 <input
@@ -442,25 +442,25 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder={formData.entityType === 'INDIVIDUAL' ? "e.g. Skyline Residency (or leave blank)" : "Registered Enterprise Name"}
                   value={formData.businessName}
                   onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-medium placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-medium placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 3: Legal Tax (PAN) & Escrow Banking */}
-          <div className="space-y-3.5 pt-2 border-t border-[#232535]">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-gray-400 tracking-wider">
-              <Landmark size={14} className="text-emerald-400" />
+          <div className="space-y-3.5 pt-2 border-t border-line">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase text-ink-muted tracking-wider">
+              <Landmark size={14} className="text-emerald-600" />
               <span>Step 3: Legal Tax (PAN) &amp; Escrow Payout Banking</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1 flex items-center justify-between">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1 flex items-center justify-between">
                   <span>Permanent Account Number (PAN) *</span>
                   {isPanValid && (
-                    <span className="text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                    <span className="text-emerald-600 text-[10px] font-semibold flex items-center gap-1">
                       <CheckCircle2 size={11} /> Valid PAN
                     </span>
                   )}
@@ -472,12 +472,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="ABCDE1234F"
                   value={formData.panNumber}
                   onChange={(e) => setFormData({ ...formData, panNumber: e.target.value.toUpperCase() })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-mono font-bold tracking-wider placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-mono font-bold tracking-wider placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   GSTIN (Optional)
                 </label>
                 <input
@@ -486,12 +486,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="29AAAAA0000A1Z5"
                   value={formData.gstin}
                   onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-mono placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-mono placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Beneficiary Account Holder Name *
                 </label>
                 <input
@@ -500,12 +500,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="Official Name matching Bank Account"
                   value={formData.accountHolderName}
                   onChange={(e) => setFormData({ ...formData, accountHolderName: e.target.value })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-medium placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-medium placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Bank Name *
                 </label>
                 <input
@@ -514,15 +514,15 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="e.g. HDFC Bank, SBI, ICICI"
                   value={formData.bankName}
                   onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-medium placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-medium placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1 flex items-center justify-between">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1 flex items-center justify-between">
                   <span>IFSC Code *</span>
                   {isIfscValid && (
-                    <span className="text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                    <span className="text-emerald-600 text-[10px] font-semibold flex items-center gap-1">
                       <CheckCircle2 size={11} /> Valid IFSC
                     </span>
                   )}
@@ -534,12 +534,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="HDFC0001234"
                   value={formData.ifscCode}
                   onChange={(e) => setFormData({ ...formData, ifscCode: e.target.value.toUpperCase() })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-mono font-bold placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-mono font-bold placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1">
                   Bank Account Number *
                 </label>
                 <input
@@ -548,15 +548,15 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="Account Number"
                   value={formData.accountNumber}
                   onChange={(e) => setFormData({ ...formData, accountNumber: e.target.value.replace(/\D/g, '') })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-mono placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-mono placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase text-gray-400 ml-1 flex items-center justify-between">
+                <label className="text-[10px] font-bold uppercase text-ink-muted ml-1 flex items-center justify-between">
                   <span>Confirm Account Number *</span>
                   {isAccountValid && (
-                    <span className="text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                    <span className="text-emerald-600 text-[10px] font-semibold flex items-center gap-1">
                       <CheckCircle2 size={11} /> Matched
                     </span>
                   )}
@@ -567,38 +567,38 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
                   placeholder="Re-enter Account Number"
                   value={formData.confirmAccountNumber}
                   onChange={(e) => setFormData({ ...formData, confirmAccountNumber: e.target.value.replace(/\D/g, '') })}
-                  className="w-full rounded-xl bg-[#20222e] border border-[#2e3245] py-2.5 px-3 text-white text-xs font-mono placeholder-gray-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                  className="w-full rounded-xl bg-surface border border-line py-2.5 px-3 text-ink text-xs font-mono placeholder-ink-faint focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 4: Legal Affirmations */}
-          <div className="space-y-3 pt-2 border-t border-[#232535]">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+          <div className="space-y-3 pt-2 border-t border-line">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">
               Step 4: Legal Declarations &amp; Lease Authority
             </div>
 
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-gray-300 select-none">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-ink-soft select-none">
               <input
                 type="checkbox"
                 required
                 checked={formData.ownershipDeclaration}
                 onChange={(e) => setFormData({ ...formData, ownershipDeclaration: e.target.checked })}
-                className="w-4 h-4 mt-0.5 rounded border-white/[0.1] bg-[#0E1014] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
+                className="w-4 h-4 mt-0.5 rounded border-line bg-subtle text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
               />
               <span className="leading-relaxed">
                 I confirm and declare that I hold legal property title ownership or authorized leasehold power of attorney for all co-living rooms and units I will list on Nestify.
               </span>
             </label>
 
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-gray-300 select-none">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-ink-soft select-none">
               <input
                 type="checkbox"
                 required
                 checked={formData.legalAgreementAccepted}
                 onChange={(e) => setFormData({ ...formData, legalAgreementAccepted: e.target.checked })}
-                className="w-4 h-4 mt-0.5 rounded border-white/[0.1] bg-[#0E1014] text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
+                className="w-4 h-4 mt-0.5 rounded border-line bg-subtle text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer shrink-0"
               />
               <span className="leading-relaxed">
                 I accept the Nestify Landlord Code of Conduct, Escrow Settlement Guidelines (6% fee or Annual Plan), and Tenant Anti-Discrimination Policy.
@@ -607,12 +607,12 @@ const OwnerOnboardingModal = ({ isOpen, onClose, onSuccess, user, switchRole }) 
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#232535]">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white bg-[#1e202b] hover:bg-[#282a39] transition cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-ink-muted hover:text-ink bg-subtle hover:bg-muted transition cursor-pointer"
             >
               Cancel
             </button>

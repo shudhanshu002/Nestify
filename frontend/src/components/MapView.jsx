@@ -20,7 +20,7 @@ const MapView = ({ properties }) => {
                 <img src={pg.images?.[0]?.url} className="w-full h-24 object-cover rounded-lg" />
                 <h4 className="font-bold text-gray-900">{pg.title}</h4>
                 <p className="text-xs text-primary font-bold">₹{pg.basePrice}/night</p>
-                <Link to={`/property/${pg._id}`} className="block text-center bg-gray-900 text-white py-1 rounded-lg text-[10px] font-bold">
+                <Link to={`/property/${pg._id}`} className="block text-center bg-surface text-ink py-1 rounded-lg text-[10px] font-bold">
                   View Property
                 </Link>
               </div>

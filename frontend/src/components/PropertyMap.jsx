@@ -203,7 +203,7 @@ const PropertyMap = ({
                       alt={prop.title}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2 left-2 bg-gray-900/80 backdrop-blur-md text-white text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full">
+                    <div className="absolute top-2 left-2 bg-gray-900/80 backdrop-blur-md text-ink text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full">
                       {prop.category || 'PG'}
                     </div>
                     {prop.averageRating > 0 && (
@@ -216,7 +216,7 @@ const PropertyMap = ({
                   
                   <div>
                     <h4 className="font-semibold text-sm text-gray-900 leading-tight line-clamp-1">{prop.title}</h4>
-                    <p className="text-[11px] font-bold text-gray-400 flex items-center gap-1 mt-0.5">
+                    <p className="text-[11px] font-bold text-ink-muted flex items-center gap-1 mt-0.5">
                       <MapPin size={11} className="text-primary shrink-0" />
                       <span className="truncate">{prop.location?.address ? `${prop.location.address}, ` : ''}{prop.location?.city}</span>
                     </p>
@@ -234,10 +234,10 @@ const PropertyMap = ({
 
                   <div className="flex items-center justify-between pt-1 border-t border-gray-100">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase text-gray-400 block">From</span>
+                      <span className="text-[11px] font-semibold uppercase text-ink-muted block">From</span>
                       <p className="text-base font-semibold text-gray-900 font-mono">
                         ₹{(prop.basePrice || 0).toLocaleString()}
-                        <span className="text-[10px] text-gray-400 font-normal">/night</span>
+                        <span className="text-[10px] text-ink-muted font-normal">/night</span>
                       </p>
                     </div>
 
@@ -268,7 +268,7 @@ const PropertyMap = ({
         </label>
       </div>
 
-      <div className="absolute bottom-4 left-4 z-[1000] bg-gray-950/80 backdrop-blur-md text-white text-[10px] font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
+      <div className="absolute bottom-4 left-4 z-[1000] bg-gray-950/80 backdrop-blur-md text-ink text-[10px] font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-line shadow-lg">
         {properties.length} Stays Mapped
       </div>
     </div>

@@ -101,7 +101,7 @@ const CustomDateTimePicker = ({
   return (
     <div className={`relative inline-block ${className}`} ref={containerRef}>
       {label && (
-        <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1">
+        <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1">
           {label}
         </label>
       )}
@@ -109,7 +109,7 @@ const CustomDateTimePicker = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-[#15181E] hover:bg-[#1B1F27] border border-primary/60 text-white text-[10px] font-mono font-bold rounded-lg py-1.5 px-2.5 flex items-center gap-1.5 transition cursor-pointer"
+        className="bg-surface hover:bg-subtle border border-primary/60 text-ink text-[10px] font-mono font-bold rounded-lg py-1.5 px-2.5 flex items-center gap-1.5 transition cursor-pointer"
       >
         <Clock size={12} className="text-primary" />
         <span>{formattedDisplay}</span>
@@ -117,19 +117,19 @@ const CustomDateTimePicker = ({
 
       {isOpen && (
         <div
-          className={`absolute top-full mt-2 z-50 bg-[#15181E] border border-[#2e2e2e] rounded-2xl p-4 shadow-2xl w-[280px] sm:w-[300px] text-white ${
+          className={`absolute top-full mt-2 z-50 bg-surface border border-line rounded-2xl p-4 shadow-[var(--shadow-card)] w-[280px] sm:w-[300px] text-ink ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
-          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-white/[0.08]">
-            <span className="text-xs font-semibold text-white">
+          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-line">
+            <span className="text-xs font-semibold text-ink">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <div className="flex items-center gap-1">
-              <button type="button" onClick={handlePrevMonth} className="p-1 hover:bg-[#282828] text-gray-400 hover:text-white rounded">
+              <button type="button" onClick={handlePrevMonth} className="p-1 hover:bg-subtle text-ink-muted hover:text-ink rounded">
                 <ChevronLeft size={14} />
               </button>
-              <button type="button" onClick={handleNextMonth} className="p-1 hover:bg-[#282828] text-gray-400 hover:text-white rounded">
+              <button type="button" onClick={handleNextMonth} className="p-1 hover:bg-subtle text-ink-muted hover:text-ink rounded">
                 <ChevronRight size={14} />
               </button>
             </div>
@@ -137,7 +137,7 @@ const CustomDateTimePicker = ({
 
           <div className="grid grid-cols-7 gap-1 text-center mb-1">
             {DAY_NAMES.map((name, i) => (
-              <span key={i} className="text-[11px] font-semibold uppercase text-gray-400">
+              <span key={i} className="text-[11px] font-semibold uppercase text-ink-muted">
                 {name}
               </span>
             ))}
@@ -154,7 +154,7 @@ const CustomDateTimePicker = ({
                   item.isSelected
                     ? 'bg-primary text-white font-semibold'
                     : item.currentMonth
-                    ? 'hover:bg-[#282828] text-gray-200'
+                    ? 'hover:bg-subtle text-ink'
                     : 'opacity-0 cursor-default'
                 }`}
               >
@@ -164,13 +164,13 @@ const CustomDateTimePicker = ({
           </div>
 
           {/* Time Selector */}
-          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-xs">
-            <span className="text-[10px] font-semibold uppercase text-gray-400">Time (HH:MM):</span>
+          <div className="pt-2 border-t border-line flex items-center justify-between text-xs">
+            <span className="text-[10px] font-semibold uppercase text-ink-muted">Time (HH:MM):</span>
             <div className="flex items-center gap-1 font-mono">
               <select
                 value={selectedHour}
                 onChange={(e) => handleHourChange(e.target.value)}
-                className="bg-[#0E1014] border border-white/[0.1] text-white text-xs rounded px-1.5 py-1 outline-none"
+                className="bg-subtle border border-line text-ink text-xs rounded px-1.5 py-1 outline-none"
               >
                 {Array.from({ length: 24 }).map((_, h) => {
                   const val = String(h).padStart(2, '0');
@@ -181,7 +181,7 @@ const CustomDateTimePicker = ({
               <select
                 value={selectedMinute}
                 onChange={(e) => handleMinuteChange(e.target.value)}
-                className="bg-[#0E1014] border border-white/[0.1] text-white text-xs rounded px-1.5 py-1 outline-none"
+                className="bg-subtle border border-line text-ink text-xs rounded px-1.5 py-1 outline-none"
               >
                 {['00', '15', '30', '45', '59'].map(m => (
                   <option key={m} value={m}>{m}</option>

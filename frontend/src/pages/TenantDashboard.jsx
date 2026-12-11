@@ -32,7 +32,7 @@ const TenantDashboard = () => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-6 rounded-2xl border border-gray-100 shadow-sm gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Welcome, {user?.firstName}</h1>
-          <p className="text-gray-500 text-sm">Manage your stays and legal documents</p>
+          <p className="text-ink-faint text-sm">Manage your stays and legal documents</p>
         </div>
         <div className={`px-4 py-2 rounded-xl flex items-center gap-2 border font-bold text-sm ${
           user?.kycStatus === 'VERIFIED' ? 'bg-green-50 text-green-700 border-green-100' : 'bg-yellow-50 text-yellow-700 border-yellow-100'
@@ -55,7 +55,7 @@ const TenantDashboard = () => {
                     <img src={booking.property?.images?.[0]?.url || 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=80'} className="w-16 h-16 rounded-xl object-cover" alt="" />
                     <div>
                       <h4 className="font-bold text-gray-900">{booking.property?.title}</h4>
-                      <p className="text-xs text-gray-500">{booking.room?.roomType} • ₹{booking.totalAmount?.toLocaleString() || booking.totalPrice}</p>
+                      <p className="text-xs text-ink-faint">{booking.room?.roomType} • ₹{booking.totalAmount?.toLocaleString() || booking.totalPrice}</p>
                     </div>
                   </div>
                   <span className={`px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest ${
@@ -69,7 +69,7 @@ const TenantDashboard = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-6">
                   <button 
                     onClick={() => setSelectedReceiptBooking(booking)}
-                    className="flex items-center justify-center gap-1.5 p-2.5 bg-gray-900 text-white rounded-xl text-xs font-semibold hover:bg-primary transition shadow-sm"
+                    className="flex items-center justify-center gap-1.5 p-2.5 bg-ink text-white rounded-xl text-xs font-semibold hover:bg-primary hover:text-white transition shadow-sm"
                   >
                     <Receipt size={14} /> Receipt
                   </button>
@@ -79,7 +79,7 @@ const TenantDashboard = () => {
                   <Link to="/my-bookings" className="flex items-center justify-center gap-1.5 p-2.5 bg-gray-50 rounded-xl text-xs font-bold text-gray-700 hover:bg-primary hover:text-white transition">
                     <Clock size={14} /> My Stay
                   </Link>
-                  <button className="flex items-center justify-center gap-1.5 p-2.5 bg-red-50 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500 hover:text-white transition">
+                  <button className="flex items-center justify-center gap-1.5 p-2.5 bg-red-50 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500 hover:text-ink transition">
                     <AlertTriangle size={14} /> Dispute
                   </button>
                 </div>
@@ -87,7 +87,7 @@ const TenantDashboard = () => {
             ))
           ) : (
             <div className="bg-white py-20 text-center rounded-2xl border border-dashed border-gray-300">
-              <p className="text-gray-400">No active bookings found. Ready to move in?</p>
+              <p className="text-ink-muted">No active bookings found. Ready to move in?</p>
               <Link to="/" className="text-primary font-bold mt-2 block hover:underline">Explore Properties</Link>
             </div>
           )}
@@ -95,7 +95,7 @@ const TenantDashboard = () => {
 
         {/* Right Sidebar: Quick Actions */}
         <div className="space-y-6">
-          <div className="bg-gray-900 text-white p-6 rounded-2xl shadow-xl">
+          <div className="bg-surface text-ink p-6 rounded-2xl shadow-xl">
             <h3 className="font-bold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-4">
               <li 

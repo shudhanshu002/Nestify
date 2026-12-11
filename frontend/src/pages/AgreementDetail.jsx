@@ -34,7 +34,7 @@ const AgreementDetail = () => {
   return (
     <div className="max-w-4xl mx-auto pb-20 px-4">
       <div className="flex justify-between items-center mb-8 no-print">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-500 hover:text-primary transition">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-ink-faint hover:text-primary transition">
           <ArrowLeft size={18} /> Back to Dashboard
         </button>
         <div className="flex gap-3">
@@ -49,21 +49,21 @@ const AgreementDetail = () => {
 
       <div ref={printRef} className="bg-white p-12 rounded-3xl shadow-xl border border-gray-100 text-gray-800 leading-relaxed printable-area">
         {/* Document Header */}
-        <div className="text-center border-b-2 border-gray-900 pb-8 mb-8">
+        <div className="text-center border-b-2 border-line pb-8 mb-8">
           <h1 className="text-2xl font-black uppercase tracking-tighter mb-2">Residential Rental Agreement</h1>
-          <p className="text-sm font-bold text-gray-500">Document ID: {agreement._id.toUpperCase()}</p>
+          <p className="text-sm font-bold text-ink-faint">Document ID: {agreement._id.toUpperCase()}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-12 mb-10">
           <div>
-            <h3 className="text-[10px] font-black uppercase text-gray-400 mb-2 tracking-widest">The Landlord (Owner)</h3>
+            <h3 className="text-[10px] font-black uppercase text-ink-muted mb-2 tracking-widest">The Landlord (Owner)</h3>
             <p className="font-bold text-lg">{agreement.owner?.firstName} {agreement.owner?.lastName}</p>
-            <p className="text-sm text-gray-600">{agreement.owner?.email}</p>
+            <p className="text-sm text-ink-faint">{agreement.owner?.email}</p>
           </div>
           <div>
-            <h3 className="text-[10px] font-black uppercase text-gray-400 mb-2 tracking-widest">The Tenant</h3>
+            <h3 className="text-[10px] font-black uppercase text-ink-muted mb-2 tracking-widest">The Tenant</h3>
             <p className="font-bold text-lg">{agreement.tenant?.firstName} {agreement.tenant?.lastName}</p>
-            <p className="text-sm text-gray-600">{agreement.tenant?.email}</p>
+            <p className="text-sm text-ink-faint">{agreement.tenant?.email}</p>
           </div>
         </div>
 
@@ -91,16 +91,16 @@ const AgreementDetail = () => {
 
         <div className="mt-16 pt-8 border-t border-dashed border-gray-200 grid grid-cols-2 gap-20">
           <div className="text-center">
-            <div className="h-16 flex items-center justify-center italic text-gray-400 border-b border-gray-100 mb-2">
+            <div className="h-16 flex items-center justify-center italic text-ink-muted border-b border-gray-100 mb-2">
               <ShieldCheck size={32} className="opacity-20" /> Digitally Signed
             </div>
-            <p className="text-[10px] font-bold uppercase text-gray-400">Landlord Signature</p>
+            <p className="text-[10px] font-bold uppercase text-ink-muted">Landlord Signature</p>
           </div>
           <div className="text-center">
-            <div className="h-16 flex items-center justify-center italic text-gray-400 border-b border-gray-100 mb-2">
+            <div className="h-16 flex items-center justify-center italic text-ink-muted border-b border-gray-100 mb-2">
                <ShieldCheck size={32} className="opacity-20" /> Digitally Signed
             </div>
-            <p className="text-[10px] font-bold uppercase text-gray-400">Tenant Signature</p>
+            <p className="text-[10px] font-bold uppercase text-ink-muted">Tenant Signature</p>
           </div>
         </div>
       </div>

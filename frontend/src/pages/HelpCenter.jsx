@@ -85,35 +85,35 @@ const HelpCenter = () => {
   });
 
   return (
-    <div className="pt-2 px-2 sm:px-4 md:px-8 max-w-5xl mx-auto space-y-8 text-white pb-20">
+    <div className="pt-2 px-2 sm:px-4 md:px-8 max-w-5xl mx-auto space-y-8 text-ink pb-20">
       
       {/* 1. TOP HERO CARD */}
-      <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 sm:p-10 text-center space-y-4 shadow-2xl relative overflow-hidden">
-        <span className="bg-[#E50914]/20 text-[#E50914] border border-[#E50914]/30 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded tracking-wider inline-flex items-center gap-1">
-          <Headphones size={12} className="text-[#E50914]" /> NESTIFY CARE & SUPPORT DESK
+      <section className="bg-surface border border-line rounded-2xl p-6 sm:p-10 text-center space-y-4 shadow-[var(--shadow-card)] relative overflow-hidden">
+        <span className="bg-brand/20 text-brand border border-brand/30 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded tracking-wider inline-flex items-center gap-1">
+          <Headphones size={12} className="text-brand" /> NESTIFY CARE & SUPPORT DESK
         </span>
 
-        <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-wide">
+        <h1 className="text-3xl sm:text-5xl font-bold text-ink tracking-wide">
           How can we help your stay?
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-ink-muted max-w-xl mx-auto leading-relaxed">
           Search answers to common questions about bookings, rent extensions, move-in guarantees, or chat live with an administrator.
         </p>
 
         {/* Search Box */}
         <div className="max-w-xl mx-auto relative pt-2">
-          <Search size={16} className="w-4 h-4 text-neutral-500 absolute left-4 top-5" />
+          <Search size={16} className="w-4 h-4 text-ink-faint absolute left-4 top-5" />
           <input 
             type="text" 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search queries e.g. extend rent, refund, maintenance..." 
-            className="w-full bg-black/60 border border-white/[0.08] rounded-2xl pl-11 pr-4 py-3 text-xs text-white outline-none focus:border-neutral-600 transition"
+            className="w-full bg-subtle border border-line rounded-2xl pl-11 pr-4 py-3 text-xs text-ink outline-none focus:border-line transition"
           />
           {searchQuery && (
             <button 
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-5 text-xs text-neutral-400 hover:text-white cursor-pointer"
+              className="absolute right-4 top-5 text-xs text-ink-muted hover:text-ink cursor-pointer"
             >
               Clear
             </button>
@@ -130,9 +130,9 @@ const HelpCenter = () => {
           </button>
           <Link 
             to="/my-bookings"
-            className="bg-[#0E1014] hover:bg-neutral-800 text-neutral-300 border border-white/[0.12] text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer"
+            className="bg-subtle hover:bg-subtle text-ink-soft border border-line-strong text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer"
           >
-            <Wrench className="w-4 h-4 text-[#E50914]" /> RAISE ISSUE TICKET
+            <Wrench className="w-4 h-4 text-brand" /> RAISE ISSUE TICKET
           </Link>
         </div>
       </section>
@@ -142,14 +142,14 @@ const HelpCenter = () => {
         {/* Card 1 */}
         <div 
           onClick={handleAdminChatClick}
-          className="bg-[#15181E] border border-white/[0.08] hover:border-white/[0.12] rounded-2xl p-5 space-y-2 transition shadow-xl cursor-pointer group"
+          className="bg-surface border border-line hover:border-line-strong rounded-2xl p-5 space-y-2 transition shadow-[var(--shadow-card)] cursor-pointer group"
         >
-          <Headphones className="w-6 h-6 text-[#E50914] group- transition-transform" />
-          <h3 className="text-sm font-semibold text-white">Live Admin Chat</h3>
-          <p className="text-xs text-neutral-400 leading-relaxed">
+          <Headphones className="w-6 h-6 text-brand group- transition-transform" />
+          <h3 className="text-sm font-semibold text-ink">Live Admin Chat</h3>
+          <p className="text-xs text-ink-muted leading-relaxed">
             Connect directly with a dedicated platform administrator for dispute resolution, refunds, and stay assistance.
           </p>
-          <span className="text-[#E50914] text-xs font-bold group-hover:underline pt-1 block">
+          <span className="text-brand text-xs font-bold group-hover:underline pt-1 block">
             OPEN CHAT DRAWER &gt;
           </span>
         </div>
@@ -157,26 +157,26 @@ const HelpCenter = () => {
         {/* Card 2 */}
         <Link 
           to="/my-bookings"
-          className="bg-[#15181E] border border-white/[0.08] hover:border-white/[0.12] rounded-2xl p-5 space-y-2 transition shadow-xl block group"
+          className="bg-surface border border-line hover:border-line-strong rounded-2xl p-5 space-y-2 transition shadow-[var(--shadow-card)] block group"
         >
           <Wrench className="w-6 h-6 text-amber-500 group- transition-transform" />
-          <h3 className="text-sm font-semibold text-white">Property Issue Hub</h3>
-          <p className="text-xs text-neutral-400 leading-relaxed">
+          <h3 className="text-sm font-semibold text-ink">Property Issue Hub</h3>
+          <p className="text-xs text-ink-muted leading-relaxed">
             Raise maintenance tickets for Wi-Fi, plumbing, cleaning, or electrical repairs directly to building owners.
           </p>
-          <span className="text-amber-400 text-xs font-bold group-hover:underline pt-1 block">
+          <span className="text-amber-700 text-xs font-bold group-hover:underline pt-1 block">
             MANAGE MY TICKETS &gt;
           </span>
         </Link>
 
         {/* Card 3 */}
-        <div className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-5 space-y-2 shadow-xl">
-          <ShieldCheck className="w-6 h-6 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Escrow Protection</h3>
-          <p className="text-xs text-neutral-400 leading-relaxed">
+        <div className="bg-surface border border-line rounded-2xl p-5 space-y-2 shadow-[var(--shadow-card)]">
+          <ShieldCheck className="w-6 h-6 text-emerald-600" />
+          <h3 className="text-sm font-semibold text-ink">Escrow Protection</h3>
+          <p className="text-xs text-ink-muted leading-relaxed">
             Every booking is protected by zero-brokerage escrow. 100% refund guaranteed if the property does not match descriptions.
           </p>
-          <span className="text-[10px] text-neutral-500 block pt-1 uppercase font-bold tracking-wider">
+          <span className="text-[10px] text-ink-faint block pt-1 uppercase font-bold tracking-wider">
             AUDIT STANDARD • VERIFIED 24/7
           </span>
         </div>
@@ -186,8 +186,8 @@ const HelpCenter = () => {
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-wider block">KNOWLEDGE BASE</span>
-            <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+            <span className="text-[10px] font-semibold uppercase text-brand tracking-wider block">KNOWLEDGE BASE</span>
+            <h2 className="text-2xl font-bold text-ink">Frequently Asked Questions</h2>
           </div>
           
           {/* Category Chips */}
@@ -197,10 +197,10 @@ const HelpCenter = () => {
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1 rounded-full transition cursor-pointer shrink-0 ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#E50914] text-white shadow'
-                    : 'bg-[#0E1014] border border-white/[0.08] text-neutral-400 hover:text-white'
-                }`}
+ selectedCategory === cat.id
+ ? 'bg-brand text-white shadow'
+ : 'bg-subtle text-ink-muted hover:text-ink'
+ }`}
               >
                 {cat.label}
               </button>
@@ -214,25 +214,25 @@ const HelpCenter = () => {
             return (
               <div 
                 key={idx}
-                className="bg-[#15181E] border border-white/[0.08] rounded-xl overflow-hidden shadow-md"
+                className="bg-surface border border-line rounded-xl overflow-hidden shadow-md"
               >
                 <div 
                   onClick={() => setExpandedFaq(isOpen ? null : idx)} 
-                  className="p-4 flex items-center justify-between cursor-pointer hover:bg-[#0E1014]/50 transition"
+                  className="p-4 flex items-center justify-between cursor-pointer hover:bg-canvas/50 transition"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-[#E50914] shrink-0" />
-                    <h4 className="text-xs font-bold text-white">{faq.q}</h4>
+                    <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
+                    <h4 className="text-xs font-bold text-ink">{faq.q}</h4>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#E50914] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-brand shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-ink-muted shrink-0" />
                   )}
                 </div>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-1 text-xs text-neutral-400 leading-relaxed border-t border-white/[0.08]/60 bg-black/30">
+                  <div className="px-4 pb-4 pt-1 text-xs text-ink-muted leading-relaxed border-t border-line bg-surface/95 shadow-sm">
                     {faq.a}
                   </div>
                 )}
@@ -243,11 +243,11 @@ const HelpCenter = () => {
       </section>
 
       {/* 4. BOTTOM DIRECT CHANNELS */}
-      <section className="bg-[#15181E] border border-white/[0.08] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
+      <section className="bg-surface border border-line rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-card)]">
         <div className="space-y-1">
-          <span className="text-[10px] font-semibold uppercase text-[#E50914] tracking-wider block">DIRECT CHANNELS</span>
-          <h3 className="text-lg font-semibold text-white">Still have an unresolved query?</h3>
-          <p className="text-xs text-neutral-400 max-w-xl">
+          <span className="text-[10px] font-semibold uppercase text-brand tracking-wider block">DIRECT CHANNELS</span>
+          <h3 className="text-lg font-semibold text-ink">Still have an unresolved query?</h3>
+          <p className="text-xs text-ink-muted max-w-xl">
             Our platform grievance officers and support team are available 24/7 to resolve disputes, review audits, and guarantee resident safety.
           </p>
         </div>
@@ -260,7 +260,7 @@ const HelpCenter = () => {
           </button>
           <a 
             href="mailto:care@nestify.com" 
-            className="bg-[#0E1014] hover:bg-neutral-800 border border-white/[0.12] text-neutral-300 text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
+            className="bg-subtle hover:bg-subtle border border-line-strong text-ink-soft text-xs font-bold uppercase px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition"
           >
             <Mail className="w-4 h-4" /> CARE@NESTIFY.COM
           </a>

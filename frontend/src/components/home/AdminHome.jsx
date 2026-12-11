@@ -200,19 +200,19 @@ const AdminHome = ({ user }) => {
   const totalPendingDeals = owners.filter(o => o.deal?.status === 'PENDING_SELECTION' || (o.kycStatus === 'VERIFIED' && o.deal?.status !== 'ACTIVE')).length;
 
   return (
-    <div className="space-y-12 pb-20 text-white">
+    <div className="space-y-12 pb-20 text-ink">
       
       {/* 1. ADMIN PLATFORM HERO */}
-      <section className="relative rounded-2xl bg-[#15181E] text-white p-6 sm:p-10 overflow-hidden shadow-2xl border border-white/[0.08]">
+      <section className="relative rounded-2xl bg-surface text-ink p-6 sm:p-10 overflow-hidden shadow-[var(--shadow-card)] border border-line">
 
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-1.5 bg-primary/10 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider text-primary border border-primary/20">
             <ShieldCheck size={12} /> Master Platform Oversight • Admin Command Center
           </div>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-ink">
             Admin Command Console
           </h1>
-          <p className="text-gray-400 text-xs sm:text-sm font-medium max-w-xl">
+          <p className="text-ink-muted text-xs sm:text-sm font-medium max-w-xl">
             Real-time management of registered landlords, property compliance, and system-wide verification queues.
           </p>
 
@@ -243,35 +243,35 @@ const AdminHome = ({ user }) => {
         </div>
 
         {/* ADMIN METRICS ROW (Concise & Aesthetic) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-8 pt-6 border-t border-white/[0.08]">
-          <div className="bg-[#1B1F27] px-4 py-3 rounded-xl border border-[#303030]">
-            <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block">Registered Owners</span>
-            <p className="text-2xl font-bold text-white mt-0.5">{owners.length}</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-8 pt-6 border-t border-line">
+          <div className="bg-subtle px-4 py-3 rounded-xl ">
+            <span className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider block">Registered Owners</span>
+            <p className="text-2xl font-bold text-ink mt-0.5">{owners.length}</p>
           </div>
-          <div className="bg-[#1B1F27] px-4 py-3 rounded-xl border border-[#303030]">
+          <div className="bg-subtle px-4 py-3 rounded-xl ">
             <span className="text-[10px] font-semibold uppercase text-primary tracking-wider block">Total Platform PGs</span>
             <p className="text-2xl font-bold text-primary mt-0.5">{totalProperties}</p>
           </div>
-          <div className="bg-[#1B1F27] px-4 py-3 rounded-xl border border-[#303030]">
-            <span className="text-[10px] font-semibold uppercase text-emerald-400 tracking-wider block">Live & Verified PGs</span>
-            <p className="text-2xl font-bold text-emerald-400 mt-0.5">{totalVerifiedPGs}</p>
+          <div className="bg-subtle px-4 py-3 rounded-xl ">
+            <span className="text-[10px] font-semibold uppercase text-emerald-600 tracking-wider block">Live & Verified PGs</span>
+            <p className="text-2xl font-bold text-emerald-600 mt-0.5">{totalVerifiedPGs}</p>
           </div>
-          <div className="bg-[#1B1F27] px-4 py-3 rounded-xl border border-[#303030]">
-            <span className="text-[10px] font-semibold uppercase text-amber-400 tracking-wider block">Pending Approvals</span>
-            <p className="text-2xl font-bold text-amber-400 mt-0.5">{totalPendingPGs + totalPendingKyc}</p>
+          <div className="bg-subtle px-4 py-3 rounded-xl ">
+            <span className="text-[10px] font-semibold uppercase text-amber-700 tracking-wider block">Pending Approvals</span>
+            <p className="text-2xl font-bold text-amber-700 mt-0.5">{totalPendingPGs + totalPendingKyc}</p>
           </div>
           <div 
             onClick={() => setMainView('deals')}
             className={`px-4 py-3 rounded-xl border transition cursor-pointer group ${
-              mainView === 'deals' ? 'bg-[#261f18] border-amber-500 shadow-lg' : 'bg-[#202020] border-amber-800/40 hover:border-amber-600'
+              mainView === 'deals' ? 'bg-subtle border-amber-500 shadow-lg' : 'bg-subtle border-amber-200 hover:border-amber-600'
             }`}
           >
-            <span className="text-[10px] font-semibold uppercase text-amber-300 tracking-wider flex items-center justify-between">
+            <span className="text-[10px] font-semibold uppercase text-amber-700 tracking-wider flex items-center justify-between">
               <span>Active Deals</span>
               <span className="text-[11px] font-mono group-hover:underline">View All →</span>
             </span>
-            <p className="text-2xl font-bold text-amber-400 mt-0.5">{totalActiveDeals}</p>
-            <span className="text-[10px] text-gray-400 block font-medium truncate">
+            <p className="text-2xl font-bold text-amber-700 mt-0.5">{totalActiveDeals}</p>
+            <span className="text-[10px] text-ink-muted block font-medium truncate">
               {owners.filter(o => o.deal?.status === 'ACTIVE' && o.deal?.dealType === 'ANNUAL_TOKEN').length} Token • {owners.filter(o => o.deal?.status === 'ACTIVE' && o.deal?.dealType === 'COMMISSION_PERCENTAGE').length} Comm
             </span>
           </div>
@@ -279,16 +279,16 @@ const AdminHome = ({ user }) => {
       </section>
 
       {/* 2. ADMIN SEARCH & FILTER BAR */}
-      <section className="bg-[#15181E] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-xl space-y-3">
+      <section className="bg-surface p-4 sm:p-5 rounded-2xl border border-line shadow-[var(--shadow-card)] space-y-3">
         <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" size={16} />
             <input 
               type="text" 
               placeholder="Search owners, PG title, tier, city..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#1B1F27] rounded-xl font-medium text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary border border-[#303030] transition"
+              className="w-full pl-10 pr-4 py-2 bg-subtle rounded-xl font-medium text-xs sm:text-sm text-ink placeholder-ink-faint outline-none focus:border-primary border border-line transition"
             />
           </div>
 
@@ -306,10 +306,10 @@ const AdminHome = ({ user }) => {
                 key={tab.id}
                 onClick={() => setKycFilter(tab.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition cursor-pointer ${
-                  kycFilter === tab.id 
-                    ? 'btn-executive shadow-md text-white' 
-                    : 'bg-[#202020] text-gray-300 border border-[#303030] hover:text-white hover:bg-[#282828]'
-                }`}
+ kycFilter === tab.id 
+ ? 'btn-executive shadow-md text-white' 
+ : 'bg-subtle text-ink-soft hover:text-ink hover:bg-subtle'
+ }`}
               >
                 {tab.label}
               </button>
@@ -319,13 +319,13 @@ const AdminHome = ({ user }) => {
       </section>
 
       {/* 2.5 ADMIN VIEW MODE SWITCHER */}
-      <div className="flex bg-[#1a1a1a] p-1.5 rounded-2xl border border-white/[0.08] w-full sm:w-fit gap-1">
+      <div className="flex bg-surface p-1.5 rounded-2xl border border-line w-full sm:w-fit gap-1">
         <button
           onClick={() => setMainView('directory')}
           className={`px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
             mainView === 'directory'
               ? 'btn-executive text-white shadow-md'
-              : 'text-gray-400 hover:text-white hover:bg-[#252525]'
+              : 'text-ink-muted hover:text-ink hover:bg-subtle'
           }`}
         >
           <Building size={14} />
@@ -337,12 +337,12 @@ const AdminHome = ({ user }) => {
           className={`px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
             mainView === 'deals'
               ? 'bg-amber-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white hover:bg-[#252525]'
+              : 'text-ink-muted hover:text-ink hover:bg-subtle'
           }`}
         >
           <Handshake size={14} />
           <span>Commercial Deals & Agreements</span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-white">
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-ink">
             {totalActiveDeals} Active
           </span>
         </button>
@@ -353,8 +353,8 @@ const AdminHome = ({ user }) => {
       <section className="space-y-4 animate-in fade-in duration-300">
         <div className="flex justify-between items-center px-1">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">Owner Directory & Portfolios</h2>
-            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">Owner Directory & Portfolios</h2>
+            <p className="text-[11px] font-bold text-ink-muted uppercase tracking-widest mt-0.5">
               Showing {filteredOwners.length} registered owners across platform
             </p>
           </div>
@@ -385,12 +385,12 @@ const AdminHome = ({ user }) => {
               return (
                 <div 
                   key={owner._id}
-                  className="bg-[#15181E] rounded-2xl border border-white/[0.08] shadow-lg overflow-hidden transition-all duration-300 text-white"
+                  className="bg-surface rounded-2xl border border-line shadow-[var(--shadow-card)] overflow-hidden transition-all duration-300 text-ink"
                 >
                   {/* OWNER SUMMARY HEADER */}
                   <div 
                     onClick={() => toggleExpand(owner._id)}
-                    className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-[#1B1F27] transition border-b border-white/[0.08]"
+                    className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-subtle transition border-b border-line"
                   >
                     <div className="flex items-center gap-3.5">
                       <div className="relative">
@@ -400,7 +400,7 @@ const AdminHome = ({ user }) => {
                           className="w-12 h-12 rounded-xl object-cover border border-primary/40 shadow-sm"
                         />
                         {owner.kycStatus === 'VERIFIED' && (
-                          <div className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-0.5 border-2 border-[#181818]" title="KYC Verified">
+                          <div className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-0.5 border-2 border-line" title="KYC Verified">
                             <CheckCircle2 size={12}/>
                           </div>
                         )}
@@ -408,14 +408,14 @@ const AdminHome = ({ user }) => {
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                          <h3 className="text-base sm:text-lg font-semibold text-ink tracking-tight">
                             {owner.firstName} {owner.lastName || ''}
                           </h3>
-                          <span className="text-[11px] font-semibold uppercase text-gray-300 bg-[#1B1F27] border border-white/[0.1] px-2 py-0.5 rounded">
+                          <span className="text-[11px] font-semibold uppercase text-ink-soft bg-subtle px-2 py-0.5 rounded">
                             {owner.role || 'OWNER'}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold text-gray-400 flex flex-wrap items-center gap-3 mt-0.5">
+                        <p className="text-xs font-semibold text-ink-muted flex flex-wrap items-center gap-3 mt-0.5">
                           <span className="flex items-center gap-1"><Mail size={12}/> {owner.email}</span>
                           {owner.phone && <span className="flex items-center gap-1"><Phone size={12}/> {owner.phone}</span>}
                         </p>
@@ -425,11 +425,11 @@ const AdminHome = ({ user }) => {
                     {/* OWNER BADGES & STATS */}
                     <div className="flex items-center gap-3 self-end md:self-auto">
                       <div className="text-right">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-gray-400">KYC Status</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-ink-muted">KYC Status</span>
                         <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${
-                          owner.kycStatus === 'VERIFIED' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40' :
-                          owner.kycStatus === 'PENDING' ? 'bg-amber-950/60 text-amber-400 border border-amber-800/40 animate-pulse' :
-                          'bg-[#242424] text-gray-400'
+                          owner.kycStatus === 'VERIFIED' ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' :
+                          owner.kycStatus === 'PENDING' ? 'bg-amber-50 text-amber-700 border border-amber-200 animate-pulse' :
+                          'bg-subtle text-ink-muted'
                         }`}>
                           {owner.kycStatus || 'NOT_SUBMITTED'}
                         </span>
@@ -437,12 +437,12 @@ const AdminHome = ({ user }) => {
 
                       {/* Commercial Agreement Status */}
                       <div className="text-right hidden sm:block">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-gray-400">Platform Deal</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-ink-muted">Platform Deal</span>
                         {owner.deal?.status === 'ACTIVE' ? (
                           <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 mt-0.5 ${
                             owner.deal.dealType === 'ANNUAL_TOKEN'
-                              ? 'bg-amber-950/60 text-amber-300 border border-amber-800/40'
-                              : 'bg-cyan-950/60 text-cyan-300 border border-cyan-800/40'
+                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                              : 'bg-cyan-50 text-cyan-600 border border-cyan-200'
                           }`}>
                             {owner.deal.dealType === 'ANNUAL_TOKEN' ? (
                               <>⚡ Token (₹{owner.deal.annualTokenAmount || 9999}/yr)</>
@@ -451,18 +451,18 @@ const AdminHome = ({ user }) => {
                             )}
                           </span>
                         ) : owner.kycStatus === 'VERIFIED' ? (
-                          <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 mt-0.5 bg-purple-950/60 text-purple-300 border border-purple-800/40">
+                          <span className="text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 mt-0.5 bg-purple-50 text-purple-600 border border-purple-200">
                             ⏳ Deal Pending
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full inline-flex items-center gap-1 mt-0.5 bg-[#1B1F27] text-gray-500">
+                          <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full inline-flex items-center gap-1 mt-0.5 bg-subtle text-ink-faint">
                             🔒 KYC Req
                           </span>
                         )}
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-gray-400">Portfolio</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider block text-ink-muted">Portfolio</span>
                         <span className="bg-primary/20 text-primary border border-primary/30 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full inline-block mt-0.5">
                           {pgsCount} {pgsCount === 1 ? 'PG' : 'PGs'} ({livePgsCount} Live)
                         </span>
@@ -473,7 +473,7 @@ const AdminHome = ({ user }) => {
                           e.stopPropagation();
                           openDealModal(owner);
                         }}
-                        className="p-2 bg-[#252525] hover:bg-emerald-600 text-gray-300 hover:text-white rounded-xl transition cursor-pointer"
+                        className="p-2 bg-subtle hover:bg-emerald-600 text-ink-soft hover:text-ink rounded-xl transition cursor-pointer"
                         title="Manage Commercial Deal & Agreement"
                       >
                         <Handshake size={16} />
@@ -481,13 +481,13 @@ const AdminHome = ({ user }) => {
 
                       <button
                         onClick={(e) => handleChatWithOwner(e, owner._id)}
-                        className="p-2 bg-[#252525] hover:bg-primary text-gray-300 hover:text-white rounded-xl transition cursor-pointer"
+                        className="p-2 bg-subtle hover:bg-primary text-ink-soft hover:text-white rounded-xl transition cursor-pointer"
                         title={`Message ${owner.firstName}`}
                       >
                         <MessageSquare size={16} />
                       </button>
 
-                      <div className="p-2 bg-[#1B1F27] rounded-xl text-gray-400">
+                      <div className="p-2 bg-subtle rounded-xl text-ink-muted">
                         {isExpanded ? <ChevronUp size={16}/> : <ChevronDown size={16}/>}
                       </div>
                     </div>
@@ -495,33 +495,33 @@ const AdminHome = ({ user }) => {
 
                   {/* INDIVIDUAL OWNER LISTED PGs (EXPANDED VIEW) */}
                   {isExpanded && (
-                    <div className="p-6 md:p-8 bg-[#15181E] space-y-6 animate-in fade-in duration-300">
+                    <div className="p-6 md:p-8 bg-surface space-y-6 animate-in fade-in duration-300">
                       
                       {/* Commercial Deal & Agreement Box for this Owner */}
-                      <div className="bg-[#1c1c1c] p-4 sm:p-5 rounded-2xl border border-[#2d2d2d] space-y-3">
-                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/[0.08] pb-3">
+                      <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-line pb-3">
                           <div className="flex items-center gap-2.5">
                             <div className="p-2 bg-primary/10 text-primary rounded-xl border border-primary/20">
                               <Handshake size={18} />
                             </div>
                             <div>
-                              <h4 className="text-xs font-semibold uppercase text-white tracking-wider flex items-center gap-2">
+                              <h4 className="text-xs font-semibold uppercase text-ink tracking-wider flex items-center gap-2">
                                 <span>Commercial Partnership Agreement</span>
                                 {owner.deal?.status === 'ACTIVE' ? (
-                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 border border-emerald-200">
                                     ACTIVE
                                   </span>
                                 ) : owner.kycStatus === 'VERIFIED' ? (
-                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-600 border border-purple-200">
                                     AWAITING SIGNATURE
                                   </span>
                                 ) : (
-                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
+                                  <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-subtle text-ink-muted">
                                     KYC UNVERIFIED
                                   </span>
                                 )}
                               </h4>
-                              <p className="text-[11px] text-gray-400">
+                              <p className="text-[11px] text-ink-muted">
                                 Governs booking commission cuts, settlement timelines, and listing placement tiers.
                               </p>
                             </div>
@@ -551,42 +551,42 @@ const AdminHome = ({ user }) => {
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
-                          <div className="bg-[#1B1F27] p-3 rounded-xl border border-[#333]">
-                            <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Agreed Plan</span>
-                            <p className="font-semibold text-white mt-0.5">
+                          <div className="bg-subtle p-3 rounded-xl ">
+                            <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Agreed Plan</span>
+                            <p className="font-semibold text-ink mt-0.5">
                               {owner.deal?.dealType === 'ANNUAL_TOKEN' ? '⚡ Annual Token Plan' : '📈 Pay-As-You-Earn'}
                             </p>
-                            <span className="text-[10px] text-gray-400 block">
+                            <span className="text-[10px] text-ink-muted block">
                               {owner.deal?.dealType === 'ANNUAL_TOKEN' ? `Fixed ₹${owner.deal.annualTokenAmount || 9999}/yr` : `${owner.deal?.commissionRate || 6}% Platform Cut`}
                             </span>
                           </div>
 
-                          <div className="bg-[#1B1F27] p-3 rounded-xl border border-[#333]">
-                            <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Booking Commission</span>
-                            <p className="font-semibold text-emerald-400 mt-0.5">
+                          <div className="bg-subtle p-3 rounded-xl ">
+                            <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Booking Commission</span>
+                            <p className="font-semibold text-emerald-600 mt-0.5">
                               {owner.deal?.dealType === 'ANNUAL_TOKEN' ? '0% Commission' : `${owner.deal?.commissionRate || 6}% Per Booking`}
                             </p>
-                            <span className="text-[10px] text-gray-400 block">
+                            <span className="text-[10px] text-ink-muted block">
                               {owner.deal?.dealType === 'ANNUAL_TOKEN' ? 'Landlord keeps 100%' : 'Escrow deduction'}
                             </span>
                           </div>
 
-                          <div className="bg-[#1B1F27] p-3 rounded-xl border border-[#333]">
-                            <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Agreement Reference</span>
-                            <p className="font-mono font-semibold text-gray-200 mt-0.5 truncate text-[11px]">
+                          <div className="bg-subtle p-3 rounded-xl ">
+                            <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Agreement Reference</span>
+                            <p className="font-mono font-semibold text-ink mt-0.5 truncate text-[11px]">
                               {owner.deal?.agreementReference || 'Not Executed Yet'}
                             </p>
-                            <span className="text-[10px] text-gray-400 block truncate">
+                            <span className="text-[10px] text-ink-muted block truncate">
                               Signatory: {owner.deal?.signatureName || `${owner.firstName} ${owner.lastName || ''}`}
                             </span>
                           </div>
 
-                          <div className="bg-[#1B1F27] p-3 rounded-xl border border-[#333]">
-                            <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Agreement Validity</span>
-                            <p className="font-semibold text-white mt-0.5">
+                          <div className="bg-subtle p-3 rounded-xl ">
+                            <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Agreement Validity</span>
+                            <p className="font-semibold text-ink mt-0.5">
                               {owner.deal?.validUntil ? new Date(owner.deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : (owner.kycStatus === 'VERIFIED' ? 'Pending Signature' : 'Locked')}
                             </p>
-                            <span className="text-[10px] text-gray-400 block">
+                            <span className="text-[10px] text-ink-muted block">
                               {owner.deal?.agreedAt ? `Executed ${new Date(owner.deal.agreedAt).toLocaleDateString()}` : '365 Days upon signing'}
                             </span>
                           </div>
@@ -594,13 +594,13 @@ const AdminHome = ({ user }) => {
                       </div>
 
                       <div className="flex justify-between items-center px-1">
-                        <h4 className="text-xs font-semibold uppercase text-gray-400 tracking-wider">
+                        <h4 className="text-xs font-semibold uppercase text-ink-muted tracking-wider">
                           Properties Listed by {owner.firstName} ({pgsCount})
                         </h4>
                         {owner.kycStatus === 'PENDING' && (
                           <Link 
                             to="/admin/verify-users" 
-                            className="text-[10px] font-semibold uppercase text-amber-400 bg-amber-950/40 px-3 py-1 rounded-lg border border-amber-800/40 hover:bg-amber-950 transition"
+                            className="text-[10px] font-semibold uppercase text-amber-700 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 hover:bg-amber-50 transition"
                           >
                             Review Owner KYC
                           </Link>
@@ -616,44 +616,44 @@ const AdminHome = ({ user }) => {
                             return (
                               <div 
                                 key={pg._id}
-                                className="bg-[#1c1c1c] rounded-2xl p-6 border border-white/[0.1] shadow-sm space-y-4 hover:border-primary/40 transition text-white"
+                                className="bg-surface rounded-2xl p-6 border border-line shadow-sm space-y-4 hover:border-primary/40 transition text-ink"
                               >
                                 <div className="flex gap-4 items-start">
                                   <img 
                                     src={pg.images?.[0]?.url || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=400&q=80'} 
                                     alt={pg.title}
-                                    className="w-24 h-24 rounded-2xl object-cover shrink-0 border border-[#333]"
+                                    className="w-24 h-24 rounded-2xl object-cover shrink-0 border border-line"
                                   />
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center justify-between gap-2">
                                       <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="text-[11px] font-semibold uppercase tracking-wider bg-[#1B1F27] text-gray-300 px-2 py-0.5 rounded border border-[#333]">
+                                        <span className="text-[11px] font-semibold uppercase tracking-wider bg-subtle text-ink-soft px-2 py-0.5 rounded ">
                                           {pg.category || 'PG'}
                                         </span>
                                         <span className="text-[11px] font-semibold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded border border-primary/30 flex items-center gap-0.5">
-                                          <Sparkles size={10} className="text-amber-400" /> {pg.tier || 'FLAGSHIP'}
+                                          <Sparkles size={10} className="text-amber-700" /> {pg.tier || 'FLAGSHIP'}
                                         </span>
                                       </div>
                                       
                                       <span className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full ${
-                                        pg.verificationStatus === 'VERIFIED' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40' :
+                                        pg.verificationStatus === 'VERIFIED' ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' :
                                         pg.verificationStatus === 'REJECTED' ? 'bg-primary/20 text-primary border border-primary/30' :
-                                        'bg-amber-950/60 text-amber-400 border border-amber-800/40'
+                                        'bg-amber-50 text-amber-700 border border-amber-200'
                                       }`}>
                                         {pg.verificationStatus || 'PENDING'}
                                       </span>
                                     </div>
 
-                                    <h5 className="font-semibold text-white text-lg truncate mt-1">
+                                    <h5 className="font-semibold text-ink text-lg truncate mt-1">
                                       {pg.title}
                                     </h5>
 
-                                    <p className="text-xs text-gray-400 font-bold flex items-center gap-1 mt-0.5">
+                                    <p className="text-xs text-ink-muted font-bold flex items-center gap-1 mt-0.5">
                                       <MapPin size={12} className="shrink-0 text-primary"/>
                                       <span className="truncate">{pg.location?.address ? `${pg.location.address}, ` : ''}{pg.location?.city || 'City'}</span>
                                     </p>
 
-                                    <div className="flex items-center gap-3 mt-2 text-xs font-bold text-gray-200">
+                                    <div className="flex items-center gap-3 mt-2 text-xs font-bold text-ink">
                                       {rooms.length > 0 ? (
                                         <span className="font-mono text-primary font-semibold">
                                           From ₹{Math.min(...rooms.map(r => r.basePrice || Infinity)).toLocaleString()}/night
@@ -661,68 +661,68 @@ const AdminHome = ({ user }) => {
                                       ) : pg.basePrice ? (
                                         <span className="font-mono text-primary font-semibold">₹{pg.basePrice?.toLocaleString()}/night</span>
                                       ) : (
-                                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Room pricing below</span>
+                                        <span className="text-[10px] text-ink-muted font-bold uppercase tracking-wider">Room pricing below</span>
                                       )}
                                       {pg.averageRating > 0 ? (
-                                        <span className="flex items-center gap-1 text-amber-400 font-semibold">
+                                        <span className="flex items-center gap-1 text-amber-700 font-semibold">
                                           <Star size={12} fill="currentColor"/> {pg.averageRating.toFixed(1)} Rating
                                         </span>
                                       ) : (
-                                        <span className="text-[10px] text-gray-500 font-normal">New (Unrated)</span>
+                                        <span className="text-[10px] text-ink-faint font-normal">New (Unrated)</span>
                                       )}
                                     </div>
                                   </div>
                                 </div>
 
                                 {/* ROOM CONFIGURATION BREAKDOWN */}
-                                <div className="bg-[#1B1F27] p-3 rounded-2xl border border-white/[0.1] space-y-1.5">
-                                  <span className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider block flex items-center gap-1">
+                                <div className="bg-subtle p-3 rounded-2xl space-y-1.5">
+                                  <span className="text-[10px] font-semibold uppercase text-ink-muted tracking-wider block flex items-center gap-1">
                                     <Bed size={12} className="text-primary"/> Configured Rooms & Inventory ({rooms.length})
                                   </span>
 
                                   {rooms.length > 0 ? (
                                     <div className="grid grid-cols-2 gap-2 pt-1">
                                       {rooms.map((room, rIdx) => (
-                                        <div key={room._id || rIdx} className="bg-[#1a1a1a] p-2 rounded-xl border border-white/[0.1] text-[10px]">
-                                          <p className="font-semibold text-white">{room.roomType}</p>
-                                          <p className="text-gray-400">₹{room.basePrice?.toLocaleString()} • {room.capacity} Bed</p>
-                                          <p className="text-gray-500 font-mono">Inv: {room.availableInventory}/{room.totalInventory}</p>
+                                        <div key={room._id || rIdx} className="bg-surface p-2 rounded-xl border border-line text-[10px]">
+                                          <p className="font-semibold text-ink">{room.roomType}</p>
+                                          <p className="text-ink-muted">₹{room.basePrice?.toLocaleString()} • {room.capacity} Bed</p>
+                                          <p className="text-ink-faint font-mono">Inv: {room.availableInventory}/{room.totalInventory}</p>
                                         </div>
                                       ))}
                                     </div>
                                   ) : (
-                                    <p className="text-[10px] text-gray-400">No room units configured yet.</p>
+                                    <p className="text-[10px] text-ink-muted">No room units configured yet.</p>
                                   )}
                                 </div>
 
                                 {/* ADMIN PROPERTY ACTIONS & TIER CONTROL */}
-                                <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08]">
+                                <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[11px] font-semibold uppercase text-gray-400">Tier:</span>
+                                    <span className="text-[11px] font-semibold uppercase text-ink-muted">Tier:</span>
                                     <select
                                       value={pg.tier || 'FLAGSHIP'}
                                       onChange={(e) => handleUpdateTier(pg._id, e.target.value)}
-                                      className="text-[10px] font-semibold uppercase bg-[#1B1F27] text-white border border-white/[0.1] rounded-lg px-2 py-1 outline-none cursor-pointer hover:border-primary transition"
+                                      className="text-[10px] font-semibold uppercase bg-subtle text-ink border border-line rounded-lg px-2 py-1 outline-none cursor-pointer hover:border-primary transition"
                                       title="Update Property Tier"
                                     >
-                                      <option value="FLAGSHIP" className="bg-[#1B1F27] text-white">⭐ Flagship</option>
-                                      <option value="LUXURY" className="bg-[#1B1F27] text-white">💎 Luxury</option>
-                                      <option value="BUDGET" className="bg-[#1B1F27] text-white">🎓 Budget</option>
-                                      <option value="STANDARD" className="bg-[#1B1F27] text-white">🏠 Standard</option>
+                                      <option value="FLAGSHIP" className="bg-subtle text-ink">⭐ Flagship</option>
+                                      <option value="LUXURY" className="bg-subtle text-ink">💎 Luxury</option>
+                                      <option value="BUDGET" className="bg-subtle text-ink">🎓 Budget</option>
+                                      <option value="STANDARD" className="bg-subtle text-ink">🏠 Standard</option>
                                     </select>
                                   </div>
 
                                   <div className="flex items-center gap-2">
                                     <Link 
                                       to={`/property/${pg._id}`}
-                                      className="text-xs font-semibold uppercase text-gray-300 hover:text-white transition flex items-center gap-1"
+                                      className="text-xs font-semibold uppercase text-ink-soft hover:text-ink transition flex items-center gap-1"
                                     >
                                       View <ExternalLink size={12}/>
                                     </Link>
 
                                     {pg.verificationStatus === 'VERIFIED' ? (
                                       <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-semibold uppercase text-emerald-400 flex items-center gap-1 bg-emerald-950/40 px-2.5 py-1 rounded-lg border border-emerald-800/40">
+                                        <span className="text-[10px] font-semibold uppercase text-emerald-600 flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
                                           <Check size={12} /> Live
                                         </span>
                                         <button
@@ -732,7 +732,7 @@ const AdminHome = ({ user }) => {
                                             setIsRevokeMode(true);
                                             setRejectionNote('');
                                           }}
-                                          className="text-[11px] font-semibold uppercase text-gray-400 hover:text-primary transition underline cursor-pointer"
+                                          className="text-[11px] font-semibold uppercase text-ink-muted hover:text-primary transition underline cursor-pointer"
                                           title="Revoke Verification"
                                         >
                                           {verifyingPropId === pg._id ? <Loader2 size={10} className="animate-spin" /> : "Revoke"}
@@ -781,8 +781,8 @@ const AdminHome = ({ user }) => {
                           })}
                         </div>
                       ) : (
-                        <div className="p-8 text-center bg-[#1c1c1c] rounded-2xl border border-dashed border-white/[0.1]">
-                          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        <div className="p-8 text-center bg-surface rounded-2xl border border-dashed border-line">
+                          <p className="text-xs font-bold text-ink-muted uppercase tracking-widest">
                             This owner has not created any PG listings yet.
                           </p>
                         </div>
@@ -794,10 +794,10 @@ const AdminHome = ({ user }) => {
             })}
           </div>
         ) : (
-          <div className="py-16 text-center bg-[#15181E] rounded-2xl border border-white/[0.08] p-8">
-            <Users size={44} className="mx-auto mb-3 text-gray-500"/>
-            <h3 className="text-xl font-semibold text-white tracking-tight">No Matching Owners Found</h3>
-            <p className="font-bold text-gray-400 text-xs mt-1 uppercase tracking-widest max-w-md mx-auto">
+          <div className="py-16 text-center bg-surface rounded-2xl border border-line p-8">
+            <Users size={44} className="mx-auto mb-3 text-ink-faint"/>
+            <h3 className="text-xl font-semibold text-ink tracking-tight">No Matching Owners Found</h3>
+            <p className="font-bold text-ink-muted text-xs mt-1 uppercase tracking-widest max-w-md mx-auto">
               No owner accounts match your search filter. Try clearing your search keyword.
             </p>
             {search && (
@@ -816,30 +816,30 @@ const AdminHome = ({ user }) => {
       {/* 3.5 COMMERCIAL AGREEMENTS & DEALS ROSTER (VIEW: DEALS) */}
       {mainView === 'deals' && (
         <section className="space-y-6 animate-in fade-in duration-300">
-          <div className="bg-[#15181E] p-6 sm:p-8 rounded-2xl border border-white/[0.08] shadow-xl space-y-5">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-5">
+          <div className="bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-[var(--shadow-card)] space-y-5">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-line pb-5">
               <div>
-                <div className="inline-flex items-center gap-1.5 bg-amber-500/10 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider text-amber-400 border border-amber-500/20 mb-2">
+                <div className="inline-flex items-center gap-1.5 bg-amber-500/10 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider text-amber-700 border border-amber-200 mb-2">
                   <Handshake size={12} /> Master Commercial Agreement Telemetry
                 </div>
-                <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
+                <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-ink">
                   Commercial Agreements & Contracts Roster
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-400 mt-0.5 max-w-xl">
+                <p className="text-xs sm:text-sm text-ink-muted mt-0.5 max-w-xl">
                   Inspect and audit platform monetization agreements with verified landlords: Annual Token Plans (0% Commission) and Pay-As-You-Earn cuts.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="bg-[#1B1F27] px-4 py-2 rounded-xl border border-amber-800/40 text-xs">
-                  <span className="text-[11px] font-semibold uppercase text-amber-400 block tracking-wider">Annual Token</span>
-                  <span className="font-semibold text-white text-base mt-0.5">
+                <div className="bg-subtle px-4 py-2 rounded-xl border border-amber-200 text-xs">
+                  <span className="text-[11px] font-semibold uppercase text-amber-700 block tracking-wider">Annual Token</span>
+                  <span className="font-semibold text-ink text-base mt-0.5">
                     {owners.filter(o => o.deal?.status === 'ACTIVE' && o.deal?.dealType === 'ANNUAL_TOKEN').length} Active
                   </span>
                 </div>
-                <div className="bg-[#1B1F27] px-4 py-2 rounded-xl border border-cyan-800/40 text-xs">
-                  <span className="text-[11px] font-semibold uppercase text-cyan-400 block tracking-wider">Pay-As-You-Earn</span>
-                  <span className="font-semibold text-white text-base mt-0.5">
+                <div className="bg-subtle px-4 py-2 rounded-xl border border-cyan-200 text-xs">
+                  <span className="text-[11px] font-semibold uppercase text-cyan-600 block tracking-wider">Pay-As-You-Earn</span>
+                  <span className="font-semibold text-ink text-base mt-0.5">
                     {owners.filter(o => o.deal?.status === 'ACTIVE' && o.deal?.dealType === 'COMMISSION_PERCENTAGE').length} Active
                   </span>
                 </div>
@@ -856,7 +856,7 @@ const AdminHome = ({ user }) => {
                   return (
                     <div 
                       key={owner._id}
-                      className="p-5 sm:p-6 rounded-2xl bg-[#1B1F27] border border-white/[0.1] hover:border-[#404040] transition space-y-4"
+                      className="p-5 sm:p-6 rounded-2xl bg-subtle hover:border-line transition space-y-4"
                     >
                       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                         <div className="flex items-center gap-3.5">
@@ -867,16 +867,16 @@ const AdminHome = ({ user }) => {
                           />
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                              <h3 className="text-base sm:text-lg font-semibold text-ink tracking-tight">
                                 {owner.firstName} {owner.lastName || ''}
                               </h3>
                               <span className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full ${
-                                owner.kycStatus === 'VERIFIED' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40' : 'bg-[#242424] text-gray-400'
+                                owner.kycStatus === 'VERIFIED' ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-subtle text-ink-muted'
                               }`}>
                                 KYC: {owner.kycStatus || 'NOT_SUBMITTED'}
                               </span>
                             </div>
-                            <p className="text-xs text-gray-400 flex flex-wrap items-center gap-3 mt-0.5">
+                            <p className="text-xs text-ink-muted flex flex-wrap items-center gap-3 mt-0.5">
                               <span>{owner.email}</span>
                               {owner.phone && <span>• {owner.phone}</span>}
                               <span>• {owner.properties?.length || 0} Listed PGs</span>
@@ -901,7 +901,7 @@ const AdminHome = ({ user }) => {
                           </button>
                           <button
                             onClick={(e) => handleChatWithOwner(e, owner._id)}
-                            className="p-2 bg-[#252525] hover:bg-primary text-gray-300 hover:text-white rounded-xl transition cursor-pointer"
+                            className="p-2 bg-subtle hover:bg-primary text-ink-soft hover:text-white rounded-xl transition cursor-pointer"
                             title={`Chat with ${owner.firstName}`}
                           >
                             <MessageSquare size={16} />
@@ -910,12 +910,12 @@ const AdminHome = ({ user }) => {
                       </div>
 
                       {/* Agreement Details Row */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2 border-t border-white/[0.08]">
-                        <div className="bg-[#15181E] p-3 rounded-xl border border-[#303030]">
-                          <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Contract Model</span>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2 border-t border-line">
+                        <div className="bg-surface p-3 rounded-xl border border-line">
+                          <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Contract Model</span>
                           <span className={`font-semibold block mt-0.5 ${
-                            isActive && deal.dealType === 'ANNUAL_TOKEN' ? 'text-amber-400' : 
-                            isActive ? 'text-cyan-400' : 'text-gray-300'
+                            isActive && deal.dealType === 'ANNUAL_TOKEN' ? 'text-amber-700' : 
+                            isActive ? 'text-cyan-600' : 'text-ink-soft'
                           }`}>
                             {isActive ? (
                               deal.dealType === 'ANNUAL_TOKEN' ? '⚡ Annual Token Plan' : '📈 Pay-As-You-Earn'
@@ -925,41 +925,41 @@ const AdminHome = ({ user }) => {
                               '🔒 KYC Required'
                             )}
                           </span>
-                          <span className="text-[10px] text-gray-400 block">
+                          <span className="text-[10px] text-ink-muted block">
                             {deal.dealType === 'ANNUAL_TOKEN' ? `₹${deal.annualTokenAmount || 9999}/yr` : `${deal.commissionRate || 6}% Platform Cut`}
                           </span>
                         </div>
 
-                        <div className="bg-[#15181E] p-3 rounded-xl border border-[#303030]">
-                          <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Booking Commission</span>
-                          <span className="font-semibold text-emerald-400 block mt-0.5">
+                        <div className="bg-surface p-3 rounded-xl border border-line">
+                          <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Booking Commission</span>
+                          <span className="font-semibold text-emerald-600 block mt-0.5">
                             {isActive ? (
                               deal.dealType === 'ANNUAL_TOKEN' ? '0% Commission (100% to Host)' : `${deal.commissionRate || 6}% per booking`
                             ) : (
                               '—'
                             )}
                           </span>
-                          <span className="text-[10px] text-gray-400 block">
+                          <span className="text-[10px] text-ink-muted block">
                             {deal.dealType === 'ANNUAL_TOKEN' ? '0% Platform Fee' : 'Deducted on check-in'}
                           </span>
                         </div>
 
-                        <div className="bg-[#15181E] p-3 rounded-xl border border-[#303030]">
-                          <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Agreement Reference</span>
-                          <span className="font-mono font-semibold text-gray-200 block mt-0.5 text-[11px] truncate">
+                        <div className="bg-surface p-3 rounded-xl border border-line">
+                          <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Agreement Reference</span>
+                          <span className="font-mono font-semibold text-ink block mt-0.5 text-[11px] truncate">
                             {deal.agreementReference || 'Not Executed Yet'}
                           </span>
-                          <span className="text-[10px] text-gray-400 block truncate">
+                          <span className="text-[10px] text-ink-muted block truncate">
                             Signatory: {deal.signatureName || `${owner.firstName} ${owner.lastName || ''}`}
                           </span>
                         </div>
 
-                        <div className="bg-[#15181E] p-3 rounded-xl border border-[#303030]">
-                          <span className="text-[11px] font-semibold uppercase text-gray-400 block tracking-wider">Validity Period</span>
-                          <span className="font-semibold text-white block mt-0.5">
+                        <div className="bg-surface p-3 rounded-xl border border-line">
+                          <span className="text-[11px] font-semibold uppercase text-ink-muted block tracking-wider">Validity Period</span>
+                          <span className="font-semibold text-ink block mt-0.5">
                             {deal.validUntil ? new Date(deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : (owner.kycStatus === 'VERIFIED' ? 'Pending Signature' : 'Locked')}
                           </span>
-                          <span className="text-[10px] text-gray-400 block">
+                          <span className="text-[10px] text-ink-muted block">
                             {deal.agreedAt ? `Signed: ${new Date(deal.agreedAt).toLocaleDateString()}` : '365 Days upon signing'}
                           </span>
                         </div>
@@ -968,10 +968,10 @@ const AdminHome = ({ user }) => {
                   );
                 })
               ) : (
-                <div className="text-center py-12 bg-[#1B1F27] rounded-2xl border border-white/[0.1]">
-                  <Handshake size={36} className="mx-auto text-gray-500 mb-2" />
-                  <p className="text-sm font-bold text-white">No Matching Commercial Agreements</p>
-                  <p className="text-xs text-gray-400 mt-1">Try adjusting your search query or filter pills above.</p>
+                <div className="text-center py-12 bg-subtle rounded-2xl ">
+                  <Handshake size={36} className="mx-auto text-ink-faint mb-2" />
+                  <p className="text-sm font-bold text-ink">No Matching Commercial Agreements</p>
+                  <p className="text-xs text-ink-muted mt-1">Try adjusting your search query or filter pills above.</p>
                 </div>
               )}
             </div>
@@ -982,25 +982,25 @@ const AdminHome = ({ user }) => {
       {/* REJECTION / REVOCATION MODAL */}
       {rejectingProp && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[1000] flex items-center justify-center p-4">
-          <div className="bg-[#15181E] max-w-md w-full rounded-2xl border border-white/[0.1] shadow-2xl p-6 text-white space-y-4 animate-in zoom-in-95 duration-200">
+          <div className="bg-surface max-w-md w-full rounded-2xl border border-line shadow-[var(--shadow-card)] p-6 text-ink space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded">
                   {isRevokeMode ? "Revoke Property Listing" : "Reject Property Listing"}
                 </span>
-                <h3 className="text-lg font-semibold text-white tracking-tight mt-1.5">
+                <h3 className="text-lg font-semibold text-ink tracking-tight mt-1.5">
                   {rejectingProp.title}
                 </h3>
               </div>
               <button 
                 onClick={() => setRejectingProp(null)} 
-                className="p-1.5 bg-[#252525] rounded-xl text-gray-400 hover:text-white transition cursor-pointer"
+                className="p-1.5 bg-subtle rounded-xl text-ink-muted hover:text-ink transition cursor-pointer"
               >
                 <X size={16}/>
               </button>
             </div>
 
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-ink-muted">
               Select or provide a reason explaining why this listing is being {isRevokeMode ? "revoked" : "rejected"}:
             </p>
 
@@ -1015,7 +1015,7 @@ const AdminHome = ({ user }) => {
                   key={idx}
                   type="button"
                   onClick={() => setRejectionNote(preset)}
-                  className="text-[11px] font-bold bg-[#251a1a] text-red-200 hover:bg-red-950 px-2.5 py-1 rounded-lg border border-red-900/50 transition cursor-pointer"
+                  className="text-[11px] font-bold bg-subtle text-red-700 hover:bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 transition cursor-pointer"
                 >
                   {preset}
                 </button>
@@ -1027,10 +1027,10 @@ const AdminHome = ({ user }) => {
               value={rejectionNote}
               onChange={(e) => setRejectionNote(e.target.value)}
               placeholder="Detailed reason for owner notification..."
-              className="w-full bg-[#1B1F27] p-3 rounded-xl text-xs text-white placeholder-gray-500 border border-[#333] outline-none focus:border-primary"
+              className="w-full bg-subtle p-3 rounded-xl text-xs text-ink placeholder-ink-faint border border-line outline-none focus:border-primary"
             />
 
-            <div className="flex gap-2.5 pt-2 border-t border-white/[0.08]">
+            <div className="flex gap-2.5 pt-2 border-t border-line">
               <button
                 disabled={verifyingPropId === rejectingProp._id}
                 onClick={async () => {
@@ -1045,7 +1045,7 @@ const AdminHome = ({ user }) => {
               </button>
               <button
                 onClick={() => setRejectingProp(null)}
-                className="px-4 bg-[#252525] text-gray-300 hover:text-white rounded-xl text-xs font-semibold uppercase cursor-pointer"
+                className="px-4 bg-subtle text-ink-soft hover:text-ink rounded-xl text-xs font-semibold uppercase cursor-pointer"
               >
                 Cancel
               </button>
@@ -1057,43 +1057,43 @@ const AdminHome = ({ user }) => {
       {/* 4. ADMIN COMMERCIAL DEAL & AGREEMENT MODAL */}
       {dealModalOwner && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-[#15181E] border border-white/[0.08] w-full max-w-lg rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl relative">
+          <div className="bg-surface border border-line w-full max-w-lg rounded-2xl p-6 sm:p-8 space-y-6 shadow-[var(--shadow-card)] relative">
             
             {/* Header */}
-            <div className="flex justify-between items-start border-b border-white/[0.08] pb-4">
+            <div className="flex justify-between items-start border-b border-line pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary/15 text-primary border border-primary/30 flex items-center justify-center">
                   <Handshake size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white tracking-tight">
+                  <h3 className="text-lg font-semibold text-ink tracking-tight">
                     Manage Commercial Deal & Terms
                   </h3>
-                  <p className="text-xs text-gray-400">
-                    Owner: <span className="text-white font-bold">{dealModalOwner.firstName} {dealModalOwner.lastName || ''}</span> ({dealModalOwner.email})
+                  <p className="text-xs text-ink-muted">
+                    Owner: <span className="text-ink font-bold">{dealModalOwner.firstName} {dealModalOwner.lastName || ''}</span> ({dealModalOwner.email})
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setDealModalOwner(null)}
-                className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#252525] transition"
+                className="p-1.5 text-ink-muted hover:text-ink rounded-lg hover:bg-subtle transition"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Modal Tabs */}
-            <div className="flex border-b border-white/[0.08] gap-4">
+            <div className="flex border-b border-line gap-4">
               <button
                 type="button"
                 onClick={() => setModalTab('certificate')}
                 className={`pb-2.5 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 border-b-2 transition cursor-pointer ${
                   modalTab === 'certificate'
-                    ? 'border-primary text-white'
-                    : 'border-transparent text-gray-500 hover:text-gray-300'
+                    ? 'border-primary text-ink'
+                    : 'border-transparent text-ink-faint hover:text-ink-soft'
                 }`}
               >
-                <Award size={14} className={modalTab === 'certificate' ? 'text-primary' : 'text-gray-500'} />
+                <Award size={14} className={modalTab === 'certificate' ? 'text-primary' : 'text-ink-faint'} />
                 <span>Agreement Certificate</span>
               </button>
               <button
@@ -1101,18 +1101,18 @@ const AdminHome = ({ user }) => {
                 onClick={() => setModalTab('edit')}
                 className={`pb-2.5 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 border-b-2 transition cursor-pointer ${
                   modalTab === 'edit'
-                    ? 'border-primary text-white'
-                    : 'border-transparent text-gray-500 hover:text-gray-300'
+                    ? 'border-primary text-ink'
+                    : 'border-transparent text-ink-faint hover:text-ink-soft'
                 }`}
               >
-                <Handshake size={14} className={modalTab === 'edit' ? 'text-primary' : 'text-gray-500'} />
+                <Handshake size={14} className={modalTab === 'edit' ? 'text-primary' : 'text-ink-faint'} />
                 <span>Adjust Terms & Override</span>
               </button>
             </div>
 
             {/* KYC Pre-check alert */}
             {dealModalOwner.kycStatus !== 'VERIFIED' && (
-              <div className="p-3 bg-amber-950/30 border border-amber-800/40 rounded-xl text-xs text-amber-300 flex items-center gap-2">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-700 flex items-center gap-2">
                 <AlertTriangle size={16} className="shrink-0" />
                 <span>Notice: This owner has not completed KYC verification yet ({dealModalOwner.kycStatus}).</span>
               </div>
@@ -1120,20 +1120,20 @@ const AdminHome = ({ user }) => {
 
             {modalTab === 'certificate' ? (
               dealModalOwner.deal?.status === 'ACTIVE' ? (
-                <div className="relative overflow-hidden rounded-2xl p-5 border border-amber-500/30 bg-gradient-to-br from-amber-950/20 via-[#181818] to-black space-y-4 shadow-xl">
+                <div className="relative overflow-hidden rounded-2xl p-5 border border-amber-200 bg-gradient-to-br from-amber-50 via-surface to-surface space-y-4 shadow-xl">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold uppercase tracking-widest">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-200 text-[10px] font-semibold uppercase tracking-widest">
                       <CheckCircle2 size={12} /> Legally Enforced & Signed
                     </span>
-                    <span className="text-[10px] text-gray-400 font-mono">
+                    <span className="text-[10px] text-ink-muted font-mono">
                       {dealModalOwner.deal?.agreementDate ? new Date(dealModalOwner.deal.agreementDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Active'}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-black/50 border border-[#303030] rounded-xl flex items-center justify-between text-xs">
+                  <div className="p-3 bg-subtle border border-line rounded-xl flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-gray-400 font-bold uppercase tracking-wider text-[10px] block">Agreement Ref ID</span>
-                      <span className="font-mono text-white font-semibold text-xs">{dealModalOwner.deal?.agreementReference || 'DEAL-PARTNERSHIP'}</span>
+                      <span className="text-ink-muted font-bold uppercase tracking-wider text-[10px] block">Agreement Ref ID</span>
+                      <span className="font-mono text-ink font-semibold text-xs">{dealModalOwner.deal?.agreementReference || 'DEAL-PARTNERSHIP'}</span>
                     </div>
                     <button
                       type="button"
@@ -1141,41 +1141,41 @@ const AdminHome = ({ user }) => {
                         navigator.clipboard.writeText(dealModalOwner.deal?.agreementReference || '');
                         toast.info("Agreement reference copied to clipboard");
                       }}
-                      className="p-1.5 bg-[#252525] hover:bg-[#333] text-gray-300 rounded-lg text-[10px] font-bold cursor-pointer"
+                      className="p-1.5 bg-subtle hover:bg-subtle text-ink-soft rounded-lg text-[10px] font-bold cursor-pointer"
                     >
                       Copy
                     </button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 bg-[#1e1e1e] border border-white/[0.08] rounded-xl">
-                      <span className="text-gray-400 text-[10px] block uppercase font-bold">Monetization Model</span>
-                      <span className="text-amber-400 font-semibold mt-0.5 block">
+                    <div className="p-3 bg-surface border border-line rounded-xl">
+                      <span className="text-ink-muted text-[10px] block uppercase font-bold">Monetization Model</span>
+                      <span className="text-amber-700 font-semibold mt-0.5 block">
                         {dealModalOwner.deal?.dealType === 'ANNUAL_TOKEN' ? '⚡ Annual Token' : '📈 Pay-As-You-Earn'}
                       </span>
                     </div>
-                    <div className="p-3 bg-[#1e1e1e] border border-white/[0.08] rounded-xl">
-                      <span className="text-gray-400 text-[10px] block uppercase font-bold">Rate / Fee</span>
-                      <span className="text-white font-semibold mt-0.5 block">
+                    <div className="p-3 bg-surface border border-line rounded-xl">
+                      <span className="text-ink-muted text-[10px] block uppercase font-bold">Rate / Fee</span>
+                      <span className="text-ink font-semibold mt-0.5 block">
                         {dealModalOwner.deal?.dealType === 'ANNUAL_TOKEN' ? `₹${(dealModalOwner.deal?.annualTokenAmount || 9999).toLocaleString('en-IN')}/yr` : `${dealModalOwner.deal?.commissionRate || 6}% per booking`}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#1e1e1e] border border-white/[0.08] rounded-xl text-xs space-y-1">
-                    <div className="flex justify-between text-gray-400 text-[11px]">
+                  <div className="p-3 bg-surface border border-line rounded-xl text-xs space-y-1">
+                    <div className="flex justify-between text-ink-muted text-[11px]">
                       <span>Signatory Landlord:</span>
-                      <span className="text-white font-bold">{dealModalOwner.firstName} {dealModalOwner.lastName || ''}</span>
+                      <span className="text-ink font-bold">{dealModalOwner.firstName} {dealModalOwner.lastName || ''}</span>
                     </div>
-                    <div className="flex justify-between text-gray-400 text-[11px]">
+                    <div className="flex justify-between text-ink-muted text-[11px]">
                       <span>Valid Through:</span>
-                      <span className="text-white font-bold">
+                      <span className="text-ink font-bold">
                         {dealModalOwner.deal?.validUntil ? new Date(dealModalOwner.deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Annual Term'}
                       </span>
                     </div>
                     {dealModalOwner.deal?.adminNotes && (
-                      <div className="pt-2 border-t border-[#333] text-gray-400 text-[11px]">
-                        <span className="font-bold text-gray-300">Notes:</span> {dealModalOwner.deal.adminNotes}
+                      <div className="pt-2 border-t border-line text-ink-muted text-[11px]">
+                        <span className="font-bold text-ink-soft">Notes:</span> {dealModalOwner.deal.adminNotes}
                       </div>
                     )}
                   </div>
@@ -1191,13 +1191,13 @@ const AdminHome = ({ user }) => {
                   </div>
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl border border-dashed border-[#333] bg-[#1a1a1a] text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center justify-center mx-auto">
+                <div className="p-6 rounded-2xl border border-dashed border-line bg-surface text-center space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-amber-500/10 text-amber-700 border border-amber-200 flex items-center justify-center mx-auto">
                     <AlertTriangle size={24} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-white">Agreement Not Yet Sealed</h4>
-                    <p className="text-xs text-gray-400 mt-1 max-w-sm mx-auto">
+                    <h4 className="text-sm font-semibold text-ink">Agreement Not Yet Sealed</h4>
+                    <p className="text-xs text-ink-muted mt-1 max-w-sm mx-auto">
                       {dealModalOwner.kycStatus === 'VERIFIED'
                         ? "This owner is KYC verified. They can select and seal their commercial deal directly from their Owner Dashboard."
                         : `This owner's KYC status is ${dealModalOwner.kycStatus}. KYC verification is recommended before sealing agreements.`}
@@ -1216,7 +1216,7 @@ const AdminHome = ({ user }) => {
               /* Deal Settings Form */
               <div className="space-y-4">
                 <div>
-                  <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1.5">
                     Monetization Structure
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -1225,11 +1225,11 @@ const AdminHome = ({ user }) => {
                       onClick={() => setDealFormData({ ...dealFormData, dealType: 'ANNUAL_TOKEN' })}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         dealFormData.dealType === 'ANNUAL_TOKEN'
-                          ? 'bg-amber-950/30 border-amber-500 text-white'
-                          : 'bg-[#202020] border-[#303030] text-gray-400 hover:text-white'
+                          ? 'bg-amber-50 border-amber-500 text-white'
+                          : 'bg-subtle border-line text-ink-muted hover:text-ink'
                       }`}
                     >
-                      <span className="text-xs font-semibold block text-amber-400">⚡ Annual Token</span>
+                      <span className="text-xs font-semibold block text-amber-700">⚡ Annual Token</span>
                       <span className="text-[10px] block mt-0.5">Fixed fee • 0% booking commission</span>
                     </button>
 
@@ -1238,11 +1238,11 @@ const AdminHome = ({ user }) => {
                       onClick={() => setDealFormData({ ...dealFormData, dealType: 'COMMISSION_PERCENTAGE' })}
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         dealFormData.dealType === 'COMMISSION_PERCENTAGE'
-                          ? 'bg-cyan-950/30 border-cyan-500 text-white'
-                          : 'bg-[#202020] border-[#303030] text-gray-400 hover:text-white'
+                          ? 'bg-cyan-50 border-cyan-500 text-ink'
+                          : 'bg-subtle border-line text-ink-muted hover:text-ink'
                       }`}
                     >
-                      <span className="text-xs font-semibold block text-cyan-400">📈 Pay-As-You-Earn</span>
+                      <span className="text-xs font-semibold block text-cyan-600">📈 Pay-As-You-Earn</span>
                       <span className="text-[10px] block mt-0.5">₹0 upfront • % Cut on bookings</span>
                     </button>
                   </div>
@@ -1251,40 +1251,40 @@ const AdminHome = ({ user }) => {
                 {/* Dynamic Inputs depending on deal type */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
+                    <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1.5">
                       Annual Token Amount (₹)
                     </label>
                     <input 
                       type="number"
                       value={dealFormData.annualTokenAmount}
                       onChange={e => setDealFormData({ ...dealFormData, annualTokenAmount: Number(e.target.value) })}
-                      className="w-full bg-[#1B1F27] text-white p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-[#303030]"
+                      className="w-full bg-subtle text-ink p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-line"
                       placeholder="9999"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
+                    <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1.5">
                       Booking Commission (%)
                     </label>
                     <input 
                       type="number"
                       value={dealFormData.commissionRate}
                       onChange={e => setDealFormData({ ...dealFormData, commissionRate: Number(e.target.value) })}
-                      className="w-full bg-[#1B1F27] text-white p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-[#303030]"
+                      className="w-full bg-subtle text-ink p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-line"
                       placeholder="6"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1.5">
                     Deal Status
                   </label>
                   <select
                     value={dealFormData.status}
                     onChange={e => setDealFormData({ ...dealFormData, status: e.target.value })}
-                    className="w-full bg-[#1B1F27] text-white p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-[#303030] cursor-pointer"
+                    className="w-full bg-subtle text-ink p-2.5 rounded-xl text-xs font-bold outline-none focus:border-primary border border-line cursor-pointer"
                   >
                     <option value="NOT_ELIGIBLE">NOT_ELIGIBLE (KYC Required)</option>
                     <option value="PENDING_SELECTION">PENDING_SELECTION (Awaiting Owner Signature)</option>
@@ -1294,13 +1294,13 @@ const AdminHome = ({ user }) => {
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block mb-1.5">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block mb-1.5">
                     Admin Agreement Notes
                   </label>
                   <textarea
                     value={dealFormData.adminNotes}
                     onChange={e => setDealFormData({ ...dealFormData, adminNotes: e.target.value })}
-                    className="w-full bg-[#1B1F27] text-white p-2.5 rounded-xl text-xs outline-none focus:border-primary border border-[#303030] h-20 resize-none"
+                    className="w-full bg-subtle text-ink p-2.5 rounded-xl text-xs outline-none focus:border-primary border border-line h-20 resize-none"
                     placeholder="E.g. Custom commercial agreement approved by Admin."
                   />
                 </div>
@@ -1308,7 +1308,7 @@ const AdminHome = ({ user }) => {
             )}
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.08]">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-line">
               {modalTab === 'certificate' ? (
                 <>
                   <button
