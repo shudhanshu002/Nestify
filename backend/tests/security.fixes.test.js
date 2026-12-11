@@ -407,3 +407,77 @@ describe('Security fixes', () => {
     });
   });
 });
+
+// ----------------------------------------------------------------------
+describe('Security review fixes (round 2)', () => {
+  beforeEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('OTP: wrong guesses are counted and the code is discarded after 5', async () => {
+    const { verifyOTP, MAX_OTP_ATTEMPTS } = await import('../src/services/otp.service.js');
+    const { default: Verification } = await import('../src/models/verification.model.js');
+    const record = { _id: oid(), otp: '482913', attempts: MAX_OTP_ATTEMPTS - 1 };
+    jest.spyOn(Verification, 'findOne').mockReturnValue({ sort: jest.fn().mockResolvedValue(record) });
+    const del = jest.spyOn(Verification, 'deleteOne').mockResolvedValue({});
+
+    await expect(verifyOTP('a@b.com', '000000', 'PASSWORD_RESET')).resolves.toBe(false);
+    expect(del).toHaveBeenCalledWith({ _id: record._id });
+  });
+
+  it('OTP: a wrong guess below the limit increments attempts', async () => {
+    const { verifyOTP } = await import('../src/services/otp.service.js');
+    const { default: Verification } = await import('../src/models/verification.model.js');
+    const record = { _id: oid(), otp: '482913', attempts: 1 };
+    jest.spyOn(Verification, 'findOne').mockReturnValue({ sort: jest.fn().mockResolvedValue(record) });
+    const upd = jest.spyOn(Verification, 'updateOne').mockResolvedValue({});
+
+    await expect(verifyOTP('a@b.com', '111111', 'PASSWORD_RESET')).resolves.toBe(false);
+    expect(upd).toHaveBeenCalledWith({ _id: record._id }, { $set: { attempts: 2 } });
+  });
+
+  it('OTP: the right code verifies once', async () => {
+    const { verifyOTP } = await import('../src/services/otp.service.js');
+    const { default: Verification } = await import('../src/models/verification.model.js');
+    jest.spyOn(Verification, 'findOne').mockReturnValue({ sort: jest.fn().mockResolvedValue({ _id: oid(), otp: '482913' }) });
+    jest.spyOn(Verification, 'deleteOne').mockResolvedValue({});
+    await expect(verifyOTP('a@b.com', '482913', 'PASSWORD_RESET')).resolves.toBe(true);
+  });
+
+  it('visits: a visitor cannot approve their own visit', async () => {
+    const { updateVisitStatus } = await import('../src/controllers/visit.controller.js');
+    const { default: PropertyVisit } = await import('../src/models/visit.model.js');
+    const visitor = oid();
+    const visit = { owner: oid(), visitor, status: 'PENDING', save: jest.fn() };
+    jest.spyOn(PropertyVisit, 'findById').mockResolvedValue(visit);
+    const res = mockRes();
+
+    await updateVisitStatus({ params: { id: oid() }, body: { status: 'APPROVED' }, user: { _id: visitor } }, res, jest.fn());
+
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(visit.save).not.toHaveBeenCalled();
+  });
+
+  it('maintenance: only the ticket tenant can rate it', async () => {
+    const { rateMaintenanceTicket } = await import('../src/controllers/maintenance.controller.js');
+    const { default: Maintenance } = await import('../src/models/maintenance.model.js');
+    const ticket = { tenant: oid(), status: 'RESOLVED', save: jest.fn() };
+    jest.spyOn(Maintenance, 'findById').mockResolvedValue(ticket);
+    const res = mockRes();
+
+    await rateMaintenanceTicket({ params: { id: oid() }, body: { rating: 1 }, user: { _id: oid() } }, res, jest.fn());
+
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(ticket.save).not.toHaveBeenCalled();
+  });
+
+  it('error handler never returns stack traces outside development', async () => {
+    const { errorHandler } = await import('../src/middlewares/error.middleware.js');
+    const prev = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'staging';
+    const res = mockRes();
+    errorHandler(new Error('boom'), {}, res, jest.fn());
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ stack: null }));
+    process.env.NODE_ENV = prev;
+  });
+});
