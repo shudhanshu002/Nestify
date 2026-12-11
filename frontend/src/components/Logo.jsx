@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
@@ -11,22 +10,24 @@ const Logo = ({
   className = '',
   imgClassName = ''
 }) => {
-  const heightClasses = {
-    xs: 'h-6',
-    sm: 'h-7',
-    md: 'h-8 sm:h-9',
-    lg: 'h-11 sm:h-12',
-    xl: 'h-14 sm:h-16',
-  }[size] || 'h-8 sm:h-9';
+  const sizes = {
+    xs: { box: 'w-6 h-6 rounded-lg', icon: 14, text: 'text-lg' },
+    sm: { box: 'w-7 h-7 rounded-lg', icon: 16, text: 'text-xl' },
+    md: { box: 'w-8 h-8 rounded-xl', icon: 18, text: 'text-[22px]' },
+    lg: { box: 'w-10 h-10 rounded-xl', icon: 22, text: 'text-[28px]' },
+    xl: { box: 'w-12 h-12 rounded-2xl', icon: 26, text: 'text-4xl' },
+  }[size] || { box: 'w-8 h-8 rounded-xl', icon: 18, text: 'text-[22px]' };
 
   const logoContent = (
-    <div className={`relative inline-flex items-center justify-center transition-opacity duration-200 group-hover:opacity-90 ${className}`}>
-      <img 
-        src="/nestify-wordmark.png" 
-        alt="Nestify" 
-        className={`${heightClasses} w-auto object-contain select-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] transition-all ${imgClassName}`}
-        loading="eager"
-      />
+    <div className={`relative inline-flex items-center gap-2 select-none transition-opacity duration-200 group-hover:opacity-90 ${className}`}>
+      <span className={`${sizes.box} bg-brand text-white flex items-center justify-center shrink-0 ${imgClassName}`}>
+        <svg width={sizes.icon} height={sizes.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-6v5.5H5A1.5 1.5 0 0 1 3.5 19v-8.5Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span className={`${sizes.text} font-display font-extrabold tracking-tight text-ink leading-none`}>
+        nestify
+      </span>
     </div>
   );
 

@@ -1,160 +1,138 @@
 @import "tailwindcss";
 
+/*
+  Nestify design tokens: light, warm, photo-first.
+  Change the look of the whole app from here instead of hard-coding hex values in components.
+*/
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-primary: #D91E2A;
-  --color-primary-hover: #E62936;
-  --color-primary-dark: #B31620;
-  --color-netflix-red: #D91E2A;
-  --color-netflix-black: #0E1014;
-  --color-netflix-dark: #090B0E;
-  --color-netflix-card: #15181E;
-  --color-netflix-card-hover: #1C2028;
-  --color-netflix-border: #252A34;
+  /* Surfaces */
+  --color-canvas: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F7F6F3;
+  --color-muted: #EFEDE8;
+
+  /* Lines */
+  --color-line: #EAE7E1;
+  --color-line-strong: #D6D2CA;
+
+  /* Text */
+  --color-ink: #1F1E1C;
+  --color-ink-soft: #3D3B37;
+  --color-ink-muted: #6B6862;
+  --color-ink-faint: #9A968E;
+
+  /* Brand: warm coral */
+  --color-brand: #E8513A;
+  --color-brand-hover: #D4432D;
+  --color-brand-dark: #B33822;
+  --color-brand-soft: #FDEEE9;
+
+  /* Kept for older class names */
+  --color-primary: #E8513A;
+  --color-primary-hover: #D4432D;
+  --color-primary-dark: #B33822;
   --color-secondary: #10B981;
-  --color-accent: #D91E2A;
+  --color-accent: #E8513A;
+
+  --shadow-card: 0 1px 2px rgba(31, 30, 28, 0.04), 0 4px 16px -4px rgba(31, 30, 28, 0.08);
+  --shadow-card-hover: 0 2px 4px rgba(31, 30, 28, 0.05), 0 16px 32px -12px rgba(31, 30, 28, 0.18);
+  --shadow-pill: 0 1px 2px rgba(31, 30, 28, 0.06), 0 6px 20px -6px rgba(31, 30, 28, 0.16);
 }
 
-/* Global Business-Class Obsidian Base with Inter & Manrope */
 @layer base {
   html, body {
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    background-color: #0E1014;
-    color: #F3F4F6;
-    color-scheme: dark;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.005em;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    font-style: normal;
     letter-spacing: -0.02em;
   }
 
-  /* Crisp financial & numeric alignment across pricing, invoices, and metrics */
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
 }
 
-/* Refined Architectural Scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #0E1014;
-}
-::-webkit-scrollbar-thumb {
-  background: #272B34;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4B5563;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D6D2CA; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #B9B4AA; }
 
-/* Scrollbar Hiding Utility */
-.no-scrollbar::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-.no-scrollbar {
-  -ms-overflow-style: none !important;
-  scrollbar-width: none !important;
-}
+.no-scrollbar::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.no-scrollbar { -ms-overflow-style: none !important; scrollbar-width: none !important; }
 
-/* Business-Class Executive Design System Utilities */
 @layer utilities {
-  /* Primary Executive Action Button (clean, crisp, no neon bloom) */
-  .btn-netflix,
-  .btn-executive {
-    background-color: #D91E2A;
+  /* Primary button */
+  .btn-executive,
+  .btn-red-glow {
+    background-color: var(--color-brand);
     color: #ffffff;
-    font-family: var(--font-sans);
     font-weight: 600;
+    border-radius: 0.75rem;
     transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
   }
-  
-  .btn-netflix:hover,
-  .btn-executive:hover {
-    background-color: #E62936;
-    box-shadow: 0 4px 14px rgba(217, 30, 42, 0.28);
+  .btn-executive:hover,
+  .btn-red-glow:hover {
+    background-color: var(--color-brand-hover);
+    box-shadow: 0 6px 16px -6px rgba(232, 81, 58, 0.5);
   }
+  .btn-executive:active,
+  .btn-red-glow:active { transform: scale(0.98); }
 
-  .btn-netflix:active,
-  .btn-executive:active {
-    transform: scale(0.985);
-  }
-
-  /* Secondary Executive Surface Button */
-  .btn-netflix-secondary,
+  /* Secondary button */
   .btn-executive-secondary {
-    background-color: rgba(28, 32, 40, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #F3F4F6;
-    font-family: var(--font-sans);
+    background-color: #ffffff;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
     font-weight: 500;
+    border-radius: 0.75rem;
     transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
   }
-
-  .btn-netflix-secondary:hover,
   .btn-executive-secondary:hover {
-    background-color: rgba(38, 43, 54, 0.95);
-    border-color: rgba(255, 255, 255, 0.22);
+    background-color: var(--color-subtle);
+    border-color: var(--color-ink-faint);
   }
+  .btn-executive-secondary:active { transform: scale(0.98); }
 
-  .btn-netflix-secondary:active,
-  .btn-executive-secondary:active {
-    transform: scale(0.985);
-  }
-
-  /* Crisp Executive Card Hover (border & subtle elevation, no cartoon zoom) */
-  .netflix-card,
+  /* Card hover */
   .executive-card {
-    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
   }
-
-  .netflix-card:hover,
   .executive-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
-    border-color: rgba(255, 255, 255, 0.18) !important;
+    box-shadow: var(--shadow-card-hover);
   }
 
-  /* Subtle elevation shadows (replaces neon glow blobs) */
-  .netflix-glow {
-    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
-  }
-
-  .netflix-glow-lg {
-    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
-  }
-
-  /* Clean Executive Section Eyebrow */
-  .netflix-subhead,
+  /* Small label above section titles */
   .executive-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #E63946;
+    letter-spacing: 0.06em;
+    color: var(--color-brand);
     text-transform: uppercase;
   }
 
@@ -163,63 +141,16 @@
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: #F9FAFB;
-    font-style: normal;
+    color: var(--color-ink);
   }
 
-  /* Active room card selection */
   .room-card-selected {
-    border-color: #D91E2A !important;
-    box-shadow: 0 0 0 1px rgba(217, 30, 42, 0.4), 0 8px 20px -6px rgba(217, 30, 42, 0.2);
-    background-color: rgba(217, 30, 42, 0.05);
-  }
-
-  /* Executive Primary Solid CTA */
-  .btn-red-glow {
-    background-color: #D91E2A;
-    color: #ffffff;
-    font-weight: 600;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: all 0.2s ease;
-  }
-  .btn-red-glow:hover {
-    background-color: #E62936;
-    box-shadow: 0 6px 18px rgba(217, 30, 42, 0.28);
-  }
-
-  /* Architectural index numbers for curated rankings */
-  .rank-number {
-    font-family: var(--font-display);
-    color: rgba(255, 255, 255, 0.12);
-    line-height: 0.9;
-    user-select: none;
-    transition: color 0.25s ease;
-  }
-  .card-group:hover .rank-number {
-    color: rgba(217, 30, 42, 0.55);
-  }
-
-  /* Gradient overlays */
-  .hero-gradient {
-    background: linear-gradient(80deg, rgba(14, 16, 20, 0.9) 0%, rgba(14, 16, 20, 0.5) 60%, rgba(14, 16, 20, 0.1) 100%),
-                linear-gradient(to top, #0E1014 0%, rgba(14, 16, 20, 0.25) 45%, rgba(14, 16, 20, 0.75) 100%);
+    border-color: var(--color-brand) !important;
+    box-shadow: 0 0 0 1px var(--color-brand), 0 8px 20px -8px rgba(232, 81, 58, 0.35);
+    background-color: var(--color-brand-soft);
   }
 
   .card-fade-bottom {
-    background: linear-gradient(180deg, transparent 35%, rgba(14, 16, 20, 0.96) 100%);
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
   }
-}
-
-/* Subtle ambient fade (removed exaggerated pulse) */
-@keyframes netflixPulse {
-  0%, 100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.animate-netflix-pulse {
-  animation: netflixPulse 6s infinite ease-in-out;
 }
