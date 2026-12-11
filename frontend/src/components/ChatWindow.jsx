@@ -68,16 +68,16 @@ const ChatWindow = ({ conversation }) => {
       </div>
 
       {/* Input Area */}
-      <form onSubmit={handleSend} className="p-4 bg-white border-t border-gray-100 flex gap-3">
+      <form onSubmit={handleSend} className="p-4 bg-surface border-t border-line flex gap-3">
         <input
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
           placeholder="Type your message..."
-          className="flex-1 bg-gray-50 px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary"
+          className="flex-1 bg-subtle px-4 py-3 rounded-full text-sm outline-none focus:ring-2 focus:ring-primary"
         />
         <button 
           disabled={sending}
-          className="bg-primary text-white p-3 rounded-xl hover:bg-blue-700 transition disabled:opacity-50"
+          className="bg-brand text-white p-3 rounded-full hover:bg-brand-hover transition disabled:opacity-50"
         >
           {sending ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
         </button>

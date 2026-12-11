@@ -286,33 +286,33 @@ const ChatHub = () => {
       {isChatOpen && (
         <div 
           onClick={() => setIsChatOpen(false)}
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-[290] transition-opacity duration-300"
+          className="fixed inset-0 bg-black/25 z-[290] transition-opacity duration-300"
           aria-hidden="true"
         />
       )}
 
       {/* Main Drawer Container */}
       <div 
-        className={`fixed inset-y-0 right-0 w-full sm:w-[470px] bg-[#15181E] text-white shadow-2xl z-[300] transform transition-transform duration-300 ease-out sm:rounded-l-[2.5rem] flex flex-col border-l border-white/[0.08] ${
+        className={`fixed inset-y-0 right-0 w-full sm:w-[440px] bg-surface text-ink shadow-2xl z-[300] transform transition-transform duration-300 ease-out sm:rounded-l-3xl flex flex-col overflow-hidden ${
           isChatOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* HEADER */}
-        <div className="p-5 sm:p-6 bg-[#15181E] text-white sm:rounded-tl-[2.5rem] flex justify-between items-center border-b border-white/[0.08] shadow-md">
+        <div className="px-5 sm:px-6 py-5 bg-surface text-ink flex justify-between items-center border-b border-line">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Concierge.</h2>
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-md shadow-emerald-500/50 animate-pulse" title="Connected"></span>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">Messages</h2>
+              <span className="w-2 h-2 rounded-full bg-emerald-500" title="Connected"></span>
             </div>
             
             {isAdmin ? (
               <div className="flex gap-2 mt-2.5">
                 <button 
                   onClick={() => { setView('inbox'); setSelectedChat(null); }} 
-                  className={`px-3 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                     view === 'inbox' 
-                      ? 'bg-primary text-white shadow-md' 
-                      : 'bg-[#252525] text-gray-400 hover:text-white'
+                      ? 'bg-ink text-white' 
+                      : 'bg-subtle text-ink-muted hover:text-ink'
                   }`}
                 >
                   <MessageSquare size={12} />
@@ -320,10 +320,10 @@ const ChatHub = () => {
                 </button>
                 <button 
                   onClick={() => { setView('directory'); setSelectedChat(null); loadDirectory(); }} 
-                  className={`px-3 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                     view === 'directory' 
-                      ? 'bg-primary text-white shadow-md' 
-                      : 'bg-[#252525] text-gray-400 hover:text-white'
+                      ? 'bg-ink text-white' 
+                      : 'bg-subtle text-ink-muted hover:text-ink'
                   }`}
                 >
                   <Users size={12} />
@@ -331,15 +331,15 @@ const ChatHub = () => {
                 </button>
               </div>
             ) : (
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
-                Official Real-Time Messaging & Support
+              <p className="text-sm text-ink-muted mt-0.5">
+                Chat with owners and Nestify support
               </p>
             )}
           </div>
 
           <button 
             onClick={() => setIsChatOpen(false)} 
-            className="p-2.5 bg-[#252525] rounded-xl text-gray-300 hover:text-white hover:bg-primary transition-all active:scale-95 cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-full text-ink hover:bg-subtle transition active:scale-95 cursor-pointer"
             aria-label="Close Chat"
           >
             <X size={18}/>
@@ -351,22 +351,22 @@ const ChatHub = () => {
           {fetching ? (
             <div className="flex-1 flex flex-col items-center justify-center opacity-50">
               <Loader2 className="animate-spin mb-3 text-primary" size={32} />
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400">Syncing Messages...</p>
+              <p className="text-sm text-ink-muted">Loading messages...</p>
             </div>
           ) : !selectedChat ? (
             view === 'inbox' ? (
               /* INBOX LIST */
               <div className="flex-1 flex flex-col overflow-hidden">
                 {/* Search Bar */}
-                <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#15181E]/70">
+                <div className="px-5 pt-4 pb-3">
                   <div className="relative">
-                    <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                    <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search messages or contacts..."
-                      className="w-full bg-[#1B1F27] pl-11 pr-4 py-2.5 rounded-xl text-xs font-semibold text-white outline-none border border-[#2d2d2d] focus:border-primary transition placeholder:text-gray-500"
+                      placeholder="Search messages or people"
+                      className="w-full bg-subtle pl-11 pr-4 py-3 rounded-full text-sm text-ink outline-none border border-transparent focus:border-line-strong focus:bg-surface transition placeholder:text-ink-faint"
                     />
                   </div>
                 </div>
@@ -377,28 +377,28 @@ const ChatHub = () => {
                     <button
                       onClick={handleConnectWithAdmin}
                       disabled={connectingAdmin}
-                      className="w-full bg-gradient-to-r from-red-950/60 to-[#1e1e1e] hover:from-primary hover:to-red-700 text-white border border-primary/40 hover:border-primary p-3.5 rounded-2xl flex items-center justify-between transition-all duration-300 shadow-lg group cursor-pointer"
+                      className="w-full bg-brand-soft hover:bg-[#FBE2DA] p-3.5 rounded-2xl flex items-center justify-between transition group cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary group-hover:bg-white group-hover:text-primary flex items-center justify-center transition">
+                        <div className="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center">
                           {connectingAdmin ? <Loader2 size={18} className="animate-spin" /> : <Headphones size={18} />}
                         </div>
                         <div className="text-left">
-                          <p className="text-xs font-semibold uppercase tracking-wide">Live Support Desk</p>
-                          <p className="text-[10px] text-gray-400 group-hover:text-white/80">Direct chat with Nestify Administrator</p>
+                          <p className="text-sm font-semibold text-ink">Nestify support</p>
+                          <p className="text-xs text-ink-muted">Usually replies in a few minutes</p>
                         </div>
                       </div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/40 px-2.5 py-1 rounded-lg border border-white/10 group-hover:bg-white group-hover:text-black">
-                        Start
+                      <span className="text-xs font-semibold bg-surface text-ink px-3 py-1.5 rounded-full shadow-sm">
+                        Chat
                       </span>
                     </button>
                   </div>
                 )}
 
                 {/* Conversations List */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-3 no-scrollbar">
-                  <p className="text-[10px] font-semibold uppercase text-gray-500 tracking-[0.25em] px-1">
-                    Active Conversations
+                <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 no-scrollbar">
+                  <p className="text-xs font-semibold text-ink-muted px-3 pb-1">
+                    Conversations
                   </p>
                   
                   {filteredChats.length > 0 ? (
@@ -416,8 +416,8 @@ const ChatHub = () => {
                         <Users size={24} />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-white">No active admin chats</p>
-                        <p className="text-[11px] text-gray-400 max-w-xs mx-auto mt-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-ink">No active admin chats</p>
+                        <p className="text-[11px] text-ink-muted max-w-xs mx-auto mt-1">
                           You have no ongoing conversations. Browse the platform directory to message any registered landlord or tenant directly.
                         </p>
                       </div>
@@ -429,10 +429,10 @@ const ChatHub = () => {
                       </button>
                     </div>
                   ) : (
-                    <div className="text-center py-16 px-4 space-y-2 opacity-50">
-                      <MessageSquare size={36} className="mx-auto text-gray-400"/>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-300">No active chats yet</p>
-                      <p className="text-[11px] text-gray-400 max-w-xs mx-auto">Reach out to property landlords on any PG listing, or click Live Support Desk above.</p>
+                    <div className="text-center py-16 px-4 space-y-2">
+                      <MessageSquare size={36} className="mx-auto text-ink-muted"/>
+                      <p className="text-sm font-semibold text-ink">No messages yet</p>
+                      <p className="text-sm text-ink-muted max-w-xs mx-auto">Message an owner from any listing, or chat with Nestify support above.</p>
                     </div>
                   )}
                 </div>
@@ -440,15 +440,15 @@ const ChatHub = () => {
             ) : (
               /* ADMIN DIRECTORY LIST */
               <div className="flex-1 flex flex-col overflow-hidden">
-                <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#15181E]/70">
+                <div className="px-5 pt-4 pb-3">
                   <div className="relative">
-                    <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                    <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search platform users..."
-                      className="w-full bg-[#1B1F27] pl-11 pr-4 py-2.5 rounded-xl text-xs font-semibold text-white outline-none border border-[#2d2d2d] focus:border-primary transition placeholder:text-gray-500"
+                      placeholder="Search people"
+                      className="w-full bg-subtle pl-11 pr-4 py-3 rounded-full text-sm text-ink outline-none border border-transparent focus:border-line-strong focus:bg-surface transition placeholder:text-ink-faint"
                     />
                   </div>
                 </div>
@@ -456,7 +456,7 @@ const ChatHub = () => {
                 <div className="flex-1 overflow-y-auto p-5 space-y-2.5 no-scrollbar">
                   <div className="flex items-center justify-between px-1">
                     <p className="text-[10px] font-semibold uppercase text-primary tracking-[0.25em]">Platform Directory</p>
-                    <span className="text-[10px] text-gray-400 font-bold">{filteredDirectory.length} Users</span>
+                    <span className="text-[10px] text-ink-muted font-bold">{filteredDirectory.length} Users</span>
                   </div>
 
                   {filteredDirectory.length > 0 ? (
@@ -464,25 +464,25 @@ const ChatHub = () => {
                       <div 
                         key={u._id} 
                         onClick={() => handleStartFromDirectory(u._id)}
-                        className="p-3.5 bg-[#1f1f1f] rounded-2xl flex items-center gap-3.5 hover:bg-[#252525] cursor-pointer border border-[#2c2c2c] hover:border-primary/50 transition-all shadow-sm group"
+                        className="p-3 rounded-2xl flex items-center gap-3.5 hover:bg-subtle cursor-pointer transition group"
                       >
-                        <div className="w-10 h-10 bg-[#2a2a2a] group-hover:bg-primary text-white rounded-xl flex items-center justify-center font-semibold transition-all">
+                        <div className="w-11 h-11 bg-brand-soft text-brand-dark rounded-full flex items-center justify-center font-semibold">
                           {u.firstName?.[0] || '?'}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <p className="font-semibold text-xs text-white truncate">{u.firstName} {u.lastName}</p>
+                            <p className="font-semibold text-xs text-ink truncate">{u.firstName} {u.lastName}</p>
                             {u.kycStatus === 'VERIFIED' && (
-                              <ShieldCheck size={12} className="text-emerald-400 shrink-0" title="KYC Verified" />
+                              <ShieldCheck size={12} className="text-emerald-600 shrink-0" title="KYC Verified" />
                             )}
                           </div>
-                          <p className="text-[11px] font-bold text-gray-400 truncate">{u.email}</p>
+                          <p className="text-[11px] font-bold text-ink-muted truncate">{u.email}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className={`text-[11px] font-semibold px-2 py-0.5 rounded uppercase border ${
                             u.role === 'OWNER' 
-                              ? 'bg-primary/20 text-primary border-primary/30' 
-                              : 'bg-[#2a2a2a] text-gray-300 border-[#383838]'
+                              ? 'bg-brand-soft text-brand-dark border-transparent' 
+                              : 'bg-subtle text-ink-soft border-line'
                           }`}>
                             {u.role}
                           </span>
@@ -494,9 +494,9 @@ const ChatHub = () => {
                     ))
                   ) : (
                     <div className="text-center py-16 px-4 space-y-2 opacity-60">
-                      <Users size={36} className="mx-auto text-gray-400" />
-                      <p className="text-xs font-semibold uppercase tracking-wider text-white">No Users Found</p>
-                      <p className="text-[11px] text-gray-400">No registered landlords or tenants match your search.</p>
+                      <Users size={36} className="mx-auto text-ink-muted" />
+                      <p className="text-xs font-semibold uppercase tracking-wider text-ink">No Users Found</p>
+                      <p className="text-[11px] text-ink-muted">No registered landlords or tenants match your search.</p>
                     </div>
                   )}
                 </div>
@@ -504,36 +504,36 @@ const ChatHub = () => {
             )
           ) : (
             /* ACTIVE CHAT VIEW */
-            <div className="flex-1 flex flex-col bg-[#15181E]">
+            <div className="flex-1 flex flex-col bg-surface min-h-0">
               {/* Active Chat Header */}
-              <div className="p-4 sm:p-5 bg-[#15181E] border-b border-white/[0.08] flex items-center justify-between shadow-sm">
+              <div className="px-4 sm:px-5 py-3.5 bg-surface border-b border-line flex items-center justify-between">
                 <button 
                   onClick={() => setSelectedChat(null)} 
-                  className="flex items-center gap-1.5 text-xs font-semibold uppercase text-gray-400 hover:text-white transition cursor-pointer"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-ink hover:bg-subtle px-3 py-2 -ml-3 rounded-full transition cursor-pointer"
                 >
                   <ArrowLeft size={16}/> Back
                 </button>
 
                 <div className="text-right">
-                  <p className="text-sm font-semibold text-white flex items-center justify-end gap-1.5">
+                  <p className="text-sm font-semibold text-ink flex items-center justify-end gap-1.5">
                     {otherUser?.firstName} {otherUser?.lastName}
                     {isOtherAdmin && <ShieldCheck size={14} className="text-primary" />}
                   </p>
                   <div className="flex items-center justify-end gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                      {isOtherAdmin ? 'Nestify Administrator' : otherUser?.role || 'Active'}
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <p className="text-xs text-ink-muted capitalize">
+                      {isOtherAdmin ? 'Nestify support' : (otherUser?.role || 'Online').toLowerCase()}
                     </p>
                   </div>
                 </div>
               </div>
               
               {/* Messages Container */}
-              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 no-scrollbar bg-[#101010]">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 no-scrollbar bg-subtle">
                 {messages.length === 0 ? (
-                  <div className="text-center py-20 opacity-40 space-y-2">
-                    <MessageSquare size={36} className="mx-auto text-gray-500" />
-                    <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Say hello to start the chat!</p>
+                  <div className="text-center py-20 space-y-2">
+                    <MessageSquare size={36} className="mx-auto text-ink-faint" />
+                    <p className="text-sm text-ink-muted">Say hello to start the chat</p>
                   </div>
                 ) : (
                   messages.map((m, i) => {
@@ -541,23 +541,23 @@ const ChatHub = () => {
                     
                     return (
                       <div key={m._id || i} className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}>
-                        <div className={`max-w-[85%] sm:max-w-xs p-3 rounded-2xl text-xs font-medium shadow relative ${
+                        <div className={`max-w-[85%] sm:max-w-xs px-3.5 py-2.5 text-sm relative ${
                           isMine 
-                            ? 'bg-[#E50914] text-white' 
-                            : 'bg-neutral-800/90 text-neutral-200 border border-neutral-700/60'
+                            ? 'bg-brand text-white rounded-2xl rounded-br-md' 
+                            : 'bg-surface text-ink rounded-2xl rounded-bl-md shadow-[var(--shadow-card)]'
                         }`}>
                           <p className="leading-relaxed break-words whitespace-pre-wrap">{m.text}</p>
                           
                           {/* Timestamp & Ticks */}
                           <div className={`flex items-center justify-end gap-1 mt-1 text-[11px] select-none ${
-                            isMine ? 'text-white/80' : 'text-neutral-400'
+                            isMine ? 'text-white/80' : 'text-ink-muted'
                           }`}>
                             <span>{formatMsgTime(m.createdAt)}</span>
 
                             {isMine && (
                               <span className="flex items-center ml-0.5">
                                 {m.status === 'READ' ? (
-                                  <CheckCheck size={13} className="text-sky-300 stroke-[2.5]" title="Read" />
+                                  <CheckCheck size={13} className="text-white stroke-[2.5]" title="Read" />
                                 ) : m.status === 'DELIVERED' ? (
                                   <CheckCheck size={13} className="text-white/80 stroke-[2]" title="Delivered" />
                                 ) : (
@@ -575,7 +575,7 @@ const ChatHub = () => {
               </div>
 
               {/* Message Input Bar (Screenshot 6) */}
-              <div className="p-3 border-t border-white/[0.08] bg-[#0E1014]">
+              <div className="p-3 border-t border-line bg-surface">
                 <form 
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -587,15 +587,15 @@ const ChatHub = () => {
                     <input 
                       value={text} 
                       onChange={e => setText(e.target.value)}
-                      className="w-full bg-[#0E1014] border border-[#E50914] text-xs text-white rounded-full px-4 py-2.5 outline-none focus:ring-1 focus:ring-[#E50914] placeholder:text-neutral-500"
-                      placeholder="Type your message..."
+                      className="w-full bg-subtle border border-transparent text-sm text-ink rounded-full px-4 py-3 outline-none focus:border-line-strong focus:bg-surface transition placeholder:text-ink-faint"
+                      placeholder="Write a message"
                       autoFocus
                     />
                   </div>
                   <button 
                     type="submit" 
                     disabled={!text.trim()}
-                    className="w-9 h-9 rounded-full bg-[#E50914] hover:bg-[#F40612] text-white flex items-center justify-center shadow transition flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-brand hover:bg-brand-hover text-white flex items-center justify-center transition flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                     aria-label="Send Message"
                   >
                     <Send size={15}/>
