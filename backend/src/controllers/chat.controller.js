@@ -2,6 +2,7 @@ import * as chatService from '../services/chat.service.js';
 import Conversation from '../models/conversation.model.js';
 import Message from '../models/message.model.js';
 import User from '../models/user.model.js';
+import mongoose from 'mongoose';
 
 export const startChat = async (req, res, next) => {
   try {
@@ -41,8 +42,18 @@ export const fetchMyChats = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
+// Returns the conversation only if the user is one of its participants.
+const findOwnConversation = async (conversationId, userId) => {
+  if (!mongoose.Types.ObjectId.isValid(conversationId)) return null;
+  return Conversation.findOne({ _id: conversationId, participants: userId });
+};
+
 export const fetchMessages = async (req, res, next) => {
   try {
+    const chat = await findOwnConversation(req.params.chatId, req.user._id);
+    if (!chat) {
+      return res.status(404).json({ success: false, message: "Conversation not found" });
+    }
     const messages = await Message.find({ conversation: req.params.chatId })
       .populate('sender', 'firstName lastName avatar role')
       .sort('createdAt');
@@ -52,7 +63,7 @@ export const fetchMessages = async (req, res, next) => {
 
 export const sendMessage = async (req, res, next) => {
   try {
-    const { conversationId, receiverId, text, propertyId, status } = req.body;
+    const { conversationId, receiverId, text, propertyId } = req.body;
     const senderId = req.user._id;
 
     if (!text || (!receiverId && !conversationId)) {
@@ -62,15 +73,16 @@ export const sendMessage = async (req, res, next) => {
     // 1. Get or Create the room
     let chat;
     if (conversationId) {
-      chat = await Conversation.findById(conversationId);
-    }
-    
-    if (!chat) {
+      chat = await findOwnConversation(conversationId, senderId);
+      if (!chat) {
+        return res.status(404).json({ success: false, message: "Conversation not found" });
+      }
+    } else {
       chat = await chatService.createOrAccessChat(senderId, receiverId, propertyId);
     }
 
-    // 2. Save message with status
-    const message = await chatService.saveNewMessage(senderId, chat._id, text, status || 'SENT');
+    // 2. Save message. Delivery/read status is set by the server, never by the sender.
+    const message = await chatService.saveNewMessage(senderId, chat._id, text, 'SENT');
     
     // 3. Return the message with the sender details populated
     const populatedMessage = await message.populate('sender', 'firstName lastName avatar role');
@@ -85,6 +97,10 @@ export const sendMessage = async (req, res, next) => {
 export const markAsRead = async (req, res, next) => {
   try {
     const { chatId } = req.params;
+    const chat = await findOwnConversation(chatId, req.user._id);
+    if (!chat) {
+      return res.status(404).json({ success: false, message: "Conversation not found" });
+    }
     await chatService.markMessagesAsRead(chatId, req.user._id);
     res.status(200).json({ success: true, message: "Marked as read" });
   } catch (error) { next(error); }

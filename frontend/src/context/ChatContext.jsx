@@ -55,7 +55,9 @@ export const ChatProvider = ({ children }) => {
 
       const newSocket = io(socketBaseUrl, {
         transports: ["websocket", "polling"],
-        reconnectionAttempts: 5
+        reconnectionAttempts: 5,
+        // The server authenticates every socket with the same JWT the REST API uses.
+        auth: (cb) => cb({ token: localStorage.getItem('token') })
       });
 
       setSocket(newSocket);

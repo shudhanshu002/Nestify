@@ -9,20 +9,12 @@ export const createOrAccessChat = async (senderId, receiverId, propertyId) => {
 
   // 1. Resolve Admin ID
   if (receiverId === "ADMIN_ROLE_ID" || receiverId === "ADMIN" || receiverId === "support") {
-    let admin = await User.findOne({ role: 'ADMIN' });
-    if (!admin) {
-      admin = await User.findOne({ email: 'support@nestify.com' });
-      if (!admin) {
-        admin = await User.create({
-          firstName: 'Nestify',
-          lastName: 'Official Support',
-          email: 'support@nestify.com',
-          password: 'Password@123',
-          role: 'ADMIN',
-          kycStatus: 'VERIFIED'
-        });
-      }
-    }
+    // Route support chats to an existing, active admin. Never auto-provision an
+    // admin account here: that used to create support@nestify.com with a
+    // hardcoded password that anyone could log in with.
+    const admin = await User.findOne({ role: 'ADMIN', adminSuspended: { $ne: true } })
+      .sort({ isSuperAdmin: -1, createdAt: 1 });
+    if (!admin) throw new Error("ADMIN_NOT_FOUND");
     targetId = admin._id;
   }
 
