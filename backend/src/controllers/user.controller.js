@@ -118,7 +118,7 @@ export const getMyWishlist = async (req, res, next) => {
 // @access  Private/Admin
 export const getKYCQueue = async (req, res, next) => {
   try {
-    const queue = await User.find({ kycStatus: 'PENDING' })
+    const queue = await User.find({ kycStatus: { $in: ['PENDING', 'SUBMITTED'] } })
       .select('firstName lastName email kycDocuments kycStatus createdAt')
       .sort('-createdAt');
 
@@ -148,6 +148,9 @@ export const verifyUser = async (req, res, next) => {
       }
     } else if (status === 'VERIFIED') {
       user.kycRejectionReason = '';
+      if (user.identityVerification?.docType) {
+        user.identityVerification.verifiedAt = new Date();
+      }
       if (!user.deal || user.deal.status === 'NOT_ELIGIBLE') {
         user.deal = {
           status: 'PENDING_SELECTION',
@@ -853,7 +856,20 @@ export const verifyIdentity = async (req, res, next) => {
     const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ success: false, message: 'User not found' });
 
+    if (user.kycStatus === 'VERIFIED') {
+      return res.status(400).json({ success: false, message: 'Your identity is already verified.' });
+    }
+
     const rawId = String(idNumber || '').replace(/[\s\-]/g, '');
+
+    // A consent tick alone proves nothing: require the ID document (or the
+    // Aadhaar offline QR payload) so an admin has something to review.
+    if (!req.file && !qrData) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload a photo or scan of your government ID document for review.'
+      });
+    }
     let maskedId = '';
 
     // Data Minimization: Mask sensitive government ID numbers
@@ -904,29 +920,21 @@ export const verifyIdentity = async (req, res, next) => {
       });
     }
 
-    user.kycStatus = 'VERIFIED';
+    // Submitted for manual admin review. Status becomes VERIFIED only when an
+    // admin approves it via PUT /users/admin/verify/:id (which also unlocks the
+    // owner commercial deal).
+    user.kycStatus = 'PENDING';
     user.kycRejectionReason = '';
     user.identityVerification = {
       docType: docType || 'AADHAAR',
       maskedId,
-      verifiedVia: qrData ? 'AADHAAR_OFFLINE_QR' : req.file ? 'DOCUMENT_UPLOAD' : 'GOV_ID_CONSENT',
+      verifiedVia: qrData ? 'AADHAAR_OFFLINE_QR' : 'DOCUMENT_UPLOAD',
       fullNameOnDoc: effectiveFullName,
       nameMatchScore,
       dobOnDoc: dob || '',
       dobMatched,
-      verifiedAt: new Date()
+      verifiedAt: null
     };
-
-    // If owner: unlock commercial deal selection
-    if (user.role === 'OWNER' && (!user.deal || user.deal.status === 'NOT_ELIGIBLE')) {
-      user.deal = {
-        status: 'PENDING_SELECTION',
-        dealType: 'COMMISSION_PERCENTAGE',
-        annualTokenAmount: 9999,
-        commissionRate: 6,
-        paymentStatus: 'NOT_APPLICABLE'
-      };
-    }
 
     await user.save();
     const userObj = user.toObject();
@@ -934,9 +942,9 @@ export const verifyIdentity = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: 'Government identity verified successfully!',
+      message: 'Identity documents submitted. An admin will review them shortly.',
       data: {
-        kycStatus: 'VERIFIED',
+        kycStatus: 'PENDING',
         identityVerification: user.identityVerification
       },
       user: userObj

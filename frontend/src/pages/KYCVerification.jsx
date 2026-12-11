@@ -234,7 +234,7 @@ const KYCVerification = () => {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
 
-      toast.success('Government identity verified successfully!');
+      toast.success(data?.message || 'Identity documents submitted for admin review.');
       if (setUser && data.user) setUser(data.user);
       await fetchSummary();
       setActiveTab('selfie');

@@ -5,7 +5,6 @@ import * as otpService from '../services/otp.service.js';
 import { sendVerificationEmail, sendPasswordResetEmail } from '../services/email.service.js';
 import { validatePassword } from '../utils/passwordValidator.js';
 import { OAuth2Client } from 'google-auth-library';
-import jwt from 'jsonwebtoken';
 import axios from 'axios';
 import Booking from '../models/booking.model.js';
 import Property from '../models/property.model.js';
@@ -357,54 +356,73 @@ export const verifyOTPAndLogin = async (req, res, next) => {
 
 // @desc    Real Google OAuth 2.0 Login & Registration
 // @route   POST /api/v1/auth/google
+/**
+ * Verifies a Google credential and returns the Google identity it belongs to.
+ * Throws (with statusCode) unless Google confirms the token was issued to OUR
+ * OAuth client (CLIENT_ID_GOOGLE) for a verified email address. Unsigned or
+ * foreign tokens are never accepted.
+ */
+export const verifyGoogleIdentity = async ({ accessToken, idToken }) => {
+  const clientId = (process.env.CLIENT_ID_GOOGLE || process.env.GOOGLE_CLIENT_ID || '').trim();
+  if (!clientId) {
+    const err = new Error('Google sign-in is not configured on this server.');
+    err.statusCode = 503;
+    throw err;
+  }
+
+  const fail = (msg = 'Google authentication failed: unable to verify credentials from Google servers.') => {
+    const err = new Error(msg);
+    err.statusCode = 401;
+    return err;
+  };
+
+  let profile;
+  if (accessToken) {
+    // Confirm the access token was issued to our client before trusting it.
+    const { data: info } = await axios.get('https://oauth2.googleapis.com/tokeninfo', {
+      params: { access_token: accessToken }
+    });
+    if (!info || (info.aud !== clientId && info.azp !== clientId)) {
+      throw fail('Google token was not issued for this application.');
+    }
+    const { data: googleUser } = await axios.get('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    if (!googleUser || googleUser.sub !== info.sub) throw fail();
+    profile = googleUser;
+  } else if (idToken) {
+    const ticket = await client.verifyIdToken({ idToken, audience: clientId });
+    profile = ticket.getPayload();
+  } else {
+    throw fail('Google credential is required.');
+  }
+
+  if (!profile?.sub || !profile?.email) throw fail();
+  if (profile.email_verified === false || profile.email_verified === 'false') {
+    throw fail('Your Google email address is not verified.');
+  }
+
+  return {
+    googleId: profile.sub,
+    email: profile.email.toLowerCase(),
+    given_name: profile.given_name || profile.name?.split(' ')[0] || 'Resident',
+    family_name: profile.family_name || profile.name?.split(' ').slice(1).join(' ') || '',
+    picture: profile.picture || ''
+  };
+};
+
 export const googleLogin = async (req, res, next) => {
   try {
     const { accessToken, idToken, credential, role } = req.body;
-    const token = idToken || credential;
 
-    let googleId = null;
-    let email = null;
-    let given_name = null;
-    let family_name = null;
-    let picture = null;
-
-    // 1. If OAuth2 access_token provided (from Google OAuth 2.0 popup)
-    if (accessToken) {
-      const { data: googleUser } = await axios.get('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { Authorization: `Bearer ${accessToken}` }
-      });
-      if (googleUser && googleUser.email) {
-        googleId = googleUser.sub;
-        email = googleUser.email.toLowerCase();
-        given_name = googleUser.given_name || googleUser.name?.split(' ')[0] || 'Resident';
-        family_name = googleUser.family_name || googleUser.name?.split(' ').slice(1).join(' ') || '';
-        picture = googleUser.picture || '';
-      }
-    } else if (token) {
-      // 2. If ID Token / Credential provided
-      const clientId = process.env.CLIENT_ID_GOOGLE || process.env.GOOGLE_CLIENT_ID;
-      if (clientId) {
-        const ticket = await client.verifyIdToken({
-          idToken: token,
-          audience: clientId,
-        });
-        const payload = ticket.getPayload();
-        googleId = payload.sub;
-        email = payload.email.toLowerCase();
-        given_name = payload.given_name || payload.name?.split(' ')[0] || 'Resident';
-        family_name = payload.family_name || payload.name?.split(' ').slice(1).join(' ') || '';
-        picture = payload.picture || '';
-      } else {
-        const decoded = jwt.decode(token);
-        if (decoded && decoded.email) {
-          googleId = decoded.sub;
-          email = decoded.email.toLowerCase();
-          given_name = decoded.given_name || decoded.name?.split(' ')[0] || 'Resident';
-          family_name = decoded.family_name || decoded.name?.split(' ').slice(1).join(' ') || '';
-          picture = decoded.picture || '';
-        }
-      }
+    let identity;
+    try {
+      identity = await verifyGoogleIdentity({ accessToken, idToken: idToken || credential });
+    } catch (verifyErr) {
+      res.status(verifyErr.statusCode || 401);
+      throw verifyErr;
     }
+    const { googleId, email, given_name, family_name, picture } = identity;
 
     if (!googleId || !email) {
       res.status(401);
@@ -461,7 +479,7 @@ export const googleLogin = async (req, res, next) => {
       user: userPayload,
     });
   } catch (error) {
-    res.status(401);
+    if (res.statusCode < 400) res.status(401);
     next(new Error(error.response?.data?.error_description || error.message || 'Google authentication failed'));
   }
 };
