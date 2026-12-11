@@ -41,6 +41,14 @@ const PORT = process.env.PORT || 5000;
 
 // 4. Start everything in proper order
 const startServer = async () => {
+  // Never run production with a missing, placeholder or short JWT secret:
+  // anyone who guesses it can sign tokens for any account, including admins.
+  const jwtSecret = process.env.JWT_SECRET || '';
+  if (process.env.NODE_ENV === 'production' && (jwtSecret.length < 32 || /^your/i.test(jwtSecret))) {
+    console.error('❌ JWT_SECRET is missing or too weak for production (need 32+ random characters).');
+    process.exit(1);
+  }
+
   try {
     await connectDB();
 

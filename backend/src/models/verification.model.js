@@ -22,6 +22,11 @@ const verificationSchema = new mongoose.Schema({
     type: String, 
     required: true 
   },
+  // Wrong guesses against this code; it is discarded after MAX_OTP_ATTEMPTS.
+  attempts: {
+    type: Number,
+    default: 0
+  },
   target: { 
     type: String, 
     required: true,

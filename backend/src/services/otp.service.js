@@ -42,27 +42,38 @@ export const sendOTP = async (userId, target, type) => {
  * @param {string} otp - 6-digit OTP
  * @param {string} type - verification type
  */
+export const MAX_OTP_ATTEMPTS = 5;
+
 export const verifyOTP = async (targetOrUserId, otp, type) => {
   if (!targetOrUserId || !otp) return false;
 
   const cleanTarget = targetOrUserId.toString().toLowerCase().trim();
   const cleanOtp = otp.toString().trim();
 
-  const query = {
-    type,
-    otp: cleanOtp
-  };
-
   const orConditions = [{ target: cleanTarget }];
   if (mongoose.Types.ObjectId.isValid(targetOrUserId) && targetOrUserId.toString().length === 24) {
     orConditions.push({ userId: targetOrUserId });
   }
 
-  query.$or = orConditions;
-
-  const record = await Verification.findOne(query);
-
+  // Look up the active code for this target first, then compare, so wrong
+  // guesses can be counted. After MAX_OTP_ATTEMPTS the code is thrown away
+  // and a new one must be requested (stops brute-forcing 6-digit codes).
+  const record = await Verification.findOne({ type, $or: orConditions }).sort({ createdAt: -1 });
   if (!record) return false;
+
+  const a = Buffer.from(String(record.otp));
+  const b = Buffer.from(cleanOtp);
+  const matches = a.length === b.length && crypto.timingSafeEqual(a, b);
+
+  if (!matches) {
+    const attempts = (record.attempts || 0) + 1;
+    if (attempts >= MAX_OTP_ATTEMPTS) {
+      await Verification.deleteOne({ _id: record._id });
+    } else {
+      await Verification.updateOne({ _id: record._id }, { $set: { attempts } });
+    }
+    return false;
+  }
 
   // Clean up after successful verification
   await Verification.deleteOne({ _id: record._id });

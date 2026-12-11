@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 // @desc    Create a Company Admin (Platform Admin Only)
 // @route   POST /api/v1/admin/onboard-company
 export const onboardCompanyAdmin = async (req, res, next) => {
@@ -10,7 +11,7 @@ export const onboardCompanyAdmin = async (req, res, next) => {
       lastName,
       email,
       role: 'COMPANY_ADMIN',
-      password: Math.random().toString(36).slice(-12), // Temporary random password
+      password: crypto.randomBytes(18).toString('base64url'), // Temporary random password
     });
 
     // 2. Create the Company Profile linked to them

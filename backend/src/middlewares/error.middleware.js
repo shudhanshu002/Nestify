@@ -47,7 +47,8 @@ export const errorHandler = (err, req, res, next) => {
   res.status(statusCode).json({
     success: false,
     message,
-    stack: isProduction ? null : err.stack,
+    // Stack traces only in local development, never in production or staging.
+    stack: process.env.NODE_ENV === 'development' ? err.stack : null,
   });
 };
 
