@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import crypto from 'crypto';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -21,6 +22,17 @@ const seedData = async () => {
     process.exit(1);
   }
 
+  // This script DELETES every user, property and room. Never let it run by
+  // accident: refuse in production and require an explicit --wipe flag.
+  if (process.env.NODE_ENV === 'production' || !process.argv.includes('--wipe')) {
+    console.error("❌ Refusing to run: the seeder wipes ALL users and listings. Run `npm run seed -- --wipe` on a local/dev database only.");
+    process.exit(1);
+  }
+
+  // Sample accounts get a random password nobody knows, so they can never be
+  // used to log in. There is no sample admin account.
+  const samplePassword = () => crypto.randomBytes(24).toString('base64url');
+
   try {
     console.log("🛠️  Connecting to Database...");
     await mongoose.connect(process.env.MONGODB_URI);
@@ -34,37 +46,30 @@ const seedData = async () => {
     console.log("🏗️  Building Pan-India Hospitality & Co-Living Ecosystem...");
 
     // 1. CREATE USERS
-    await User.create({
-      firstName: "Shudhanshu", lastName: "Singh",
-      email: "admin@pgfinder.com", password: "password123",
-      role: "ADMIN", isSuperAdmin: true, isEmailVerified: true,
-      isPhoneVerified: true, kycStatus: "VERIFIED"
-    });
-
     const individualOwner = await User.create({
       firstName: "Ananya", lastName: "Iyer",
-      email: "ananya@pgowner.com", password: "password123",
+      email: "ananya@pgowner.com", password: samplePassword(),
       role: "OWNER", kycStatus: "VERIFIED", isEmailVerified: true,
       isPhoneVerified: true, isOwnerOnboarded: true
     });
 
     const companyAdmin = await User.create({
       firstName: "Vikram", lastName: "Aditya",
-      email: "owner@royalhotels.com", password: "password123",
+      email: "owner@royalhotels.com", password: samplePassword(),
       role: "COMPANY_ADMIN", kycStatus: "VERIFIED", isEmailVerified: true,
       isPhoneVerified: true, isOwnerOnboarded: true
     });
 
     const rajeshManager = await User.create({
       firstName: "Rajesh", lastName: "Reddy",
-      email: "motel_owner@test.com", password: "password123",
+      email: "motel_owner@test.com", password: samplePassword(),
       role: "COMPANY_MANAGER", kycStatus: "VERIFIED", isEmailVerified: true,
       isPhoneVerified: true
     });
 
     await User.create({
       firstName: "Sudha", lastName: "Singh",
-      email: "sudha@test.com", password: "password123",
+      email: "sudha@test.com", password: samplePassword(),
       role: "TENANT", kycStatus: "VERIFIED", isEmailVerified: true,
       isPhoneVerified: true
     });
@@ -85,7 +90,9 @@ const seedData = async () => {
 
     for (let i = 0; i < CURATED_PROPERTIES.length; i++) {
       const item = CURATED_PROPERTIES[i];
-      const { rooms: roomSpecs, ...propFields } = item;
+      // The curated dataset lists monthly rents; prices are stored per night.
+      const { rooms: monthlyRoomSpecs, ...propFields } = item;
+      const roomSpecs = monthlyRoomSpecs.map(r => ({ ...r, basePrice: Math.round(r.basePrice / 30) }));
       const lowestPrice = Math.min(...roomSpecs.map(r => r.basePrice));
       const isCorporate = ['Hotel', 'Motel', 'Guest House'].includes(item.category) || i % 2 === 0;
 
