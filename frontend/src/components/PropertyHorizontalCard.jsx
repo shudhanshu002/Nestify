@@ -50,13 +50,13 @@ const PropertyHorizontalCard = ({ property }) => {
   };
 
   const getTierBadge = () => {
-    if (property.tier === 'LUXURY') return { label: 'Premier Luxury', bg: 'bg-gradient-to-r from-amber-600 to-rose-600', icon: '💎' };
-    if (property.tier === 'BUDGET') return { label: 'Student Budget', bg: 'bg-blue-600', icon: '🎓' };
-    if (property.tier === 'STANDARD') return { label: 'Standard PG', bg: 'bg-[#2a2a2a]', icon: '🏠' };
-    if (property.tier === 'FLAGSHIP') return { label: 'Nestify Flagship', bg: 'bg-primary', icon: '⭐' };
+    if (property.tier === 'LUXURY') return { label: 'Premium', bg: '', icon: '💎' };
+    if (property.tier === 'BUDGET') return { label: 'Student budget', bg: '', icon: '🎓' };
+    if (property.tier === 'STANDARD') return { label: 'Standard PG', bg: '', icon: '🏠' };
+    if (property.tier === 'FLAGSHIP') return { label: 'Nestify flagship', bg: '', icon: '⭐' };
     return property.basePrice > 12000 
-      ? { label: 'Premier Luxury', bg: 'bg-gradient-to-r from-amber-600 to-rose-600', icon: '💎' }
-      : { label: 'Nestify Flagship', bg: 'bg-primary', icon: '⭐' };
+      ? { label: 'Premium', bg: '', icon: '💎' }
+      : { label: 'Nestify flagship', bg: '', icon: '⭐' };
   };
   const tierBadge = getTierBadge();
 
@@ -75,10 +75,10 @@ const PropertyHorizontalCard = ({ property }) => {
   return (
     <div 
       onClick={() => navigate(`/property/${property._id}`)}
-      className="group bg-[#15181E] rounded-2xl p-4 sm:p-5 border border-white/[0.08] text-gray-100 flex flex-col md:flex-row gap-6 executive-card hover:border-white/20 cursor-pointer relative shadow-lg"
+      className="group bg-surface rounded-3xl p-3 sm:p-4 border border-line text-ink flex flex-col md:flex-row gap-6 hover:shadow-[var(--shadow-card-hover)] transition-shadow cursor-pointer relative"
     >
       {/* 1. IMAGE GALLERY CONTAINER */}
-      <div className="relative w-full md:w-80 h-64 md:h-68 shrink-0 overflow-hidden rounded-xl bg-[#0E1014]">
+      <div className="relative w-full md:w-80 h-64 md:h-68 shrink-0 overflow-hidden rounded-2xl bg-muted">
         <img 
           src={images[activeImageIndex]?.url} 
           alt={property.title}
@@ -87,13 +87,13 @@ const PropertyHorizontalCard = ({ property }) => {
 
         {/* Collection / Flagship Badge */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-          <span className={`${tierBadge.bg} text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md shadow-sm flex items-center gap-1`}>
+          <span className="bg-surface/95 text-ink text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
             <span>{tierBadge.icon}</span>
             <span>{tierBadge.label}</span>
           </span>
           {property.verificationStatus === 'VERIFIED' && (
-            <span className="bg-black/80 backdrop-blur-md text-emerald-400 text-[10px] font-medium px-2.5 py-0.5 rounded-md flex items-center gap-1 border border-emerald-500/30">
-              <ShieldCheck size={11} /> Verified Stay
+            <span className="bg-surface/95 shadow-sm text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+              <ShieldCheck size={11} /> Verified
             </span>
           )}
         </div>
@@ -108,8 +108,8 @@ const PropertyHorizontalCard = ({ property }) => {
             }
             await toggleWishlist(property._id);
           }}
-          className={`absolute top-3 right-3 p-2 rounded-lg backdrop-blur-md transition-all shadow-sm z-10 cursor-pointer border ${
-            isLiked ? 'bg-[#D91E2A] border-[#D91E2A] text-white' : 'bg-black/60 border-white/15 text-white hover:bg-white hover:text-[#D91E2A]'
+          className={`absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-surface/95 shadow-sm z-10 cursor-pointer ${
+            isLiked ? 'text-brand' : 'text-ink'
           }`}
           title={isLiked ? "Remove from Saved Stays" : "Save to Wishlist"}
         >
@@ -121,22 +121,22 @@ const PropertyHorizontalCard = ({ property }) => {
           <>
             <button 
               onClick={handlePrevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface/95 shadow-sm hover:bg-surface text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
             >
               <ChevronLeft size={16} />
             </button>
             <button 
               onClick={handleNextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface/95 shadow-sm hover:bg-surface text-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10"
             >
               <ChevronRight size={16} />
             </button>
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-10 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-10 bg-surface/95 shadow-sm px-2 py-1 rounded-full">
               {images.map((_, i) => (
                 <span 
                   key={i} 
                   className={`w-1.5 h-1.5 rounded-full transition-all ${
-                    activeImageIndex === i ? 'bg-primary w-3' : 'bg-white/50'
+                    activeImageIndex === i ? 'bg-ink w-3' : 'bg-ink/30'
                   }`}
                 />
               ))}
@@ -151,26 +151,26 @@ const PropertyHorizontalCard = ({ property }) => {
           {/* Header & Rating */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div>
-              <h3 className="text-xl font-semibold text-white tracking-tight group-hover:text-[#E63946] transition line-clamp-1">
+              <h3 className="text-xl font-semibold text-ink tracking-tight line-clamp-1">
                 {property.title}
               </h3>
-              <p className="text-xs font-medium text-gray-400 flex items-center gap-1 mt-1">
-                <MapPin size={13} className="text-[#D91E2A] shrink-0" /> 
+              <p className="text-xs font-medium text-ink-muted flex items-center gap-1 mt-1">
+                <MapPin size={13} className="shrink-0" /> 
                 <span className="truncate">{property.location?.address ? `${property.location.address}, ` : ''}{property.location?.city}</span>
               </p>
             </div>
 
             {/* Rating Badge */}
-            <div className="flex items-center gap-2 self-start sm:self-auto bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-800/40">
-              <span className="bg-emerald-600 text-white text-xs font-semibold px-2 py-0.5 rounded-md flex items-center gap-1 tabular-nums">
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <span className="bg-ink text-white text-xs font-semibold px-2 py-1 rounded-lg flex items-center gap-1 tabular-nums">
                 <Star size={11} className="fill-white" />
                 {rating.toFixed(1)}
               </span>
               <div className="text-left">
-                <span className="text-[11px] font-semibold text-emerald-400 block">
+                <span className="text-xs font-semibold text-ink block">
                   {getRatingSentiment(rating)}
                 </span>
-                <span className="text-[10px] text-gray-400">120+ reviews</span>
+                <span className="text-[10px] text-ink-muted">120+ reviews</span>
               </div>
             </div>
           </div>
@@ -183,7 +183,7 @@ const PropertyHorizontalCard = ({ property }) => {
             ).slice(0, 5).map((amenity, idx) => (
               <span 
                 key={idx} 
-                className="inline-flex items-center gap-1 text-xs font-medium bg-[#1B1F27] text-gray-300 px-2.5 py-1 rounded-lg border border-white/[0.06]"
+                className="inline-flex items-center gap-1 text-xs font-medium bg-subtle text-ink-soft px-3 py-1 rounded-full"
               >
                 <span>{AMENITY_ICONS[amenity] || '•'}</span>
                 <span>{amenity}</span>
@@ -193,14 +193,14 @@ const PropertyHorizontalCard = ({ property }) => {
 
           {/* Room Configurations Preview */}
           {property.rooms && property.rooms.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-white/[0.06]">
-              <span className="text-[11px] font-medium uppercase text-gray-400 tracking-wider flex items-center gap-1">
-                <Bed size={12} className="text-[#D91E2A]" /> Units:
+            <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-line">
+              <span className="text-[11px] font-medium uppercase text-ink-muted tracking-wider flex items-center gap-1">
+                <Bed size={12} className="text-brand" /> Units:
               </span>
               {property.rooms.slice(0, 3).map((r, i) => (
                 <span 
                   key={i} 
-                  className="text-xs font-medium bg-[#1B1F27] text-gray-300 px-2.5 py-0.5 rounded-md border border-white/[0.06] tabular-nums"
+                  className="text-xs font-medium bg-subtle text-ink-soft px-3 py-1 rounded-full tabular-nums"
                 >
                   {r.roomType} • ₹{r.basePrice?.toLocaleString()}
                 </span>
@@ -210,25 +210,25 @@ const PropertyHorizontalCard = ({ property }) => {
         </div>
 
         {/* Pricing & Booking CTA Strip */}
-        <div className="flex items-end justify-between mt-6 pt-4 border-t border-white/[0.06]">
+        <div className="flex items-end justify-between mt-6 pt-4 border-t border-line">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-medium text-gray-400">
+              <span className="text-xs font-medium text-ink-muted">
                 {hasMultipleRooms ? "Starts from" : "Monthly Rent"}
               </span>
-              <span className="text-xs text-gray-500 line-through tabular-nums">₹{originalPrice.toLocaleString()}</span>
-              <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md tabular-nums">
+              <span className="text-xs text-ink-faint line-through tabular-nums">₹{originalPrice.toLocaleString()}</span>
+              <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full tabular-nums">
                 {discountPercent}% off
               </span>
             </div>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-2xl sm:text-3xl font-bold text-white tabular-nums tracking-tight">
+              <span className="text-2xl sm:text-3xl font-bold text-ink tabular-nums tracking-tight">
                 ₹{basePrice.toLocaleString()}
               </span>
-              <span className="text-xs text-gray-400 font-medium">/ night</span>
+              <span className="text-xs text-ink-muted font-medium">/ night</span>
             </div>
-            <p className="text-[11px] font-medium text-emerald-400 flex items-center gap-1 mt-0.5">
-              <Check size={12} strokeWidth={2.5} /> Zero Deposit Options • Free Cancellation
+            <p className="text-[11px] font-medium text-emerald-600 flex items-center gap-1 mt-0.5">
+              <Check size={12} strokeWidth={2.5} /> Zero deposit options and free cancellation
             </p>
           </div>
 
@@ -237,7 +237,7 @@ const PropertyHorizontalCard = ({ property }) => {
               to={`/property/${property._id}`}
               className="btn-executive px-5 py-2.5 rounded-xl font-semibold text-xs shadow-sm transition flex items-center gap-1.5"
             >
-              Inspect & Reserve <ArrowRight size={14} />
+              View and book <ArrowRight size={14} />
             </Link>
           </div>
         </div>

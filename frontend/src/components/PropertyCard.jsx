@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Heart, MapPin, Star, ShieldCheck, ArrowRight, Eye } from 'lucide-react';
+import { Heart, MapPin, Star, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
@@ -28,9 +28,6 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
   // Calculate available beds across rooms if configured
   const totalBedsLeft = (property.rooms || []).reduce((acc, r) => acc + (r.availableUnitsForDates || r.availableUnits || 1), 0) || 3;
 
-  // Match score calculation
-  const matchScore = Math.min(99, Math.max(90, Math.round(rating * 20)));
-
   const handleHeartClick = async (e) => {
     e.stopPropagation();
     if (!user) {
@@ -48,86 +45,68 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
     : '100% Inverter Backup • Noise: Low';
 
   return (
-    <div 
-      onClick={() => navigate(`/property/${property._id}`)} 
-      className="executive-card cursor-pointer group bg-[#15181E] rounded-xl overflow-hidden border border-white/[0.08] text-gray-100 flex flex-col justify-between shadow-lg transition duration-200"
+    <div
+      onClick={() => navigate(`/property/${property._id}`)}
+      className="cursor-pointer group text-ink flex flex-col"
     >
-      <div>
-        {/* 1. IMAGE & BADGES */}
-        <div className="relative h-48 w-full overflow-hidden bg-[#1B1F27]">
-          <img 
-            src={images[0]?.url} 
-            alt={property.title}
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014]/90 via-transparent to-black/30 pointer-events-none"></div>
+      {/* Photo */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted">
+        <img
+          src={images[0].url}
+          alt={property.title}
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+        />
 
-          {/* Top Badges */}
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span className="bg-[#D91E2A] text-white text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md shadow-sm">
-              {property.verificationStatus === 'VERIFIED' ? 'Verified' : `${matchScore}% Rated`}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+          {property.verificationStatus === 'VERIFIED' && (
+            <span className="bg-surface/95 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+              <ShieldCheck size={12} /> Verified
             </span>
-            <span className="bg-black/75 backdrop-blur-md text-gray-200 text-[10px] font-medium px-2 py-0.5 rounded-md border border-white/15 uppercase tracking-wide">
-              {property.tier || 'Flagship'}
-            </span>
-          </div>
-
-          {/* Wishlist Heart */}
-          <button 
-            onClick={handleHeartClick}
-            className={`absolute top-3 right-3 w-8 h-8 rounded-lg backdrop-blur-md transition flex items-center justify-center z-10 cursor-pointer border ${
-              isLiked ? 'bg-[#D91E2A] border-[#D91E2A] text-white' : 'bg-black/60 border-white/15 text-white hover:bg-[#D91E2A] hover:border-[#D91E2A]'
-            }`}
-            title={isLiked ? "Remove from Saved Stays" : "Save to Wishlist"}
-          >
-            <Heart size={14} className={isLiked ? 'fill-white text-white' : ''} />
-          </button>
-
-          {/* Bottom Overlay: Rating and Beds left */}
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs z-10">
-            <span className="text-amber-400 font-semibold flex items-center gap-1 bg-black/75 px-2 py-0.5 rounded-md backdrop-blur-md tabular-nums">
-              <Star size={11} fill="currentColor" /> {rating.toFixed(1)} ({reviewCount})
-            </span>
-            <span className="bg-emerald-950/85 text-emerald-300 text-[11px] font-medium px-2 py-0.5 rounded-md border border-emerald-500/30 tabular-nums">
-              {totalBedsLeft} beds left
-            </span>
-          </div>
+          )}
+          <span className="bg-surface/95 text-ink text-xs font-medium px-2.5 py-1 rounded-full shadow-sm capitalize">
+            {(property.tier || 'Featured').toLowerCase()}
+          </span>
         </div>
 
-        {/* 2. BODY CONTENT */}
-        <div className="p-4 space-y-2.5">
-          <div>
-            <h3 className="text-base font-semibold text-white group-hover:text-[#E63946] transition line-clamp-1">
-              {property.title}
-            </h3>
-            <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 line-clamp-1 font-normal">
-              <MapPin size={13} className="text-[#D91E2A] shrink-0" />
-              <span>{property.location?.address || ''} {property.location?.city || 'City'}, {property.location?.state || ''}</span>
-            </p>
-          </div>
+        <button
+          onClick={handleHeartClick}
+          className="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center z-10 cursor-pointer bg-surface/95 shadow-sm hover:scale-105 transition"
+          title={isLiked ? "Remove from saved" : "Save"}
+        >
+          <Heart size={16} className={isLiked ? 'fill-brand text-brand' : 'text-ink'} />
+        </button>
 
-          {/* Audit tag banner */}
-          <div className="bg-[#1B1F27] border border-white/[0.06] rounded-lg px-2.5 py-2 text-[11px] text-gray-300 font-medium">
-            <span>{auditTag}</span>
-          </div>
-        </div>
+        {totalBedsLeft <= 3 && (
+          <span className="absolute bottom-3 left-3 bg-surface/95 text-ink text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm tabular-nums z-10">
+            Only {totalBedsLeft} {totalBedsLeft === 1 ? 'bed' : 'beds'} left
+          </span>
+        )}
       </div>
 
-      {/* 3. PRICING & ACTIONS */}
-      <div className="p-4 pt-3 border-t border-white/[0.06] flex items-center justify-between mt-1">
-        <div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-[10px] uppercase font-medium text-gray-400 tracking-wide">Rent</span>
-            <span className="text-xs text-gray-500 line-through tabular-nums">₹{originalPrice.toLocaleString()}</span>
-            <span className="text-[10px] text-emerald-400 font-semibold tabular-nums">{discountPercent}% off</span>
-          </div>
-          <p className="text-lg font-bold text-white tabular-nums">
-            ₹{basePrice.toLocaleString()} 
-            <span className="text-xs text-gray-400 font-normal">/night</span>
-          </p>
+      {/* Details */}
+      <div className="pt-3 space-y-1">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-[15px] font-semibold text-ink line-clamp-1">
+            {property.title}
+          </h3>
+          <span className="text-sm text-ink flex items-center gap-1 shrink-0 tabular-nums">
+            <Star size={13} className="fill-current" /> {rating.toFixed(1)}
+            <span className="text-ink-muted">({reviewCount})</span>
+          </span>
         </div>
+        <p className="text-sm text-ink-muted flex items-center gap-1 line-clamp-1">
+          <MapPin size={13} className="shrink-0" />
+          <span className="truncate">{property.location?.city || 'City'}{property.location?.state ? `, ${property.location.state}` : ''}</span>
+        </p>
+        <p className="text-sm text-ink-muted line-clamp-1">{auditTag}</p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between pt-1.5">
+          <p className="text-sm text-ink tabular-nums">
+            <span className="text-ink-faint line-through mr-1.5">₹{originalPrice.toLocaleString()}</span>
+            <span className="font-semibold text-base">₹{basePrice.toLocaleString()}</span>
+            <span className="text-ink-muted"> night</span>
+            <span className="ml-2 text-xs font-semibold text-emerald-700">{discountPercent}% off</span>
+          </p>
           {onPeek && (
             <button
               type="button"
@@ -135,18 +114,11 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
                 e.stopPropagation();
                 onPeek(property);
               }}
-              className="bg-[#1B1F27] hover:bg-[#232833] text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-white/[0.08] transition cursor-pointer"
+              className="text-xs font-semibold text-ink underline underline-offset-4 hover:text-brand cursor-pointer"
             >
-              Preview
+              Quick look
             </button>
           )}
-          <button 
-            type="button"
-            className="btn-executive text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1"
-          >
-            <span>Inspect</span>
-            <ArrowRight size={12} />
-          </button>
         </div>
       </div>
     </div>

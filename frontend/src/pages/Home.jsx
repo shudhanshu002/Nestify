@@ -186,168 +186,183 @@ const TenantDiscoveryHome = ({ user }) => {
     const spotlightPrice = (spotlightProperty?.rooms || []).map(r => r.basePrice).filter(p => typeof p === 'number' && p > 0)[0] || spotlightProperty?.basePrice || 8500;
 
     return (
-        <div className="space-y-24 text-white">
+        <div className="space-y-16 sm:space-y-20 text-ink pb-8">
             
-            {/* 1. CINEMATIC CITY VIDEO HERO SECTION */}
-            <section className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/[0.08] min-h-[480px] sm:min-h-[520px] flex items-center justify-center p-6 sm:p-12 md:p-16">
-                
-                {/* Background Video of Changing Cities */}
-                <video
-                    key={CITY_VIDEOS[currentVideoIdx].url}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="absolute inset-0 w-full h-full object-cover scale-105 transition-all duration-1000"
-                >
-                    <source src={CITY_VIDEOS[currentVideoIdx].url} type="video/mp4" />
-                </video>
-
-                {/* Crisp Executive Scrim Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014] via-[#0E1014]/75 to-[#0E1014]/50 pointer-events-none"></div>
-                <div className="absolute inset-0 bg-black/45 pointer-events-none"></div>
-
-                <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-                    
-                    {/* Refined Eyebrow Badge */}
-                    <div className="inline-flex items-center gap-2 bg-black/55 backdrop-blur-md px-3.5 py-1.5 rounded-lg text-xs font-medium text-gray-200 border border-white/15 shadow-sm">
-                        <ShieldCheck size={14} className="text-[#D91E2A]" />
-                        Curated Co-Living & Executive Student Housing
-                    </div>
-
-                    {/* Crisp Upright Headline */}
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-                        Find your next verified residence<span className="text-[#D91E2A]">.</span>
-                    </h1>
-
-                    {/* Clean Subtitle */}
-                    <p className="text-gray-300 text-sm sm:text-base font-normal max-w-xl mx-auto leading-relaxed">
-                        Physically audited rooms, zero brokerage fees, and direct owner agreements across India's major hubs.
-                    </p>
-
-                    {/* Executive Search Console */}
-                    <form onSubmit={handleSearch} className="bg-[#15181E]/95 backdrop-blur-xl p-2.5 sm:p-3 rounded-2xl shadow-2xl flex flex-col md:flex-row items-center gap-2 max-w-3xl mx-auto border border-white/[0.12] hover:border-white/20 transition">
-                        
-                        {/* Search Input */}
-                        <div className="flex-grow flex items-center gap-3 px-3.5 py-1.5 w-full">
-                            <Search className="text-gray-400 shrink-0" size={18} />
-                            <input
-                                type="text"
-                                placeholder="Search city, sector, college, or landmark..."
-                                className="w-full py-2 outline-none font-medium text-white text-sm placeholder-gray-400 bg-transparent"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                            />
+            {/* 1. HERO: headline, pill search bar, and a rounded city video card */}
+            <section className="container mx-auto px-4 pt-6 sm:pt-10">
+                <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+                    <div className="space-y-7">
+                        <div className="inline-flex items-center gap-2 bg-brand-soft text-brand-dark px-3 py-1.5 rounded-full text-xs font-semibold">
+                            <ShieldCheck size={14} />
+                            Every listing visited and verified
                         </div>
 
-                        {/* Resident Gender Pill Selector */}
-                        <div className="flex bg-[#0E1014] p-1 rounded-xl w-full md:w-auto shrink-0 justify-center border border-white/[0.08]">
-                            {[
-                              { id: 'ALL', label: 'All' },
-                              { id: 'MALE', label: 'Boys' },
-                              { id: 'FEMALE', label: 'Girls' }
-                            ].map(g => (
-                              <button
-                                type="button"
-                                key={g.id}
-                                onClick={() => setResidentType(g.id)}
-                                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
-                                  residentType === g.id 
-                                    ? 'bg-[#D91E2A] text-white shadow-sm' 
-                                    : 'text-gray-400 hover:text-white'
-                                }`}
-                              >
-                                {g.label}
-                              </button>
+                        <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-ink leading-[1.05]">
+                            Find a room that<br className="hidden sm:block" /> feels like <span className="text-brand">home</span>.
+                        </h1>
+
+                        <p className="text-ink-muted text-base sm:text-lg max-w-lg leading-relaxed">
+                            Verified PGs, hostels and co-living spaces across India. No brokerage, and you deal with the owner directly.
+                        </p>
+
+                        {/* Pill search bar */}
+                        <form onSubmit={handleSearch} className="bg-surface rounded-3xl md:rounded-full border border-line shadow-[var(--shadow-pill)] p-2 flex flex-col md:flex-row md:items-center gap-1 max-w-2xl">
+                            <label className="flex-grow flex flex-col px-5 py-2 rounded-full hover:bg-subtle transition cursor-text">
+                                <span className="text-[11px] font-bold text-ink uppercase tracking-wide">Where</span>
+                                <input
+                                    type="text"
+                                    placeholder="City, area or college"
+                                    className="w-full outline-none text-sm text-ink placeholder-ink-faint bg-transparent"
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </label>
+
+                            <span className="hidden md:block w-px h-8 bg-line" />
+
+                            <div className="flex flex-col px-5 py-2 rounded-full hover:bg-subtle transition">
+                                <span className="text-[11px] font-bold text-ink uppercase tracking-wide">For</span>
+                                <div className="flex gap-1 mt-0.5">
+                                    {[
+                                      { id: 'ALL', label: 'Anyone' },
+                                      { id: 'MALE', label: 'Boys' },
+                                      { id: 'FEMALE', label: 'Girls' }
+                                    ].map(g => (
+                                      <button
+                                        type="button"
+                                        key={g.id}
+                                        onClick={() => setResidentType(g.id)}
+                                        className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                                          residentType === g.id
+                                            ? 'bg-ink text-white'
+                                            : 'text-ink-muted hover:text-ink'
+                                        }`}
+                                      >
+                                        {g.label}
+                                      </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <span className="hidden md:block w-px h-8 bg-line" />
+
+                            <label className="hidden sm:flex flex-col px-5 py-2 rounded-full hover:bg-subtle transition cursor-pointer">
+                                <span className="text-[11px] font-bold text-ink uppercase tracking-wide">Budget</span>
+                                <select
+                                  value={budgetFilter}
+                                  onChange={(e) => setBudgetFilter(e.target.value)}
+                                  className="bg-transparent text-sm text-ink-muted outline-none cursor-pointer -ml-1"
+                                >
+                                  <option value="ALL">Any budget</option>
+                                  <option value="BUDGET">Under ₹8,500</option>
+                                  <option value="LUXURY">₹12k and up</option>
+                                </select>
+                            </label>
+
+                            <button
+                                type="submit"
+                                aria-label="Search"
+                                className="btn-executive rounded-full h-12 md:w-12 px-5 md:px-0 shrink-0 cursor-pointer"
+                            >
+                                <Search size={18} /><span className="md:hidden text-sm">Search</span>
+                            </button>
+                        </form>
+
+                        {/* Popular cities */}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm text-ink-muted mr-1">Popular:</span>
+                            {['Bengaluru', 'Gurugram', 'Noida', 'Pune', 'Hyderabad', 'Mumbai', 'Kota'].map(c => (
+                                <button
+                                    key={c}
+                                    onClick={() => handleQuickCity(c)}
+                                    className="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink-soft text-sm hover:border-ink hover:text-ink transition cursor-pointer"
+                                >
+                                    {c}
+                                </button>
                             ))}
                         </div>
 
-                        {/* Budget Filter Quick Dropdown */}
-                        <div className="hidden sm:flex items-center bg-[#0E1014] px-3 py-2 rounded-xl border border-white/[0.08] shrink-0">
-                            <select 
-                              value={budgetFilter}
-                              onChange={(e) => setBudgetFilter(e.target.value)}
-                              className="bg-transparent text-xs font-medium text-gray-200 outline-none cursor-pointer"
+                        <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-sm text-ink-muted">
+                            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-emerald-600" /> Zero brokerage</span>
+                            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-emerald-600" /> Verified owners</span>
+                            <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-emerald-600" /> Secure online payment</span>
+                        </div>
+                    </div>
+
+                    {/* City video card */}
+                    <div className="relative">
+                        <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] rounded-[2rem] overflow-hidden bg-muted shadow-[var(--shadow-card-hover)]">
+                            <video
+                                key={CITY_VIDEOS[currentVideoIdx].url}
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                poster={spotlightImage}
+                                className="absolute inset-0 w-full h-full object-cover"
                             >
-                              <option value="ALL" className="bg-[#15181E] text-white">Any Budget</option>
-                              <option value="BUDGET" className="bg-[#15181E] text-white">Under ₹8,500</option>
-                              <option value="LUXURY" className="bg-[#15181E] text-white">Executive ₹12k+</option>
-                            </select>
+                                <source src={CITY_VIDEOS[currentVideoIdx].url} type="video/mp4" />
+                            </video>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+
+                            <div className="absolute left-5 right-5 bottom-5 flex items-end justify-between gap-3">
+                                <div className="text-white">
+                                    <p className="text-xl font-bold font-display">{CITY_VIDEOS[currentVideoIdx].city}</p>
+                                    <p className="text-sm text-white/80">{CITY_VIDEOS[currentVideoIdx].tag}</p>
+                                </div>
+                                <div className="flex items-center gap-1.5 bg-white/90 backdrop-blur px-2.5 py-2 rounded-full">
+                                    {CITY_VIDEOS.map((v, i) => (
+                                        <button
+                                            key={v.city}
+                                            onClick={() => setCurrentVideoIdx(i)}
+                                            className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                                currentVideoIdx === i ? 'w-5 bg-brand' : 'w-1.5 bg-ink/25 hover:bg-ink/50'
+                                            }`}
+                                            title={`Show ${v.city}`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
                         </div>
 
-                        {/* Submit Button */}
-                        <button 
-                            type="submit" 
-                            className="w-full md:w-auto btn-executive px-6 py-3 rounded-xl font-semibold text-xs transition shrink-0 flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                            Find Stay <ArrowRight size={15} />
-                        </button>
-                    </form>
-
-                    {/* Quick City Hubs Bar */}
-                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                        <span className="text-xs font-medium text-gray-400">Popular hubs:</span>
-                        {['Gurugram', 'Noida', 'Bengaluru', 'Hyderabad', 'Mumbai', 'Pune', 'Kolkata', 'Kota'].map(c => (
-                            <button
-                                key={c}
-                                onClick={() => handleQuickCity(c)}
-                                className="px-3 py-1 rounded-lg bg-black/55 hover:bg-[#D91E2A] text-gray-300 hover:text-white text-xs font-medium transition border border-white/10 hover:border-[#D91E2A] cursor-pointer"
-                            >
-                                {c}
-                            </button>
-                        ))}
-                    </div>
-
-                </div>
-
-                {/* Bottom Live City Video Controller Pill */}
-                <div className="absolute bottom-5 right-6 z-20 hidden md:flex items-center gap-3 bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10 text-xs text-gray-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span className="font-medium text-white">{CITY_VIDEOS[currentVideoIdx].city}</span>
-                    <span className="text-gray-500">•</span>
-                    <span className="text-[11px] text-gray-400">{CITY_VIDEOS[currentVideoIdx].tag}</span>
-                    <div className="flex items-center gap-1.5 ml-1 border-l border-white/10 pl-2.5">
-                        {CITY_VIDEOS.map((v, i) => (
-                            <button
-                                key={v.city}
-                                onClick={() => setCurrentVideoIdx(i)}
-                                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                    currentVideoIdx === i ? 'w-5 bg-[#D91E2A]' : 'w-1.5 bg-white/35 hover:bg-white/75'
-                                }`}
-                                title={`Switch background to ${v.city}`}
-                            />
-                        ))}
+                        {/* Floating rating card */}
+                        <div className="hidden sm:flex absolute -left-6 top-10 bg-surface rounded-2xl shadow-[var(--shadow-card-hover)] border border-line px-4 py-3 items-center gap-3">
+                            <span className="w-10 h-10 rounded-full bg-brand-soft text-brand flex items-center justify-center"><Star size={18} className="fill-current" /></span>
+                            <div>
+                                <p className="text-sm font-bold text-ink">4.8 average rating</p>
+                                <p className="text-xs text-ink-muted">from verified residents</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
             </section>
 
             {/* 2. CATEGORY SELECTOR & VIEW SWITCHER */}
-            <section className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <section className="container mx-auto px-4 flex flex-col md:flex-row justify-between md:items-end gap-4 border-b border-line">
                 <CategoryFilter active={category} onChange={setCategory} />
 
                 {/* View Mode Switcher */}
-                <div className="flex bg-[#15181E] p-1 rounded-xl shrink-0 border border-white/[0.08]">
+                <div className="flex bg-subtle p-1 rounded-full shrink-0 mb-3">
                     <button
                         onClick={() => setHomeView('collections')}
-                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
-                            homeView === 'collections' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                            homeView === 'collections' ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
                         }`}
                     >
                         <Sparkles size={14} /> Curated
                     </button>
                     <button
                         onClick={() => setHomeView('grid')}
-                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
-                            homeView === 'grid' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                            homeView === 'grid' ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
                         }`}
                     >
                         <LayoutGrid size={14} /> Grid
                     </button>
                     <button
                         onClick={() => setHomeView('map')}
-                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
-                            homeView === 'map' ? 'bg-[#D91E2A] text-white shadow-sm' : 'text-gray-400 hover:text-white'
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                            homeView === 'map' ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
                         }`}
                     >
                         <MapIcon size={14} /> Map
@@ -358,27 +373,27 @@ const TenantDiscoveryHome = ({ user }) => {
             {/* 3. CONTENT ACCORDING TO VIEW */}
             {loading ? (
                 <div className="py-24 flex flex-col items-center justify-center">
-                    <Loader2 className="animate-spin text-[#D91E2A] mb-3" size={38} />
-                    <p className="text-xs font-medium text-gray-400">Loading verified properties...</p>
+                    <Loader2 className="animate-spin text-brand mb-3" size={38} />
+                    <p className="text-xs font-medium text-ink-muted">Loading verified properties...</p>
                 </div>
             ) : homeView === 'map' ? (
                 /* LIVE INTERACTIVE MAP EXPLORER */
                 <section className="container mx-auto px-4 space-y-4">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Map Explorer</h2>
-                            <p className="text-xs text-gray-400 mt-1">
+                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Map Explorer</h2>
+                            <p className="text-xs text-ink-muted mt-1">
                                 Explore pricing across localities and select markers to preview availability
                             </p>
                         </div>
                         <Link 
                             to="/search?view=map" 
-                            className="text-xs font-semibold text-[#E63946] hover:underline flex items-center gap-1"
+                            className="text-xs font-semibold text-brand hover:underline flex items-center gap-1"
                         >
                             Full Screen Map <ChevronRight size={14} />
                         </Link>
                     </div>
-                    <div className="h-[600px] w-full rounded-2xl overflow-hidden shadow-xl border border-white/[0.08]">
+                    <div className="h-[600px] w-full rounded-2xl overflow-hidden shadow-xl border border-line">
                         <PropertyMap properties={properties} height="600px" />
                     </div>
                 </section>
@@ -386,12 +401,12 @@ const TenantDiscoveryHome = ({ user }) => {
                 /* ALL PROPERTIES GRID VIEW */
                 <section className="container mx-auto px-4 space-y-6">
                     <div className="flex justify-between items-center">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                             Available Residences ({properties.length})
                         </h2>
                         <Link 
                             to="/search" 
-                            className="text-xs font-semibold text-[#E63946] hover:underline flex items-center gap-1"
+                            className="text-xs font-semibold text-brand hover:underline flex items-center gap-1"
                         >
                             Advanced Search & Filters <ChevronRight size={14} />
                         </Link>
@@ -406,48 +421,46 @@ const TenantDiscoveryHome = ({ user }) => {
                 /* CURATED EDITORIAL RAILS VIEW */
                 <div className="space-y-16 sm:space-y-20">
                     
-                    {/* SPOTLIGHT ORIGINAL BANNER */}
+                    {/* FEATURED STAY */}
                     {spotlightProperty && (
                         <section className="container mx-auto px-4">
-                            <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-[#15181E] shadow-xl">
-                                <div className="relative h-72 sm:h-84 md:h-96 w-full">
-                                    <img 
-                                        src={spotlightImage} 
+                            <div className="grid md:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden bg-subtle">
+                                <div className="relative h-72 md:h-auto md:min-h-[380px]">
+                                    <img
+                                        src={spotlightImage}
                                         alt={spotlightProperty.title}
-                                        className="w-full h-full object-cover" 
+                                        className="absolute inset-0 w-full h-full object-cover"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-r from-[#0E1014] via-[#0E1014]/85 to-transparent"></div>
-                                    
-                                    <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-center max-w-xl space-y-3.5">
-                                        <div className="flex items-center gap-2">
-                                            <span className="bg-[#D91E2A] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                                Featured Residence
-                                            </span>
-                                            <span className="text-emerald-400 font-medium text-xs">Physically Audited</span>
-                                            <span className="bg-white/10 text-gray-200 text-[11px] font-medium px-2 py-0.5 rounded-md">
-                                                Zero Brokerage
-                                            </span>
-                                        </div>
-                                        <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-                                            {spotlightProperty.title}
-                                        </h2>
-                                        <p className="text-xs sm:text-sm text-gray-300 line-clamp-2 leading-relaxed">
-                                            {spotlightProperty.description || 'Audited Flagship Co-living with 100% inverter backup, quiet study workspace, and high-speed fiber connectivity.'}
-                                        </p>
-                                        <div className="flex items-center gap-3 pt-2">
-                                            <button 
-                                                onClick={() => navigate(`/property/${spotlightProperty._id}`)}
-                                                className="bg-white hover:bg-gray-200 text-black font-semibold text-xs px-5 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer"
-                                            >
-                                                <Eye size={15} /> Inspect Residence
-                                            </button>
-                                            <button 
-                                                onClick={() => navigate(`/property/${spotlightProperty._id}`)}
-                                                className="btn-executive text-white font-semibold text-xs px-5 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer tabular-nums"
-                                            >
-                                                <Lock size={14} /> Reserve from ₹{spotlightPrice.toLocaleString()}
-                                            </button>
-                                        </div>
+                                </div>
+                                <div className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center gap-4">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="bg-brand text-white text-xs font-semibold px-3 py-1 rounded-full">Featured stay</span>
+                                        <span className="bg-surface text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"><ShieldCheck size={13} /> Verified</span>
+                                        <span className="bg-surface text-ink-soft text-xs font-medium px-3 py-1 rounded-full">Zero brokerage</span>
+                                    </div>
+                                    <h2 className="text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+                                        {spotlightProperty.title}
+                                    </h2>
+                                    <p className="text-sm sm:text-base text-ink-muted line-clamp-3 leading-relaxed">
+                                        {spotlightProperty.description || 'Verified co-living with full power backup, a quiet study area and fast fibre internet.'}
+                                    </p>
+                                    <p className="text-sm text-ink-muted flex items-center gap-1.5">
+                                        <MapPin size={15} className="text-ink-faint" />
+                                        {spotlightProperty.location?.city}{spotlightProperty.location?.state ? `, ${spotlightProperty.location.state}` : ''}
+                                    </p>
+                                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                                        <button
+                                            onClick={() => navigate(`/property/${spotlightProperty._id}`)}
+                                            className="btn-executive font-semibold text-sm px-6 py-3 cursor-pointer tabular-nums"
+                                        >
+                                            View from ₹{spotlightPrice.toLocaleString()}/night
+                                        </button>
+                                        <button
+                                            onClick={() => setPeekProperty(spotlightProperty)}
+                                            className="btn-executive-secondary font-semibold text-sm px-6 py-3 cursor-pointer"
+                                        >
+                                            <Eye size={16} /> Quick look
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -459,13 +472,13 @@ const TenantDiscoveryHome = ({ user }) => {
                         <section className="container mx-auto px-4 space-y-5">
                             <div className="flex justify-between items-end">
                                 <div>
-                                    <span className="executive-eyebrow block mb-1">Most Booked This Week</span>
-                                    <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                                        Top 5 Executive Residences
+                                    <span className="executive-eyebrow block mb-1">Popular right now</span>
+                                    <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                                        Trending this week
                                     </h2>
                                 </div>
-                                <span className="text-xs text-gray-400 font-medium hidden sm:block">
-                                    Live resident bookings
+                                <span className="text-xs text-ink-muted font-medium hidden sm:block">
+                                    Based on resident bookings
                                 </span>
                             </div>
 
@@ -477,24 +490,26 @@ const TenantDiscoveryHome = ({ user }) => {
                                     return (
                                         <div 
                                             key={p._id} 
-                                            className="executive-card rounded-xl overflow-hidden bg-[#15181E] border border-white/[0.08] cursor-pointer group flex flex-col" 
+                                            className="cursor-pointer group flex flex-col"
                                             onClick={() => setPeekProperty(p)}
                                         >
-                                            <div className="relative h-44 overflow-hidden bg-[#0E1014]">
+                                            <div className="relative aspect-square rounded-2xl overflow-hidden bg-muted">
                                                 <img 
                                                     src={pImg} 
                                                     alt={p.title} 
                                                     className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" 
                                                 />
-                                                <div className="absolute inset-0 card-fade-bottom"></div>
-                                                <span className="absolute top-3 left-3 font-mono text-xs font-semibold bg-black/75 backdrop-blur-md text-white px-2.5 py-1 rounded-md border border-white/15">
-                                                    #0{idx + 1}
+                                                <span className="absolute top-3 left-3 text-xs font-bold bg-surface/95 text-ink px-2.5 py-1 rounded-full shadow-sm">
+                                                    #{idx + 1} this week
                                                 </span>
                                             </div>
-                                            <div className="p-3.5 space-y-1">
-                                                <h4 className="font-semibold text-sm text-white truncate group-hover:text-[#E63946] transition">{p.title}</h4>
-                                                <p className="text-xs text-gray-400 truncate">{p.location?.city || 'Metro Hub'}</p>
-                                                <p className="text-xs font-semibold text-white tabular-nums pt-1">From ₹{pPrice.toLocaleString()}<span className="text-gray-400 font-normal">/night</span></p>
+                                            <div className="pt-3 space-y-0.5">
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <h4 className="font-semibold text-[15px] text-ink truncate">{p.title}</h4>
+                                                    {p.averageRating > 0 && <span className="text-sm text-ink flex items-center gap-1 shrink-0"><Star size={13} className="fill-current" />{p.averageRating.toFixed(1)}</span>}
+                                                </div>
+                                                <p className="text-sm text-ink-muted truncate">{p.location?.city || 'India'}</p>
+                                                <p className="text-sm text-ink tabular-nums pt-1"><span className="font-semibold">₹{pPrice.toLocaleString()}</span><span className="text-ink-muted"> night</span></p>
                                             </div>
                                         </div>
                                     );
@@ -508,17 +523,17 @@ const TenantDiscoveryHome = ({ user }) => {
                         <section className="container mx-auto px-4 space-y-6">
                             <div className="flex justify-between items-end">
                                 <div>
-                                    <span className="executive-eyebrow block mb-1">Premier Living</span>
-                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                                        Flagship & Executive Suites
+                                    <span className="executive-eyebrow block mb-1">Premium stays</span>
+                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                                        Premium rooms and suites
                                     </h2>
-                                    <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                                        Curated co-living with climate control, private baths, biometric security & housekeeping
+                                    <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                                        Private bathrooms, AC, daily housekeeping and secure entry
                                     </p>
                                 </div>
                                 <Link 
                                     to="/search?collection=LUXURY" 
-                                    className="text-xs font-semibold text-[#E63946] hover:underline flex items-center gap-1 shrink-0"
+                                    className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand flex items-center gap-1 shrink-0"
                                 >
                                     View All ({flagshipStays.length}) <ChevronRight size={14} />
                                 </Link>
@@ -537,17 +552,17 @@ const TenantDiscoveryHome = ({ user }) => {
                         <section className="container mx-auto px-4 space-y-6">
                             <div className="flex justify-between items-end">
                                 <div>
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 block mb-1">Student & Fresher Favorites</span>
-                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                                        Value Stays Under ₹8,500
+                                    <span className="executive-eyebrow block mb-1">Students and freshers</span>
+                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                                        Great value under ₹8,500
                                     </h2>
-                                    <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                                        All-inclusive nightly tariffs with Wi-Fi, laundry, and daily home-style meals
+                                    <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                                        Wi-Fi, laundry and home-style meals included
                                     </p>
                                 </div>
                                 <Link 
                                     to="/search?collection=BUDGET" 
-                                    className="text-xs font-semibold text-[#E63946] hover:underline flex items-center gap-1 shrink-0"
+                                    className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand flex items-center gap-1 shrink-0"
                                 >
                                     View All ({budgetStays.length}) <ChevronRight size={14} />
                                 </Link>
@@ -566,21 +581,21 @@ const TenantDiscoveryHome = ({ user }) => {
                         <section className="container mx-auto px-4 space-y-6">
                             <div className="flex justify-between items-end">
                                 <div>
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5 mb-1">
-                                        <Star size={13} className="fill-emerald-400" /> Rated 4.5+ Verified
+                                    <span className="executive-eyebrow flex items-center gap-1.5 mb-1">
+                                        <Star size={13} className="fill-current" /> Rated 4.5 and above
                                     </span>
-                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                                        Highest Rated by Residents
+                                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                                        Loved by residents
                                     </h2>
-                                    <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                                        Recognized for comfort, food hygiene standards, and responsive property management
+                                    <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                                        Top marks for comfort, clean food and helpful owners
                                     </p>
                                 </div>
                                 <Link 
                                     to="/search?minRating=4.5" 
-                                    className="text-xs font-semibold text-[#E63946] hover:underline flex items-center gap-1 shrink-0"
+                                    className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand flex items-center gap-1 shrink-0"
                                 >
-                                    Explore Top Rated <ChevronRight size={14} />
+                                    See all top rated <ChevronRight size={14} />
                                 </Link>
                             </div>
 
@@ -596,13 +611,13 @@ const TenantDiscoveryHome = ({ user }) => {
                     <section className="container mx-auto px-4 space-y-6">
                         <div>
                             <span className="executive-eyebrow flex items-center gap-1.5 mb-1">
-                                <MapPin size={13} /> Prime Localities
+                                <MapPin size={13} /> Cities
                             </span>
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                                Explore by City Corridors
+                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                                Explore by city
                             </h2>
-                            <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                                Audited accommodation within 10-15 minutes of corporate parks and universities
+                            <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                                Verified stays within 15 minutes of offices and campuses
                             </p>
                         </div>
 
@@ -611,27 +626,27 @@ const TenantDiscoveryHome = ({ user }) => {
                                 <div
                                     key={hub.city}
                                     onClick={() => navigate(`/search?city=${encodeURIComponent(hub.city)}`)}
-                                    className="group relative h-52 rounded-xl overflow-hidden cursor-pointer shadow-lg executive-card border border-white/[0.08]"
+                                    className="group relative h-64 rounded-2xl overflow-hidden cursor-pointer bg-muted"
                                 >
                                     <img 
                                         src={hub.image} 
                                         alt={hub.city}
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1014] via-[#0E1014]/45 to-transparent"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
                                     <div className="absolute top-3 left-3">
-                                      <span className="bg-black/70 backdrop-blur-md text-[10px] font-medium px-2 py-0.5 rounded-md text-gray-200 border border-white/15">
+                                      <span className="bg-surface/95 text-[11px] font-semibold px-2.5 py-1 rounded-full text-ink">
                                         {hub.tag}
                                       </span>
                                     </div>
-                                    <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                                        <h3 className="text-base font-semibold tracking-tight leading-tight group-hover:text-[#E63946] transition">
+                                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                                        <h3 className="text-lg font-bold tracking-tight leading-tight">
                                             {hub.city}
                                         </h3>
-                                        <p className="text-[11px] text-gray-300 truncate mt-0.5">
+                                        <p className="text-xs text-white/80 truncate mt-0.5">
                                             {hub.label}
                                         </p>
-                                        <p className="text-xs font-medium text-emerald-400 tabular-nums mt-1">
+                                        <p className="text-sm font-semibold text-white tabular-nums mt-1">
                                             From {hub.avgPrice}/night
                                         </p>
                                     </div>
@@ -645,29 +660,29 @@ const TenantDiscoveryHome = ({ user }) => {
 
             {/* 4. THE NESTIFY ADVANTAGE (COMPARISON MATRIX) */}
             <section className="container mx-auto px-4 pt-10">
-                <div className="bg-[#15181E] rounded-2xl p-6 sm:p-10 md:p-12 border border-white/[0.08] shadow-xl relative overflow-hidden">
+                <div className="bg-subtle rounded-[2rem] p-6 sm:p-10 md:p-14 relative overflow-hidden">
                     <div className="max-w-3xl mb-10">
                         <span className="executive-eyebrow flex items-center gap-1.5 mb-2">
-                            <ShieldCheck size={14} /> Transparent Living Standards
+                            <ShieldCheck size={14} /> Why Nestify
                         </span>
-                        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
-                            The Nestify Institutional Standard
+                        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-ink">
+                            Renting without the usual headaches
                         </h2>
-                        <p className="text-gray-400 text-sm mt-2 leading-relaxed">
-                            Traditional renting often involves broker commissions, misleading photos, and informal cash terms. Nestify delivers a transparent, contract-backed living experience.
+                        <p className="text-ink-muted text-sm mt-2 leading-relaxed">
+                            Finding a PG usually means broker fees, photos that don't match the room, and cash deals. Here is how Nestify is different.
                         </p>
                     </div>
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
                             <thead>
-                                <tr className="border-b border-white/[0.08] text-xs font-semibold uppercase tracking-wider text-gray-400">
-                                    <th className="pb-3.5 w-1/3">Rental Feature</th>
-                                    <th className="pb-3.5 w-1/3 text-gray-500">Traditional Local PG / Broker</th>
-                                    <th className="pb-3.5 w-1/3 text-[#E63946]">The Nestify Standard</th>
+                                <tr className="border-b border-line text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                                    <th className="pb-3.5 w-1/3"></th>
+                                    <th className="pb-3.5 w-1/3 text-ink-faint">The usual way</th>
+                                    <th className="pb-3.5 w-1/3 text-brand">With Nestify</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm">
+                            <tbody className="divide-y divide-line text-sm">
                                 {[
                                     {
                                         feature: 'Brokerage & Commission',
@@ -700,14 +715,13 @@ const TenantDiscoveryHome = ({ user }) => {
                                         nestify: 'Compliant GST tax invoices issued automatically'
                                     }
                                 ].map((row, idx) => (
-                                    <tr key={idx} className="hover:bg-white/[0.02] transition">
-                                        <td className="py-4 font-medium text-white flex items-center gap-2">
-                                            <CheckCircle2 size={15} className="text-[#D91E2A] shrink-0" />
-                                            <span>{row.feature}</span>
+                                    <tr key={idx}>
+                                        <td className="py-4 font-medium text-ink flex items-center gap-2">
+                                                                                        <span>{row.feature}</span>
                                         </td>
-                                        <td className="py-4 text-gray-500">{row.traditional}</td>
-                                        <td className="py-4 text-gray-200 font-medium flex items-center gap-1.5">
-                                            <span className="text-emerald-400 font-semibold">✓</span> {row.nestify}
+                                        <td className="py-4 text-ink-faint">{row.traditional}</td>
+                                        <td className="py-4 text-ink font-medium flex items-center gap-1.5">
+                                            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" /> {row.nestify}
                                         </td>
                                     </tr>
                                 ))}
@@ -720,44 +734,44 @@ const TenantDiscoveryHome = ({ user }) => {
             {/* 5. HOW IT WORKS (3-STEP LIVING LIFECYCLE) */}
             <section className="container mx-auto px-4 space-y-10">
                 <div className="text-center max-w-2xl mx-auto space-y-2">
-                    <span className="executive-eyebrow">Simplified Onboarding</span>
-                    <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">How Nestify Works</h2>
-                    <p className="text-gray-400 text-sm">From discovering verified rooms to digital move-in, your stay is secured in three straightforward steps.</p>
+                    <span className="executive-eyebrow">How it works</span>
+                    <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink">Move in, in three steps</h2>
+                    <p className="text-ink-muted text-sm">From finding a room to moving in, everything happens in one place.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {[
                         {
                             step: '01',
-                            title: 'Explore & Inspect',
-                            desc: 'Filter verified rooms by city, occupancy preference, dining plans, and transit distance with transparent nightly pricing.',
-                            badge: '100% Audited'
+                            title: 'Search and compare',
+                            desc: 'Filter verified rooms by city, budget, food and distance to your office or college. Prices are shown upfront.',
+                            badge: 'Verified'
                         },
                         {
                             step: '02',
-                            title: 'Reserve with Escrow',
-                            desc: 'Lock your room unit with a secure advance held in escrow until move-in. Zero brokerage and instant digital rental terms.',
-                            badge: 'Escrow Safe'
+                            title: 'Book safely online',
+                            desc: 'Pay a small advance online. It is held safely until you move in, and there is no brokerage.',
+                            badge: 'Secure'
                         },
                         {
                             step: '03',
-                            title: 'Live with Full Support',
-                            desc: 'Enjoy guaranteed Wi-Fi, curated dining, in-app maintenance ticketing, and effortless one-click stay extensions.',
-                            badge: '24/7 Care'
+                            title: 'Move in and relax',
+                            desc: 'Raise maintenance requests in the app and extend your stay in one tap.',
+                            badge: '24/7 help'
                         }
                     ].map((card, i) => (
-                        <div key={i} className="bg-[#15181E] p-7 rounded-2xl border border-white/[0.08] shadow-lg executive-card flex flex-col justify-between">
+                        <div key={i} className="bg-surface p-7 rounded-3xl border border-line flex flex-col justify-between">
                             <div>
-                                <div className="flex justify-between items-center mb-5">
-                                    <span className="font-mono text-2xl font-semibold text-gray-500">
-                                        {card.step}
+                                <div className="flex justify-between items-center mb-6">
+                                    <span className="w-12 h-12 rounded-2xl bg-brand-soft text-brand font-display text-lg font-extrabold flex items-center justify-center">
+                                        {Number(card.step)}
                                     </span>
-                                    <span className="text-[11px] font-medium bg-white/[0.06] text-gray-200 border border-white/[0.1] px-2.5 py-0.5 rounded-md">
+                                    <span className="text-xs font-semibold bg-subtle text-ink-soft px-3 py-1 rounded-full">
                                         {card.badge}
                                     </span>
                                 </div>
-                                <h3 className="text-xl font-semibold text-white tracking-tight mb-2">{card.title}</h3>
-                                <p className="text-gray-400 text-sm leading-relaxed">{card.desc}</p>
+                                <h3 className="text-xl font-semibold text-ink tracking-tight mb-2">{card.title}</h3>
+                                <p className="text-ink-muted text-sm leading-relaxed">{card.desc}</p>
                             </div>
                         </div>
                     ))}
@@ -768,37 +782,37 @@ const TenantDiscoveryHome = ({ user }) => {
             <section className="container mx-auto px-4 space-y-10">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                     <div>
-                        <span className="executive-eyebrow">Community Voices</span>
-                        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-1">Resident Experiences</h2>
-                        <p className="text-gray-400 text-sm mt-1">Verified feedback from working professionals and students across India.</p>
+                        <span className="executive-eyebrow">Reviews</span>
+                        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink mt-1">What residents say</h2>
+                        <p className="text-ink-muted text-sm mt-1">Real reviews from students and working professionals.</p>
                     </div>
-                    <div className="flex items-center gap-2 bg-[#15181E] px-4 py-2 rounded-xl border border-white/[0.08]">
-                        <Star size={15} className="text-amber-400 fill-amber-400" />
-                        <span className="text-xs font-semibold text-white tabular-nums">4.8 / 5 Rating</span>
-                        <span className="text-xs text-gray-400">• 3,400+ Reviews</span>
+                    <div className="flex items-center gap-2 bg-subtle px-4 py-2 rounded-full">
+                        <Star size={15} className="text-ink fill-current" />
+                        <span className="text-xs font-semibold text-ink tabular-nums">4.8 out of 5</span>
+                        <span className="text-xs text-ink-muted">from 3,400+ reviews</span>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {RESIDENT_REVIEWS.map((rev, idx) => (
-                        <div key={idx} className="bg-[#15181E] p-7 rounded-2xl border border-white/[0.08] shadow-lg executive-card flex flex-col justify-between">
+                        <div key={idx} className="bg-subtle p-7 rounded-3xl flex flex-col justify-between">
                             <div className="space-y-4">
-                                <div className="flex gap-1 text-amber-400">
+                                <div className="flex gap-1 text-brand">
                                     {[...Array(rev.rating)].map((_, i) => (
                                         <Star key={i} size={14} fill="currentColor" />
                                     ))}
                                 </div>
-                                <p className="text-gray-300 text-sm leading-relaxed">
+                                <p className="text-ink text-[15px] leading-relaxed">
                                     "{rev.text}"
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-3.5 pt-5 mt-6 border-t border-white/[0.06]">
-                                <img src={rev.avatar} alt={rev.name} className="w-11 h-11 rounded-xl object-cover border border-white/10" />
+                            <div className="flex items-center gap-3.5 pt-5 mt-6 border-t border-line">
+                                <img src={rev.avatar} alt={rev.name} className="w-11 h-11 rounded-full object-cover bg-muted" />
                                 <div>
-                                    <h4 className="font-semibold text-white text-sm">{rev.name}</h4>
-                                    <p className="text-xs text-gray-400">{rev.role}</p>
-                                    <span className="text-[11px] font-medium text-[#E63946] mt-0.5 block">{rev.city}</span>
+                                    <h4 className="font-semibold text-ink text-sm">{rev.name}</h4>
+                                    <p className="text-xs text-ink-muted">{rev.role}</p>
+                                    <span className="text-[11px] font-medium text-brand mt-0.5 block">{rev.city}</span>
                                 </div>
                             </div>
                         </div>
@@ -809,28 +823,28 @@ const TenantDiscoveryHome = ({ user }) => {
             {/* 7. FREQUENTLY ASKED QUESTIONS (ACCORDION) */}
             <section className="container mx-auto px-4 max-w-4xl space-y-8">
                 <div className="text-center space-y-2">
-                    <span className="executive-eyebrow">Support & Policies</span>
-                    <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">Frequently Asked Questions</h2>
-                    <p className="text-gray-400 text-sm">Clear answers regarding bookings, escrow protection, and stay extensions.</p>
+                    <span className="executive-eyebrow">FAQ</span>
+                    <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink">Questions people ask</h2>
+                    <p className="text-ink-muted text-sm">Bookings, payments and extending your stay.</p>
                 </div>
 
-                <div className="space-y-3">
+                <div className="divide-y divide-line border-y border-line">
                     {FAQS.map((faq, idx) => {
                         const isOpen = expandedFaq === idx;
                         return (
                             <div 
                                 key={idx}
-                                className="bg-[#15181E] rounded-xl border border-white/[0.08] overflow-hidden transition"
+                                className="overflow-hidden"
                             >
                                 <button
                                     onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                                    className="w-full p-5 text-left flex justify-between items-center gap-4 text-white hover:text-gray-200 transition cursor-pointer"
+                                    className="w-full py-5 text-left flex justify-between items-center gap-4 text-ink hover:text-brand transition cursor-pointer"
                                 >
                                     <span className="font-semibold text-sm sm:text-base">{faq.q}</span>
-                                    <ChevronDown size={18} className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#D91E2A]' : 'text-gray-400'}`} />
+                                    <ChevronDown size={18} className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-brand' : 'text-ink-muted'}`} />
                                 </button>
                                 {isOpen && (
-                                    <div className="px-5 pb-5 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/[0.06] pt-4 animate-in fade-in duration-200">
+                                    <div className="pb-5 pr-10 text-sm text-ink-muted leading-relaxed">
                                         {faq.a}
                                     </div>
                                 )}
@@ -844,15 +858,15 @@ const TenantDiscoveryHome = ({ user }) => {
             {peekProperty && (
                 <div 
                     onClick={() => setPeekProperty(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200"
                 >
                     <div 
                         onClick={(e) => e.stopPropagation()} 
-                        className="relative w-full max-w-2xl bg-[#15181E] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl"
+                        className="relative w-full max-w-2xl bg-surface rounded-3xl overflow-hidden shadow-2xl"
                     >
                         <button 
                             onClick={() => setPeekProperty(null)}
-                            className="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg bg-black/70 hover:bg-white text-white hover:text-black flex items-center justify-center transition border border-white/15 cursor-pointer"
+                            className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-surface hover:bg-subtle text-ink flex items-center justify-center shadow transition cursor-pointer"
                         >
                             <X size={16} />
                         </button>
@@ -863,35 +877,35 @@ const TenantDiscoveryHome = ({ user }) => {
                                 alt={peekProperty.title}
                                 className="w-full h-full object-cover" 
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#15181E] via-transparent to-black/30"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
                             <div className="absolute top-4 left-4 flex items-center gap-2">
-                                <span className="bg-[#D91E2A] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                    Verified Stay
+                                <span className="bg-surface text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
+                                    Verified
                                 </span>
-                                <span className="bg-black/75 backdrop-blur text-white text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-white/15 uppercase">
-                                    {peekProperty.tier || 'Flagship'}
+                                <span className="bg-surface text-ink text-xs font-semibold px-3 py-1 rounded-full capitalize">
+                                    {(peekProperty.tier || 'Featured').toLowerCase()}
                                 </span>
                             </div>
                             <div className="absolute bottom-4 left-5 right-5">
-                                <h3 className="text-2xl font-bold text-white drop-shadow">{peekProperty.title}</h3>
-                                <p className="text-xs text-gray-300 flex items-center gap-1 mt-0.5">
-                                    <MapPin size={13} className="text-[#D91E2A]" />
+                                <h3 className="text-2xl font-bold text-white">{peekProperty.title}</h3>
+                                <p className="text-sm text-white/85 flex items-center gap-1 mt-0.5">
+                                    <MapPin size={13} />
                                     <span>{peekProperty.location?.address || ''} {peekProperty.location?.city || ''}</span>
                                 </p>
                             </div>
                         </div>
 
                         <div className="p-6 space-y-4">
-                            <p className="text-xs sm:text-sm text-gray-400 line-clamp-3 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-ink-muted line-clamp-3 leading-relaxed">
                                 {peekProperty.description || 'Verified accommodation with 24/7 power backup, high-speed fiber internet, and hygienic daily housekeeping.'}
                             </p>
 
-                            <div className="flex items-center justify-between border-t border-white/[0.08] pt-4">
+                            <div className="flex items-center justify-between border-t border-line pt-4">
                                 <div>
-                                    <span className="text-[11px] font-medium text-gray-400 uppercase block">Starting at</span>
-                                    <span className="text-xl font-bold text-white tabular-nums">
+                                    <span className="text-[11px] font-medium text-ink-muted uppercase block">Starting at</span>
+                                    <span className="text-xl font-bold text-ink tabular-nums">
                                         ₹{((peekProperty.rooms || []).map(r => r.basePrice).filter(x => typeof x === 'number' && x > 0)[0] || peekProperty.basePrice || 7500).toLocaleString()} 
-                                        <span className="text-xs text-gray-400 font-normal"> /night</span>
+                                        <span className="text-xs text-ink-muted font-normal"> /night</span>
                                     </span>
                                 </div>
 
@@ -901,9 +915,9 @@ const TenantDiscoveryHome = ({ user }) => {
                                             navigate(`/property/${peekProperty._id}`);
                                             setPeekProperty(null);
                                         }}
-                                        className="btn-executive text-white text-xs font-semibold px-5 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5"
+                                        className="btn-executive text-sm font-semibold px-5 py-3 cursor-pointer"
                                     >
-                                        Inspect Full Residence <ArrowRight size={14} />
+                                        View details <ArrowRight size={14} />
                                     </button>
                                 </div>
                             </div>
