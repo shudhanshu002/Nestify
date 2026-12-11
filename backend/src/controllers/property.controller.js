@@ -189,7 +189,7 @@ export const getPropertyById = async (req, res, next) => {
     const property = await Property.findById(id).populate('owner', 'firstName lastName avatar');
     if (!property) return res.status(404).json({ success: false, message: 'Property not found' });
 
-    const isOwner = req.user?._id.toString() === property.owner._id.toString();
+    const isOwner = !!req.user && req.user._id.toString() === property.owner._id.toString();
     const isAdmin = req.user?.role === 'ADMIN';
 
     if (property.verificationStatus !== 'VERIFIED' && !isOwner && !isAdmin) {
@@ -223,9 +223,16 @@ export const getPropertyById = async (req, res, next) => {
       };
     }));
 
+    const publicData = { ...property._doc, rooms: roomsWithAvailability };
+    // Ownership deeds and review notes are only for the owner and admins.
+    if (!isOwner && !isAdmin) {
+      delete publicData.legalDocuments;
+      delete publicData.rejectionReason;
+    }
+
     res.json({
       success: true,
-      data: { ...property._doc, rooms: roomsWithAvailability }
+      data: publicData
     });
   } catch (error) { next(error); }
 };

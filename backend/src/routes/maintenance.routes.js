@@ -7,7 +7,7 @@ import {
   rateMaintenanceTicket, 
   respondToTicket 
 } from '../controllers/maintenance.controller.js';
-import { protect } from '../middlewares/auth.middleware.js';
+import { protect, isAdmin } from '../middlewares/auth.middleware.js';
 import { interactionLimiter } from '../middlewares/security.middleware.js';
 
 const router = express.Router();
@@ -19,7 +19,7 @@ router.post('/', interactionLimiter, createTicket);
 router.get('/my-tickets', getMyTickets);
 router.get('/my-tickets/:propertyId', getMyTickets);
 router.patch('/:id/respond', respondToTicket);
-router.get('/admin/all', getAdminTickets);
+router.get('/admin/all', isAdmin, getAdminTickets);
 router.get('/owner/all', getOwnerTickets);
 router.patch('/:id/rate', rateMaintenanceTicket);
 

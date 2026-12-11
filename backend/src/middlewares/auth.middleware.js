@@ -31,6 +31,20 @@ export const protect = async (req, res, next) => {
   return next(error);
 };
 
+// Attaches req.user when a valid token is sent, but never blocks the request.
+// Used on public pages that show extra details to the owner or an admin.
+export const optionalAuth = async (req, res, next) => {
+  if (!req.headers?.authorization?.startsWith('Bearer ')) return next();
+  try {
+    const token = req.headers.authorization.split(' ')[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = (await userService.findUserById(decoded.id)) || undefined;
+  } catch {
+    req.user = undefined;
+  }
+  return next();
+};
+
 // Middleware to restrict access based on roles (case-insensitive)
 export const authorize = (...roles) => {
   const upperRoles = roles.map(r => r.toUpperCase());

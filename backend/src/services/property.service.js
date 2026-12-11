@@ -32,7 +32,8 @@ export const getFilteredProperties = async (query) => {
   }
 
   // 2. Smart Keyword Search (Title, City, Address, State, Description)
-  const keyword = (search || city || '').trim();
+  // Escape regex metacharacters so user input can't build slow (ReDoS) patterns.
+  const keyword = String(search || city || '').trim().slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (keyword) {
     filter.$or = [
       { title: { $regex: keyword, $options: 'i' } },
@@ -142,6 +143,7 @@ export const getFilteredProperties = async (query) => {
   let properties;
   try {
     properties = await Property.find(filter)
+      .select('-legalDocuments -rejectionReason')
       .populate('owner', 'firstName lastName avatar kycStatus')
       .sort(sortCriteria);
   } catch (err) {
@@ -149,6 +151,7 @@ export const getFilteredProperties = async (query) => {
     if (filter['location.coordinates']) {
       delete filter['location.coordinates'];
       properties = await Property.find(filter)
+        .select('-legalDocuments -rejectionReason')
         .populate('owner', 'firstName lastName avatar kycStatus')
         .sort(sortCriteria);
     } else {
