@@ -123,7 +123,7 @@ const PropertyCard = ({ property, onWishlistToggle, onPeek }) => {
           </div>
           <p className="text-lg font-bold text-white tabular-nums">
             ₹{basePrice.toLocaleString()} 
-            <span className="text-xs text-gray-400 font-normal">/mo</span>
+            <span className="text-xs text-gray-400 font-normal">/night</span>
           </p>
         </div>
 

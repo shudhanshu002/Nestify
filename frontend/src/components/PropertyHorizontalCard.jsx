@@ -225,7 +225,7 @@ const PropertyHorizontalCard = ({ property }) => {
               <span className="text-2xl sm:text-3xl font-bold text-white tabular-nums tracking-tight">
                 ₹{basePrice.toLocaleString()}
               </span>
-              <span className="text-xs text-gray-400 font-medium">/ month</span>
+              <span className="text-xs text-gray-400 font-medium">/ night</span>
             </div>
             <p className="text-[11px] font-medium text-emerald-400 flex items-center gap-1 mt-0.5">
               <Check size={12} strokeWidth={2.5} /> Zero Deposit Options • Free Cancellation

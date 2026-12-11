@@ -237,7 +237,7 @@ const PropertyMap = ({
                       <span className="text-[11px] font-semibold uppercase text-gray-400 block">From</span>
                       <p className="text-base font-semibold text-gray-900 font-mono">
                         ₹{(prop.basePrice || 0).toLocaleString()}
-                        <span className="text-[10px] text-gray-400 font-normal">/mo</span>
+                        <span className="text-[10px] text-gray-400 font-normal">/night</span>
                       </p>
                     </div>
 

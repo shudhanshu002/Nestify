@@ -636,7 +636,7 @@ const OwnerDashboard = () => {
                                       {room.roomType} UNIT
                                     </h3>
                                     <span className="text-[11px] font-mono font-bold text-gray-400 bg-[#292929] px-2 py-0.5 rounded-md border border-[#383838]">
-                                      Γé╣{room.basePrice?.toLocaleString()} / mo
+                                      Γé╣{room.basePrice?.toLocaleString()} / night
                                     </span>
                                   </div>
                                   <p className="text-[11px] text-gray-400 font-medium">

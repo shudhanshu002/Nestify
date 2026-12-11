@@ -656,10 +656,10 @@ const AdminHome = ({ user }) => {
                                     <div className="flex items-center gap-3 mt-2 text-xs font-bold text-gray-200">
                                       {rooms.length > 0 ? (
                                         <span className="font-mono text-primary font-semibold">
-                                          From ₹{Math.min(...rooms.map(r => r.basePrice || Infinity)).toLocaleString()}/mo
+                                          From ₹{Math.min(...rooms.map(r => r.basePrice || Infinity)).toLocaleString()}/night
                                         </span>
                                       ) : pg.basePrice ? (
-                                        <span className="font-mono text-primary font-semibold">₹{pg.basePrice?.toLocaleString()}/mo</span>
+                                        <span className="font-mono text-primary font-semibold">₹{pg.basePrice?.toLocaleString()}/night</span>
                                       ) : (
                                         <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Room pricing below</span>
                                       )}

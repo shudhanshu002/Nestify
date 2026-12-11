@@ -494,7 +494,7 @@ const TenantDiscoveryHome = ({ user }) => {
                                             <div className="p-3.5 space-y-1">
                                                 <h4 className="font-semibold text-sm text-white truncate group-hover:text-[#E63946] transition">{p.title}</h4>
                                                 <p className="text-xs text-gray-400 truncate">{p.location?.city || 'Metro Hub'}</p>
-                                                <p className="text-xs font-semibold text-white tabular-nums pt-1">From ₹{pPrice.toLocaleString()}<span className="text-gray-400 font-normal">/mo</span></p>
+                                                <p className="text-xs font-semibold text-white tabular-nums pt-1">From ₹{pPrice.toLocaleString()}<span className="text-gray-400 font-normal">/night</span></p>
                                             </div>
                                         </div>
                                     );
@@ -542,7 +542,7 @@ const TenantDiscoveryHome = ({ user }) => {
                                         Value Stays Under ₹8,500
                                     </h2>
                                     <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                                        All-inclusive monthly tariffs with Wi-Fi, laundry, and daily home-style meals
+                                        All-inclusive nightly tariffs with Wi-Fi, laundry, and daily home-style meals
                                     </p>
                                 </div>
                                 <Link 
@@ -632,7 +632,7 @@ const TenantDiscoveryHome = ({ user }) => {
                                             {hub.label}
                                         </p>
                                         <p className="text-xs font-medium text-emerald-400 tabular-nums mt-1">
-                                            From {hub.avgPrice}/mo
+                                            From {hub.avgPrice}/night
                                         </p>
                                     </div>
                                 </div>
@@ -730,7 +730,7 @@ const TenantDiscoveryHome = ({ user }) => {
                         {
                             step: '01',
                             title: 'Explore & Inspect',
-                            desc: 'Filter verified rooms by city, occupancy preference, dining plans, and transit distance with transparent monthly pricing.',
+                            desc: 'Filter verified rooms by city, occupancy preference, dining plans, and transit distance with transparent nightly pricing.',
                             badge: '100% Audited'
                         },
                         {
@@ -891,7 +891,7 @@ const TenantDiscoveryHome = ({ user }) => {
                                     <span className="text-[11px] font-medium text-gray-400 uppercase block">Starting at</span>
                                     <span className="text-xl font-bold text-white tabular-nums">
                                         ₹{((peekProperty.rooms || []).map(r => r.basePrice).filter(x => typeof x === 'number' && x > 0)[0] || peekProperty.basePrice || 7500).toLocaleString()} 
-                                        <span className="text-xs text-gray-400 font-normal"> /mo</span>
+                                        <span className="text-xs text-gray-400 font-normal"> /night</span>
                                     </span>
                                 </div>
 

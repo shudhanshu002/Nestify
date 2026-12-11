@@ -970,7 +970,7 @@ const AdminDashboard = () => {
                                           <span className="text-[#E50914]">📍</span> {prop.location?.address ? `${prop.location.address}, ` : ''}{prop.location?.city || 'Location Pending'}
                                         </p>
                                         <p className="text-xs text-neutral-300">
-                                          From <strong>₹{(minPrice || 0).toLocaleString()}/mo</strong>{' '}
+                                          From <strong>₹{(minPrice || 0).toLocaleString()}/night</strong>{' '}
                                           <span className="text-neutral-500 text-[10px]">
                                             {prop.rating ? `★ ${prop.rating.toFixed(1)}` : 'New (Unrated)'}
                                           </span>
