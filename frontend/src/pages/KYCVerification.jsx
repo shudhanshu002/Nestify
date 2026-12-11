@@ -451,53 +451,53 @@ const KYCVerification = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 text-white space-y-6">
+    <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 text-ink space-y-6">
       
       {/* Back Button */}
       <Link 
         to="/profile" 
-        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink transition"
       >
-        <ArrowLeft size={14} /> Back to Profile
+        <ArrowLeft size={14} /> Back to profile
       </Link>
 
       {/* Main Verification Card */}
-      <div className="bg-[#15181E] rounded-2xl p-6 sm:p-10 border border-white/[0.08] shadow-2xl space-y-8 relative overflow-hidden">
+      <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line shadow-[var(--shadow-card)] space-y-8 relative overflow-hidden">
         
         {/* Glow ambient accent */}
 
         {/* Header Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-red-600/15 text-red-500 border border-red-600/30 rounded-2xl shrink-0">
+            <div className="w-14 h-14 bg-brand-soft text-brand rounded-2xl shrink-0 flex items-center justify-center">
               <ShieldCheck size={28} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-red-400 bg-red-950/60 px-2.5 py-0.5 rounded-full border border-red-800/40">
-                  Trust & Safety Gate
+                <span className="text-xs font-semibold text-brand-dark bg-brand-soft px-2.5 py-0.5 rounded-full">
+                  Verification
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono">
-                  UIDAI & IT Act Compliant
+                <span className="text-xs text-ink-muted">
+                  UIDAI and IT Act compliant
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Resident Verification Hub
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                Verify your identity
               </h1>
-              <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
-                Complete your identity checks to enable 1-click room booking, zero brokerage guarantee, and safe co-living access.
+              <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
+                A few quick checks keep everyone on Nestify safe. Once done, you can book rooms in one click.
               </p>
             </div>
           </div>
 
           {/* Trust Score Badge */}
-          <div className="bg-[#0E1014] border border-white/[0.08] p-3.5 rounded-2xl flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-emerald-950/50 border border-emerald-800/40 flex items-center justify-center text-emerald-400 font-semibold text-sm font-mono">
+          <div className="bg-subtle p-3.5 rounded-2xl flex items-center gap-3 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-surface ring-4 ring-emerald-100 flex items-center justify-center text-emerald-700 font-semibold text-sm ">
               {summary?.trustScore || 40}%
             </div>
             <div>
-              <span className="text-[11px] uppercase font-bold text-gray-400 block tracking-wider">Account Trust Level</span>
-              <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-ink-muted block ">Trust level</span>
+              <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                 <Sparkles size={12} />
                 {summary?.trustScore >= 80 ? 'Verified Resident' : summary?.trustScore >= 60 ? 'Standard Trust' : 'Verification Incomplete'}
               </span>
@@ -506,7 +506,7 @@ const KYCVerification = () => {
         </div>
 
         {/* 5-Pillar Visual Navigation Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-[#0E1014] p-1.5 rounded-2xl border border-white/[0.08]">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-subtle p-1.5 rounded-2xl ">
           
           {/* Tab 1: Mobile */}
           <button
@@ -514,20 +514,20 @@ const KYCVerification = () => {
             onClick={() => setActiveTab('mobile')}
             className={`p-2.5 rounded-xl text-left transition flex flex-col justify-between cursor-pointer ${
               activeTab === 'mobile' 
-                ? 'bg-[#222430] border border-red-500/40 text-white shadow-md' 
-                : 'hover:bg-[#1a1b22] text-gray-400'
+                ? 'bg-surface text-ink shadow-sm ring-1 ring-line' 
+                : 'hover:bg-surface text-ink-muted'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <Phone size={14} className={summary?.phone?.isVerified ? 'text-emerald-400' : 'text-gray-400'} />
+              <Phone size={14} className={summary?.phone?.isVerified ? 'text-emerald-600' : 'text-ink-muted'} />
               {summary?.phone?.isVerified ? (
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               ) : (
-                <span className="text-[11px] font-semibold text-red-400 uppercase">Req</span>
+                <span className="text-[11px] font-semibold text-brand">Required</span>
               )}
             </div>
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider block">1. Mobile OTP</span>
+              <span className="text-xs font-semibold block">1. Mobile OTP</span>
               <span className="text-[11px] opacity-70 truncate block">
                 {summary?.phone?.isVerified ? 'Verified ✓' : 'SMS Pending'}
               </span>
@@ -540,20 +540,20 @@ const KYCVerification = () => {
             onClick={() => setActiveTab('identity')}
             className={`p-2.5 rounded-xl text-left transition flex flex-col justify-between cursor-pointer ${
               activeTab === 'identity' 
-                ? 'bg-[#222430] border border-red-500/40 text-white shadow-md' 
-                : 'hover:bg-[#1a1b22] text-gray-400'
+                ? 'bg-surface text-ink shadow-sm ring-1 ring-line' 
+                : 'hover:bg-surface text-ink-muted'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <ShieldCheck size={14} className={summary?.identity?.status === 'VERIFIED' ? 'text-emerald-400' : 'text-gray-400'} />
+              <ShieldCheck size={14} className={summary?.identity?.status === 'VERIFIED' ? 'text-emerald-600' : 'text-ink-muted'} />
               {summary?.identity?.status === 'VERIFIED' ? (
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               ) : (
-                <span className="text-[11px] font-semibold text-red-400 uppercase">Req</span>
+                <span className="text-[11px] font-semibold text-brand">Required</span>
               )}
             </div>
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider block">2. Aadhaar / ID</span>
+              <span className="text-xs font-semibold block">2. Aadhaar / ID</span>
               <span className="text-[11px] opacity-70 truncate block">
                 {summary?.identity?.status === 'VERIFIED' ? 'Verified ✓' : 'Audit Pending'}
               </span>
@@ -566,16 +566,16 @@ const KYCVerification = () => {
             onClick={() => setActiveTab('selfie')}
             className={`p-2.5 rounded-xl text-left transition flex flex-col justify-between cursor-pointer ${
               activeTab === 'selfie' 
-                ? 'bg-[#222430] border border-red-500/40 text-white shadow-md' 
-                : 'hover:bg-[#1a1b22] text-gray-400'
+                ? 'bg-surface text-ink shadow-sm ring-1 ring-line' 
+                : 'hover:bg-surface text-ink-muted'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <Camera size={14} className={summary?.selfie?.isVerified ? 'text-emerald-400' : 'text-gray-400'} />
+              <Camera size={14} className={summary?.selfie?.isVerified ? 'text-emerald-600' : 'text-ink-muted'} />
               {summary?.selfie?.isVerified && <span className="w-2 h-2 rounded-full bg-emerald-500"></span>}
             </div>
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider block">3. Live Selfie</span>
+              <span className="text-xs font-semibold block">3. Live Selfie</span>
               <span className="text-[11px] opacity-70 truncate block">
                 {summary?.selfie?.isVerified ? 'Verified ✓' : 'Liveness Check'}
               </span>
@@ -588,16 +588,16 @@ const KYCVerification = () => {
             onClick={() => setActiveTab('emergency')}
             className={`p-2.5 rounded-xl text-left transition flex flex-col justify-between cursor-pointer ${
               activeTab === 'emergency' 
-                ? 'bg-[#222430] border border-red-500/40 text-white shadow-md' 
-                : 'hover:bg-[#1a1b22] text-gray-400'
+                ? 'bg-surface text-ink shadow-sm ring-1 ring-line' 
+                : 'hover:bg-surface text-ink-muted'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <HeartPulse size={14} className={summary?.emergencyContact?.isVerified ? 'text-emerald-400' : 'text-gray-400'} />
+              <HeartPulse size={14} className={summary?.emergencyContact?.isVerified ? 'text-emerald-600' : 'text-ink-muted'} />
               {summary?.emergencyContact?.isVerified && <span className="w-2 h-2 rounded-full bg-emerald-500"></span>}
             </div>
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider block">4. Emergency</span>
+              <span className="text-xs font-semibold block">4. Emergency</span>
               <span className="text-[11px] opacity-70 truncate block">
                 {summary?.emergencyContact?.isVerified ? 'Verified ✓' : 'Contact SOS'}
               </span>
@@ -610,16 +610,16 @@ const KYCVerification = () => {
             onClick={() => setActiveTab('student_work')}
             className={`col-span-2 sm:col-span-1 p-2.5 rounded-xl text-left transition flex flex-col justify-between cursor-pointer ${
               activeTab === 'student_work' 
-                ? 'bg-[#222430] border border-red-500/40 text-white shadow-md' 
-                : 'hover:bg-[#1a1b22] text-gray-400'
+                ? 'bg-surface text-ink shadow-sm ring-1 ring-line' 
+                : 'hover:bg-surface text-ink-muted'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <GraduationCap size={14} className={summary?.studentOrWork?.status === 'VERIFIED' ? 'text-emerald-400' : 'text-gray-400'} />
+              <GraduationCap size={14} className={summary?.studentOrWork?.status === 'VERIFIED' ? 'text-emerald-600' : 'text-ink-muted'} />
               {summary?.studentOrWork?.status === 'VERIFIED' && <span className="w-2 h-2 rounded-full bg-emerald-500"></span>}
             </div>
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider block">5. Student / Pro</span>
+              <span className="text-xs font-semibold block">5. Student / Pro</span>
               <span className="text-[11px] opacity-70 truncate block">
                 {summary?.studentOrWork?.status === 'VERIFIED' ? 'Verified ✓' : 'Optional Badge'}
               </span>
@@ -635,24 +635,24 @@ const KYCVerification = () => {
         {activeTab === 'mobile' && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <Phone size={18} className="text-red-500" />
                 Mobile Number Verification (Indian Telecom +91)
               </h2>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 A verified mobile number connects you directly with audited PG owners, booking check-in OTPs, and escrow confirmations.
               </p>
             </div>
 
             {summary?.phone?.isVerified ? (
-              <div className="p-6 bg-emerald-950/30 border border-emerald-800/40 rounded-2xl flex items-center justify-between gap-4">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-emerald-900/40 text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                     <CheckCircle2 size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Mobile Phone Verified</h3>
-                    <p className="text-xs text-emerald-300 font-mono mt-0.5">
+                    <h3 className="text-sm font-semibold text-ink">Mobile Phone Verified</h3>
+                    <p className="text-xs text-emerald-600 mt-0.5">
                       {summary?.phone?.phone || phone} • Safe Indian Telecom Auth
                     </p>
                   </div>
@@ -660,7 +660,7 @@ const KYCVerification = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('identity')}
-                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
                   Next: Verify Identity →
                 </button>
@@ -679,13 +679,13 @@ const KYCVerification = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       Indian Mobile Number (+91)
                     </label>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-800/40 flex items-center gap-1.5">💬 WhatsApp Verification</span>
+                    <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1.5">💬 WhatsApp Verification</span>
                   </div>
                   <div className="flex gap-2">
-                    <div className="flex items-center px-3.5 bg-[#1B1F27] border border-white/[0.1] rounded-xl text-gray-400 font-mono text-xs font-bold">
+                    <div className="flex items-center px-3.5 bg-subtle rounded-xl text-ink-muted text-xs font-semibold">
                       🇮🇳 +91
                     </div>
                     <input
@@ -694,7 +694,7 @@ const KYCVerification = () => {
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="9876543210"
                       disabled={phoneOtpSent}
-                      className="flex-1 bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none font-mono tracking-wider transition"
+                      className="flex-1 bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none transition"
                     />
                     {!phoneOtpSent && (
                       <button
@@ -704,41 +704,41 @@ const KYCVerification = () => {
                           handleSendPhoneOtp();
                         }}
                         disabled={phoneOtpLoading || phone.length < 10}
-                        className={`px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0 transition flex items-center gap-1.5 shadow-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/50`}
+                        className={`px-5 py-3 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0 transition flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white`}
                       >
                         {phoneOtpLoading ? <Loader2 size={14} className="animate-spin" /> : <span>Send WhatsApp OTP</span>}
                       </button>
                     )}
                   </div>
-                  <span className="text-[10px] text-gray-500 block">
+                  <span className="text-xs text-ink-faint block">
                     Only 1 Nestify account per Indian mobile number is permitted to prevent duplicate fake accounts.
                   </span>
                 </div>
 
                 {phoneOtpSent && (
-                  <div className="p-4 bg-[#14151b] border border-[#2b2d3c] rounded-2xl space-y-3">
+                  <div className="p-4 bg-subtle rounded-2xl space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-semibold uppercase text-gray-400">
+                      <span className="text-xs font-semibold text-ink-muted">
                         Enter 6-Digit WhatsApp Verification Code
                       </span>
                       {phoneResendTimer > 0 ? (
-                        <span className="text-[10px] text-gray-500 font-mono">Resend in {phoneResendTimer}s</span>
+                        <span className="text-xs text-ink-faint ">Resend in {phoneResendTimer}s</span>
                       ) : (
-                        <button type="button" onClick={handleSendPhoneOtp} className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 transition cursor-pointer">Resend Code on WhatsApp</button>
+                        <button type="button" onClick={handleSendPhoneOtp} className="text-xs font-semibold text-emerald-600 hover:text-emerald-600 transition cursor-pointer">Resend Code on WhatsApp</button>
                       )}
                     </div>
 
-                    <div className="p-3 bg-emerald-950/30 border border-emerald-800/40 rounded-xl text-xs space-y-2">
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-emerald-300 font-medium flex items-center gap-1.5">
-                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                        <span className="text-emerald-600 font-medium flex items-center gap-1.5">
+                          <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                           <span>Code dispatched to +91 {phone}</span>
                         </span>
-                        <span className="text-[11px] uppercase font-bold tracking-wider bg-emerald-900/60 px-2.5 py-0.5 rounded-full text-emerald-200 border border-emerald-700/40">
+                        <span className="text-[11px] font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full text-emerald-200 border border-emerald-200">
                           WhatsApp
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-400 leading-relaxed">
+                      <p className="text-[11px] text-ink-muted leading-relaxed">
                         Please check your WhatsApp chat for the 6-digit verification code.
                       </p>
                       {whatsappLink && (
@@ -747,7 +747,7 @@ const KYCVerification = () => {
                             href={whatsappLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-black font-semibold text-xs uppercase tracking-wider rounded-xl shadow-lg transition hover:scale-[1.02] cursor-pointer"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-xs rounded-xl shadow-lg transition hover:scale-[1.02] cursor-pointer"
                           >
                             <span>💬 Open WhatsApp To View Your OTP</span>
                           </a>
@@ -762,12 +762,12 @@ const KYCVerification = () => {
                         value={phoneOtp}
                         onChange={(e) => setPhoneOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="••••••"
-                        className="flex-1 bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-base tracking-wider font-mono font-semibold text-center rounded-xl py-2.5 outline-none"
+                        className="flex-1 bg-subtle border border-line focus:border-red-500 text-ink text-base font-semibold text-center rounded-xl py-2.5 outline-none"
                       />
                       <button
                         type="submit"
                         disabled={phoneVerifyLoading || phoneOtp.length < 6}
-                        className="btn-executive px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0"
+                        className="btn-executive px-6 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
                       >
                         {phoneVerifyLoading ? <Loader2 size={14} className="animate-spin" /> : 'Verify Code'}
                       </button>
@@ -785,24 +785,24 @@ const KYCVerification = () => {
         {activeTab === 'identity' && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <ShieldCheck size={18} className="text-red-500" />
                 Government Identity &amp; Aadhaar Verification
               </h2>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Matches your legal full name and date of birth. In accordance with Indian UIDAI &amp; IT Act regulations, we practice strict data minimization and store only your verification result and masked ID.
               </p>
             </div>
 
             {summary?.identity?.status === 'VERIFIED' ? (
-              <div className="p-6 bg-emerald-950/30 border border-emerald-800/40 rounded-2xl flex items-center justify-between gap-4">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-emerald-900/40 text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                     <CheckCircle2 size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Government Identity Authenticated</h3>
-                    <p className="text-xs text-emerald-300 font-mono mt-0.5">
+                    <h3 className="text-sm font-semibold text-ink">Government Identity Authenticated</h3>
+                    <p className="text-xs text-emerald-600 mt-0.5">
                       {summary?.identity?.docType || 'AADHAAR'} • Masked ID: {summary?.identity?.maskedId || 'XXXX-XXXX-VERIFIED'} • Name Matched
                     </p>
                   </div>
@@ -810,7 +810,7 @@ const KYCVerification = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('selfie')}
-                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
                   Next: Live Selfie →
                 </button>
@@ -820,13 +820,13 @@ const KYCVerification = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Doc Type */}
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       Government Document Type
                     </label>
                     <select
                       value={docType}
                       onChange={(e) => setDocType(e.target.value)}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
                     >
                       <option value="AADHAAR">🇮🇳 Government Aadhaar Card</option>
                       <option value="PAN">💳 Permanent Account Number (PAN)</option>
@@ -838,7 +838,7 @@ const KYCVerification = () => {
 
                   {/* ID Number */}
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       {docType === 'AADHAAR' ? 'Aadhaar Number (Last 4 Digits or 12 Digits)' : 'ID Document Number'}
                     </label>
                     <input
@@ -846,7 +846,7 @@ const KYCVerification = () => {
                       value={idNumber}
                       onChange={(e) => setIdNumber(e.target.value)}
                       placeholder={docType === 'AADHAAR' ? 'XXXX-XXXX-4321' : 'ABCDE1234F'}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none font-mono"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none "
                     />
                   </div>
                 </div>
@@ -854,7 +854,7 @@ const KYCVerification = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name Matching */}
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       Full Legal Name (As printed on Document)
                     </label>
                     <input
@@ -862,66 +862,66 @@ const KYCVerification = () => {
                       value={fullNameOnDoc}
                       onChange={(e) => setFullNameOnDoc(e.target.value)}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none"
                     />
                   </div>
 
                   {/* DOB Matching */}
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       Date of Birth
                     </label>
                     <input
                       type="date"
                       value={dobOnDoc}
                       onChange={(e) => setDobOnDoc(e.target.value)}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
                     />
                   </div>
                 </div>
 
                 {/* Document Photo Upload */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                  <label className="text-xs font-semibold text-ink-muted block">
                     Upload ID Photo or Aadhaar QR Scan (Optional for Instant Audit)
                   </label>
                   {idFilePreview ? (
-                    <div className="p-3 bg-[#131418] border border-[#2b2d38] rounded-xl flex items-center justify-between">
+                    <div className="p-3 bg-subtle rounded-xl flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <img src={idFilePreview} alt="ID preview" className="w-12 h-12 object-cover rounded-lg border border-[#383a48]" />
+                        <img src={idFilePreview} alt="ID preview" className="w-12 h-12 object-cover rounded-lg border border-line" />
                         <div>
-                          <span className="text-xs font-bold text-white block">{idFile?.name}</span>
-                          <span className="text-[10px] text-gray-400 font-mono">{(idFile?.size / 1024).toFixed(1)} KB</span>
+                          <span className="text-xs font-semibold text-ink block">{idFile?.name}</span>
+                          <span className="text-xs text-ink-muted ">{(idFile?.size / 1024).toFixed(1)} KB</span>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => { setIdFile(null); setIdFilePreview(null); }}
-                        className="p-1.5 text-gray-400 hover:text-white"
+                        className="p-1.5 text-ink-muted hover:text-ink"
                       >
                         <X size={16} />
                       </button>
                     </div>
                   ) : (
-                    <label className="border-2 border-dashed border-white/[0.1] hover:border-red-500/60 bg-[#1c1d24] rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition">
-                      <Upload size={20} className="text-gray-400 mb-2" />
-                      <span className="text-xs font-bold text-gray-300">Click to upload document photo or QR scan</span>
-                      <span className="text-[10px] text-gray-500 mt-0.5">JPG, PNG or PDF under 5MB</span>
+                    <label className="border-2 border-dashed border-line hover:border-red-200 bg-subtle rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition">
+                      <Upload size={20} className="text-ink-muted mb-2" />
+                      <span className="text-xs font-semibold text-ink-soft">Click to upload document photo or QR scan</span>
+                      <span className="text-xs text-ink-faint mt-0.5">JPG, PNG or PDF under 5MB</span>
                       <input type="file" onChange={handleIdFileChange} accept="image/*,application/pdf" className="hidden" />
                     </label>
                   )}
                 </div>
 
                 {/* Consent Checkbox */}
-                <div className="p-3.5 bg-[#121318] border border-[#262833] rounded-xl">
-                  <label className="flex items-start gap-2.5 cursor-pointer text-xs text-gray-300">
+                <div className="p-3.5 bg-subtle rounded-xl">
+                  <label className="flex items-start gap-2.5 cursor-pointer text-xs text-ink-soft">
                     <input
                       type="checkbox"
                       checked={consentGiven}
                       onChange={(e) => setConsentGiven(e.target.checked)}
-                      className="w-4 h-4 mt-0.5 rounded border-white/[0.1] text-red-500 focus:ring-red-500 accent-red-500 cursor-pointer shrink-0"
+                      className="w-4 h-4 mt-0.5 rounded border-line text-red-500 focus:ring-red-500 accent-red-500 cursor-pointer shrink-0"
                     />
-                    <span className="text-[11px] leading-relaxed text-gray-400">
+                    <span className="text-[11px] leading-relaxed text-ink-muted">
                       I voluntarily provide my identity details and consent to Nestify verifying my name and details solely for resident safety, fraud prevention, and co-living agreement verification. I understand my sensitive data is masked and never sold.
                     </span>
                   </label>
@@ -930,7 +930,7 @@ const KYCVerification = () => {
                 <button
                   type="submit"
                   disabled={identityLoading || !fullNameOnDoc}
-                  className="w-full btn-executive py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full btn-executive py-3.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {identityLoading ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                   <span>Verify Identity &amp; Authenticate</span>
@@ -946,24 +946,24 @@ const KYCVerification = () => {
         {activeTab === 'selfie' && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <Camera size={18} className="text-red-500" />
                 Live Selfie &amp; Liveness Detection
               </h2>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Captures a live snapshot with liveness confirmation to prevent photo-based impersonation or stolen ID abuse.
               </p>
             </div>
 
             {summary?.selfie?.isVerified ? (
-              <div className="p-6 bg-emerald-950/30 border border-emerald-800/40 rounded-2xl flex items-center justify-between gap-4">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-emerald-900/40 text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                     <CheckCircle2 size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Live Liveness &amp; Selfie Verified</h3>
-                    <p className="text-xs text-emerald-300 font-mono mt-0.5">
+                    <h3 className="text-sm font-semibold text-ink">Live Liveness &amp; Selfie Verified</h3>
+                    <p className="text-xs text-emerald-600 mt-0.5">
                       Liveness Score: {summary?.selfie?.livenessScore || 98}% • Anti-Impersonation Cleared
                     </p>
                   </div>
@@ -971,14 +971,14 @@ const KYCVerification = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('emergency')}
-                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
                   Next: Emergency Contact →
                 </button>
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="relative max-w-sm mx-auto aspect-square bg-[#101116] border-2 border-[#2b2d3a] rounded-2xl overflow-hidden flex items-center justify-center">
+                <div className="relative max-w-sm mx-auto aspect-square bg-subtle border-2 border-line rounded-2xl overflow-hidden flex items-center justify-center">
                   {capturedSelfie ? (
                     <img src={capturedSelfie} alt="Captured Selfie" className="w-full h-full object-cover" />
                   ) : isCameraActive ? (
@@ -986,8 +986,8 @@ const KYCVerification = () => {
                       <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
                       {/* Face Positioning Oval Guide */}
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="w-48 h-60 border-2 border-dashed border-red-500/80 rounded-full animate-pulse flex items-end justify-center pb-4">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/60 px-2.5 py-0.5 rounded-full text-white">
+                        <div className="w-48 h-60 border-2 border-dashed border-red-200 rounded-full animate-pulse flex items-end justify-center pb-4">
+                          <span className="text-xs font-semibold bg-surface/95 shadow-sm px-2.5 py-0.5 rounded-full text-ink">
                             Fit Face Inside Oval
                           </span>
                         </div>
@@ -995,10 +995,10 @@ const KYCVerification = () => {
                     </>
                   ) : (
                     <div className="text-center p-6 space-y-3">
-                      <div className="w-16 h-16 mx-auto rounded-full bg-[#1e2029] flex items-center justify-center text-gray-400">
+                      <div className="w-16 h-16 mx-auto rounded-full bg-subtle flex items-center justify-center text-ink-muted">
                         <Camera size={28} />
                       </div>
-                      <p className="text-xs text-gray-400 max-w-xs mx-auto">
+                      <p className="text-xs text-ink-muted max-w-xs mx-auto">
                         Click below to open your camera. Keep your head straight and centered inside the oval guide.
                       </p>
                     </div>
@@ -1011,7 +1011,7 @@ const KYCVerification = () => {
                     <button
                       type="button"
                       onClick={startCamera}
-                      className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                      className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer"
                     >
                       <Camera size={14} />
                       <span>Start Live Camera</span>
@@ -1023,7 +1023,7 @@ const KYCVerification = () => {
                       <button
                         type="button"
                         onClick={captureSnapshot}
-                        className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                        className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer"
                       >
                         <Check size={14} />
                         <span>Capture Live Photo</span>
@@ -1031,7 +1031,7 @@ const KYCVerification = () => {
                       <button
                         type="button"
                         onClick={stopCamera}
-                        className="px-4 py-3 bg-[#24252e] hover:bg-[#32333f] text-gray-300 rounded-xl text-xs font-bold cursor-pointer"
+                        className="px-4 py-3 bg-subtle hover:bg-muted text-ink-soft rounded-xl text-xs font-semibold cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -1044,7 +1044,7 @@ const KYCVerification = () => {
                         type="button"
                         onClick={handleVerifySelfie}
                         disabled={selfieLoading}
-                        className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                        className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                       >
                         {selfieLoading ? <Loader2 size={14} className="animate-spin" /> : <ShieldCheck size={14} />}
                         <span>Confirm &amp; Verify Liveness</span>
@@ -1052,7 +1052,7 @@ const KYCVerification = () => {
                       <button
                         type="button"
                         onClick={() => { setCapturedSelfie(null); startCamera(); }}
-                        className="px-4 py-3 bg-[#24252e] hover:bg-[#32333f] text-gray-300 rounded-xl text-xs font-bold cursor-pointer"
+                        className="px-4 py-3 bg-subtle hover:bg-muted text-ink-soft rounded-xl text-xs font-semibold cursor-pointer"
                       >
                         Retake Photo
                       </button>
@@ -1070,24 +1070,24 @@ const KYCVerification = () => {
         {activeTab === 'emergency' && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <HeartPulse size={18} className="text-red-500" />
                 Emergency Contact Verification
               </h2>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Provides a verified guardian or family contact in case of medical emergency or building safety notice. A quick SMS OTP verifies the contact's reachability.
               </p>
             </div>
 
             {summary?.emergencyContact?.isVerified ? (
-              <div className="p-6 bg-emerald-950/30 border border-emerald-800/40 rounded-2xl flex items-center justify-between gap-4">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-emerald-900/40 text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                     <CheckCircle2 size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">Emergency Contact Verified</h3>
-                    <p className="text-xs text-emerald-300 font-mono mt-0.5">
+                    <h3 className="text-sm font-semibold text-ink">Emergency Contact Verified</h3>
+                    <p className="text-xs text-emerald-600 mt-0.5">
                       {summary?.emergencyContact?.name} ({summary?.emergencyContact?.relation}) • {summary?.emergencyContact?.phone}
                     </p>
                   </div>
@@ -1095,7 +1095,7 @@ const KYCVerification = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('student_work')}
-                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
                   Next: Student / Pro →
                 </button>
@@ -1104,22 +1104,22 @@ const KYCVerification = () => {
               <form onSubmit={emergencyOtpSent ? handleVerifyEmergencyOtp : handleSendEmergencyOtp} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1.5 sm:col-span-1">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">Contact Full Name</label>
+                    <label className="text-xs font-semibold text-ink-muted block">Contact Full Name</label>
                     <input
                       type="text"
                       value={emergencyName}
                       onChange={(e) => setEmergencyName(e.target.value)}
                       placeholder="e.g. Sunita Sharma"
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5 sm:col-span-1">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">Relationship</label>
+                    <label className="text-xs font-semibold text-ink-muted block">Relationship</label>
                     <select
                       value={emergencyRelation}
                       onChange={(e) => setEmergencyRelation(e.target.value)}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none cursor-pointer"
                     >
                       {RELATION_OPTIONS.map(opt => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1128,13 +1128,13 @@ const KYCVerification = () => {
                   </div>
 
                   <div className="space-y-1.5 sm:col-span-1">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">Contact Mobile (+91)</label>
+                    <label className="text-xs font-semibold text-ink-muted block">Contact Mobile (+91)</label>
                     <input
                       type="tel"
                       value={emergencyPhone}
                       onChange={(e) => setEmergencyPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="9876543211"
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none font-mono"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none "
                     />
                   </div>
                 </div>
@@ -1143,7 +1143,7 @@ const KYCVerification = () => {
                   <button
                     type="submit"
                     disabled={emergencySending || !emergencyName || emergencyPhone.length < 10}
-                    className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                    className="btn-executive px-6 py-3 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50 flex items-center gap-2"
                   >
                     {emergencySending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                     <span>Send Verification Code to Emergency Contact</span>
@@ -1151,35 +1151,35 @@ const KYCVerification = () => {
                 )}
 
                 {emergencyOtpSent && (
-                  <div className="p-4 bg-[#14151b] border border-[#2b2d3c] rounded-2xl space-y-3">
+                  <div className="p-4 bg-subtle rounded-2xl space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-semibold uppercase text-gray-400">
+                      <span className="text-xs font-semibold text-ink-muted">
                         Enter 6-Digit Code Received by {emergencyName}
                       </span>
                       {emergencyResendTimer > 0 ? (
-                        <span className="text-[10px] text-gray-500 font-mono">Resend in {emergencyResendTimer}s</span>
+                        <span className="text-xs text-ink-faint ">Resend in {emergencyResendTimer}s</span>
                       ) : (
                         <button
                           type="button"
                           onClick={handleSendEmergencyOtp}
-                          className="text-[10px] font-bold text-red-400 hover:text-red-300 transition cursor-pointer"
+                          className="text-xs font-semibold text-red-600 hover:text-red-600 transition cursor-pointer"
                         >
                           Resend Code
                         </button>
                       )}
                     </div>
 
-                    <div className="p-3 bg-emerald-950/30 border border-emerald-800/40 rounded-xl text-xs space-y-1">
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-emerald-300 font-medium flex items-center gap-1.5">
-                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                        <span className="text-emerald-600 font-medium flex items-center gap-1.5">
+                          <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                           <span>Code dispatched to +91 {emergencyPhone}</span>
                         </span>
-                        <span className="text-[11px] uppercase font-bold tracking-wider bg-emerald-900/60 px-2 py-0.5 rounded-full text-emerald-200 border border-emerald-700/40">
+                        <span className="text-[11px] font-semibold bg-emerald-50 px-2 py-0.5 rounded-full text-emerald-200 border border-emerald-200">
                           Live SMS
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-400">
+                      <p className="text-[11px] text-ink-muted">
                         Please ask {emergencyName} for the 6-digit verification code received on their phone.
                       </p>
                     </div>
@@ -1191,12 +1191,12 @@ const KYCVerification = () => {
                         value={emergencyOtp}
                         onChange={(e) => setEmergencyOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="••••••"
-                        className="flex-1 bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-base tracking-wider font-mono font-semibold text-center rounded-xl py-2.5 outline-none"
+                        className="flex-1 bg-subtle border border-line focus:border-red-500 text-ink text-base font-semibold text-center rounded-xl py-2.5 outline-none"
                       />
                       <button
                         type="submit"
                         disabled={emergencyVerifying || emergencyOtp.length < 6}
-                        className="btn-executive px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0"
+                        className="btn-executive px-6 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
                       >
                         {emergencyVerifying ? <Loader2 size={14} className="animate-spin" /> : 'Confirm Contact'}
                       </button>
@@ -1214,26 +1214,26 @@ const KYCVerification = () => {
         {activeTab === 'student_work' && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-ink flex items-center gap-2">
                 <GraduationCap size={18} className="text-red-500" />
                 Student &amp; Working Professional Verification (Optional)
               </h2>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Unlocks exclusive student-only or IT-professional co-living residences and special rental subsidies.
               </p>
             </div>
 
             {summary?.studentOrWork?.status === 'VERIFIED' ? (
-              <div className="p-6 bg-emerald-950/30 border border-emerald-800/40 rounded-2xl flex items-center justify-between gap-4">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-emerald-900/40 text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                     <CheckCircle2 size={24} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">
+                    <h3 className="text-sm font-semibold text-ink">
                       {summary?.studentOrWork?.category === 'STUDENT' ? 'Student Verified 🎓' : 'Working Professional Verified 💼'}
                     </h3>
-                    <p className="text-xs text-emerald-300 font-mono mt-0.5">
+                    <p className="text-xs text-emerald-600 mt-0.5">
                       {summary?.studentOrWork?.organizationName}
                       {summary?.studentOrWork?.workEmail ? ` • ${summary.studentOrWork.workEmail}` : ''}
                     </p>
@@ -1241,9 +1241,9 @@ const KYCVerification = () => {
                 </div>
                 <Link
                   to="/profile"
-                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider"
+                  className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold "
                 >
-                  Back to Profile
+                  Back to profile
                 </Link>
               </div>
             ) : (
@@ -1253,10 +1253,10 @@ const KYCVerification = () => {
                   <button
                     type="button"
                     onClick={() => setWorkCategory('STUDENT')}
-                    className={`py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer border ${
+                    className={`py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer border ${
                       workCategory === 'STUDENT'
-                        ? 'bg-red-950/50 border-red-500 text-white'
-                        : 'bg-[#202020] border-[#333333] text-gray-400 hover:text-white'
+                        ? 'bg-red-50 border-red-500 text-white'
+                        : 'bg-subtle border-line text-ink-muted hover:text-ink'
                     }`}
                   >
                     <GraduationCap size={16} />
@@ -1266,10 +1266,10 @@ const KYCVerification = () => {
                   <button
                     type="button"
                     onClick={() => setWorkCategory('WORKING_PROFESSIONAL')}
-                    className={`py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer border ${
+                    className={`py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer border ${
                       workCategory === 'WORKING_PROFESSIONAL'
-                        ? 'bg-red-950/50 border-red-500 text-white'
-                        : 'bg-[#202020] border-[#333333] text-gray-400 hover:text-white'
+                        ? 'bg-red-50 border-red-500 text-white'
+                        : 'bg-subtle border-line text-ink-muted hover:text-ink'
                     }`}
                   >
                     <Briefcase size={16} />
@@ -1279,7 +1279,7 @@ const KYCVerification = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       {workCategory === 'STUDENT' ? 'College / University Name *' : 'Company / Employer Name *'}
                     </label>
                     <input
@@ -1287,12 +1287,12 @@ const KYCVerification = () => {
                       value={organizationName}
                       onChange={(e) => setOrganizationName(e.target.value)}
                       placeholder={workCategory === 'STUDENT' ? 'e.g. IIT Delhi' : 'e.g. Google India'}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       {workCategory === 'STUDENT' ? 'Degree / Course' : 'Job Title / Designation'}
                     </label>
                     <input
@@ -1300,7 +1300,7 @@ const KYCVerification = () => {
                       value={designationOrCourse}
                       onChange={(e) => setDesignationOrCourse(e.target.value)}
                       placeholder={workCategory === 'STUDENT' ? 'e.g. B.Tech Computer Science' : 'e.g. Software Engineer'}
-                      className="w-full bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none"
+                      className="w-full bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none"
                     />
                   </div>
                 </div>
@@ -1308,7 +1308,7 @@ const KYCVerification = () => {
                 {/* Corporate Email (If Working Professional) */}
                 {workCategory === 'WORKING_PROFESSIONAL' && (
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                    <label className="text-xs font-semibold text-ink-muted block">
                       Corporate Work Email (Optional instant email verification)
                     </label>
                     <div className="flex gap-2">
@@ -1317,33 +1317,33 @@ const KYCVerification = () => {
                         value={workEmail}
                         onChange={(e) => setWorkEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="flex-1 bg-[#1B1F27] border border-white/[0.1] focus:border-red-500 text-white text-xs font-bold rounded-xl py-3 px-3.5 outline-none font-mono"
+                        className="flex-1 bg-subtle border border-line focus:border-red-500 text-ink text-xs font-semibold rounded-xl py-3 px-3.5 outline-none "
                       />
                       <button
                         type="button"
                         onClick={handleSendWorkEmailOtp}
                         disabled={workEmailSending || !workEmail.includes('@')}
-                        className="btn-executive px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider shrink-0 disabled:opacity-50 cursor-pointer"
+                        className="btn-executive px-4 py-2.5 rounded-xl text-xs font-semibold shrink-0 disabled:opacity-50 cursor-pointer"
                       >
                         {workEmailSending ? <Loader2 size={14} className="animate-spin" /> : 'Send Code'}
                       </button>
                     </div>
 
                     {workEmailOtpSent && (
-                      <div className="p-3 bg-[#13141b] border border-[#2b2d3d] rounded-xl flex items-center gap-2 mt-2">
+                      <div className="p-3 bg-subtle rounded-xl flex items-center gap-2 mt-2">
                         <input
                           type="text"
                           maxLength={6}
                           value={workEmailOtp}
                           onChange={(e) => setWorkEmailOtp(e.target.value)}
                           placeholder="Code"
-                          className="w-28 bg-[#1B1F27] border border-white/[0.1] text-white text-xs font-mono font-bold text-center rounded-lg py-2"
+                          className="w-28 bg-subtle text-ink text-xs font-semibold text-center rounded-lg py-2"
                         />
                         <button
                           type="button"
                           onClick={handleVerifyWorkEmailOtp}
                           disabled={workEmailVerifying || !workEmailOtp}
-                          className="btn-executive px-3 py-2 rounded-lg text-xs font-bold shrink-0 cursor-pointer"
+                          className="btn-executive px-3 py-2 rounded-lg text-xs font-semibold shrink-0 cursor-pointer"
                         >
                           {workEmailVerifying ? <Loader2 size={12} className="animate-spin" /> : 'Verify'}
                         </button>
@@ -1354,31 +1354,31 @@ const KYCVerification = () => {
 
                 {/* ID Card Upload */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-semibold uppercase text-gray-400 block">
+                  <label className="text-xs font-semibold text-ink-muted block">
                     Upload {workCategory === 'STUDENT' ? 'Student ID Card' : 'Company Employee ID Card / Badge'}
                   </label>
                   {workIdPreview ? (
-                    <div className="p-3 bg-[#131418] border border-[#2b2d38] rounded-xl flex items-center justify-between">
+                    <div className="p-3 bg-subtle rounded-xl flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <img src={workIdPreview} alt="Work ID preview" className="w-12 h-12 object-cover rounded-lg border border-[#383a48]" />
+                        <img src={workIdPreview} alt="Work ID preview" className="w-12 h-12 object-cover rounded-lg border border-line" />
                         <div>
-                          <span className="text-xs font-bold text-white block">{workIdFile?.name}</span>
-                          <span className="text-[10px] text-gray-400 font-mono">{(workIdFile?.size / 1024).toFixed(1)} KB</span>
+                          <span className="text-xs font-semibold text-ink block">{workIdFile?.name}</span>
+                          <span className="text-xs text-ink-muted ">{(workIdFile?.size / 1024).toFixed(1)} KB</span>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => { setWorkIdFile(null); setWorkIdPreview(null); }}
-                        className="p-1.5 text-gray-400 hover:text-white"
+                        className="p-1.5 text-ink-muted hover:text-ink"
                       >
                         <X size={16} />
                       </button>
                     </div>
                   ) : (
-                    <label className="border-2 border-dashed border-white/[0.1] hover:border-red-500/60 bg-[#1c1d24] rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition">
-                      <Upload size={20} className="text-gray-400 mb-2" />
-                      <span className="text-xs font-bold text-gray-300">Click to upload ID photo</span>
-                      <span className="text-[10px] text-gray-500 mt-0.5">JPG or PNG under 5MB</span>
+                    <label className="border-2 border-dashed border-line hover:border-red-200 bg-subtle rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition">
+                      <Upload size={20} className="text-ink-muted mb-2" />
+                      <span className="text-xs font-semibold text-ink-soft">Click to upload ID photo</span>
+                      <span className="text-xs text-ink-faint mt-0.5">JPG or PNG under 5MB</span>
                       <input type="file" onChange={handleWorkIdFileChange} accept="image/*,application/pdf" className="hidden" />
                     </label>
                   )}
@@ -1387,7 +1387,7 @@ const KYCVerification = () => {
                 <button
                   type="submit"
                   disabled={workLoading || !organizationName}
-                  className="w-full btn-executive py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full btn-executive py-3.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {workLoading ? <Loader2 size={16} className="animate-spin" /> : <GraduationCap size={16} />}
                   <span>Save &amp; Activate Professional Profile</span>

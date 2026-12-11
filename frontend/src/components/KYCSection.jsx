@@ -47,15 +47,15 @@ const KYCSection = ({ user }) => {
   ];
 
   return (
-    <section className="bg-[#15181E] rounded-2xl p-6 sm:p-8 border border-white/[0.08] text-white shadow-xl space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+    <section className="bg-surface rounded-2xl p-6 sm:p-8 border border-line text-ink shadow-[var(--shadow-card)] space-y-6">
+      <div className="flex items-center justify-between pb-4 border-b border-line">
         <div>
-          <span className="text-[10px] font-semibold uppercase text-red-500 tracking-wider block">5-Pillar Verification</span>
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">Trust &amp; Verification Center</h3>
+          <span className="text-xs font-semibold text-red-500 block">5-Pillar Verification</span>
+          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Trust &amp; Verification Center</h3>
         </div>
         <Link
           to="/verify-identity"
-          className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5"
+          className="btn-executive px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
         >
           <span>Open Verification Hub</span>
           <ArrowRight size={14} />
@@ -69,27 +69,27 @@ const KYCSection = ({ user }) => {
             to={`/verify-identity?tab=${item.id}`}
             className={`p-3.5 rounded-xl border flex items-start gap-3 transition cursor-pointer ${
               item.verified 
-                ? 'bg-emerald-950/20 border-emerald-800/40 hover:bg-emerald-950/30' 
-                : 'bg-[#1e1f26] border-[#2c2d38] hover:border-red-500/50'
+                ? 'bg-emerald-50 border-emerald-200 hover:bg-emerald-50' 
+                : 'bg-subtle border-line hover:border-red-200'
             }`}
           >
             <div className={`p-2 rounded-lg mt-0.5 shrink-0 ${
-              item.verified ? 'bg-emerald-900/40 text-emerald-400' : 'bg-[#292a36] text-gray-400'
+              item.verified ? 'bg-emerald-50 text-emerald-600' : 'bg-subtle text-ink-muted'
             }`}>
               {item.icon}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-white truncate">{item.label}</span>
+                <span className="text-xs font-semibold text-ink truncate">{item.label}</span>
                 {item.verified ? (
-                  <span className="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
+                  <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                     <CheckCircle2 size={11} /> Verified
                   </span>
                 ) : (
-                  <span className="text-[11px] font-bold text-red-400 uppercase">Action Req</span>
+                  <span className="text-[11px] font-semibold text-red-600 ">Action Req</span>
                 )}
               </div>
-              <p className="text-[11px] text-gray-400 truncate mt-0.5">{item.desc}</p>
+              <p className="text-[11px] text-ink-muted truncate mt-0.5">{item.desc}</p>
             </div>
           </Link>
         ))}
