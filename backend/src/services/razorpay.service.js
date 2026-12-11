@@ -5,7 +5,18 @@ import crypto from 'crypto';
  * Returns whether Razorpay has been configured with live/test API keys
  */
 export const isRazorpayConfigured = () => {
-  return !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+  const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
+  const secret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+  // Placeholder values such as "your_razorpay_key_id" do not count as configured.
+  return keyId.startsWith('rzp_') && secret.length > 0 && !secret.startsWith('your');
+};
+
+/**
+ * Simulated (mock) payments are a developer convenience only. They are never
+ * accepted in production, and never when real Razorpay keys are configured.
+ */
+export const isSandboxAllowed = () => {
+  return !isRazorpayConfigured() && process.env.NODE_ENV !== 'production';
 };
 
 /**
@@ -66,6 +77,10 @@ export const createRazorpayOrder = async ({ amount, currency = 'INR', receipt, n
     };
   }
 
+  if (!isSandboxAllowed()) {
+    throw new Error('Payment gateway is not configured.');
+  }
+
   // Developer Fallback Sandbox Mode when API keys are not yet configured in .env
   const mockOrderId = `order_mock_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
   return {
@@ -108,11 +123,16 @@ export const verifyRazorpayPayment = ({ razorpay_order_id, razorpay_payment_id, 
     return crypto.timingSafeEqual(expectedBuffer, signatureBuffer);
   }
 
-  // Sandbox fallback: Accept simulated orders or valid mock signatures
-  if (razorpay_order_id.startsWith('order_mock_') || razorpay_payment_id.startsWith('pay_mock_')) {
+  // Sandbox fallback (development only): accept simulated mock orders. The
+  // order itself must still exist as a server-created PaymentOrder for a
+  // booking to be confirmed.
+  if (
+    isSandboxAllowed() &&
+    razorpay_order_id.startsWith('order_mock_') &&
+    razorpay_payment_id.startsWith('pay_mock_')
+  ) {
     return true;
   }
 
-  // In development without secret, accept if signature is provided
-  return Boolean(razorpay_signature);
+  return false;
 };

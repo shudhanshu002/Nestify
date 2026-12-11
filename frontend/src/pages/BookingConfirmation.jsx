@@ -111,8 +111,8 @@ const BookingConfirmation = () => {
 
     try {
       // 1. Create Razorpay Payment Order on Backend
+      // The server computes the amount from the room price and dates.
       const orderRes = await API.post('/payments/create-order', {
-        amount: grandTotal,
         purpose: 'BOOKING',
         metadata: {
           propertyId: property._id,
@@ -141,7 +141,6 @@ const BookingConfirmation = () => {
               room: room._id,
               checkInDate: checkIn,
               checkOutDate: checkOut,
-              totalAmount: grandTotal,
               idempotencyKey: idempotencyKeyRef.current,
               razorpay_order_id: paymentResponse.razorpay_order_id,
               razorpay_payment_id: paymentResponse.razorpay_payment_id,

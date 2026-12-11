@@ -5,6 +5,11 @@ import {
   isRazorpayConfigured 
 } from '../services/razorpay.service.js';
 import User from '../models/user.model.js';
+import Room from '../models/room.model.js';
+import Booking from '../models/booking.model.js';
+import PaymentOrder from '../models/paymentOrder.model.js';
+import mongoose from 'mongoose';
+import { computeStayAmount, computeExtensionAmount } from '../services/pricing.service.js';
 
 // @desc    Get public Razorpay configuration for client checkout
 // @route   GET /api/v1/payments/config
@@ -29,13 +34,10 @@ export const getPaymentConfig = async (req, res, next) => {
 // @access  Private
 export const createPaymentOrder = async (req, res, next) => {
   try {
-    const { amount, purpose = 'BOOKING', referenceId, metadata = {} } = req.body;
+    const { purpose = 'BOOKING', referenceId, metadata = {} } = req.body;
 
-    if (!amount || Number(amount) <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Valid payment amount is required.'
-      });
+    if (!['BOOKING', 'EXTENSION'].includes(purpose)) {
+      return res.status(400).json({ success: false, message: 'Unsupported payment purpose.' });
     }
 
     // Check mandatory resident verification before creating booking payment order
@@ -58,24 +60,89 @@ export const createPaymentOrder = async (req, res, next) => {
       }
     }
 
+    // The amount is always computed on the server from the stored room price.
+    // Any `amount` sent by the client is ignored.
+    let orderRecord;
+    if (purpose === 'BOOKING') {
+      const { roomId, checkInDate, checkOutDate } = metadata;
+      if (!roomId || !mongoose.Types.ObjectId.isValid(roomId) || !checkInDate || !checkOutDate) {
+        return res.status(400).json({ success: false, message: 'Room and stay dates are required.' });
+      }
+      const room = await Room.findById(roomId);
+      if (!room) return res.status(404).json({ success: false, message: 'Room not found' });
+
+      let price;
+      try {
+        price = computeStayAmount(room, checkInDate, checkOutDate);
+      } catch {
+        return res.status(400).json({ success: false, message: 'Invalid stay dates or room price.' });
+      }
+
+      orderRecord = {
+        purpose,
+        amount: price.total,
+        property: room.property,
+        room: room._id,
+        checkInDate: new Date(checkInDate),
+        checkOutDate: new Date(checkOutDate)
+      };
+    } else {
+      const bookingId = referenceId || metadata.bookingId;
+      const { newCheckOutDate } = metadata;
+      if (!bookingId || !mongoose.Types.ObjectId.isValid(bookingId) || !newCheckOutDate) {
+        return res.status(400).json({ success: false, message: 'Booking and new check-out date are required.' });
+      }
+      const booking = await Booking.findById(bookingId).populate('room');
+      if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
+      if (booking.tenant.toString() !== req.user._id.toString()) {
+        return res.status(403).json({ success: false, message: 'Unauthorized' });
+      }
+      if (!['CHECKED_IN', 'CONFIRMED'].includes(booking.status)) {
+        return res.status(400).json({ success: false, message: 'Stay extension is only available for active or confirmed stays.' });
+      }
+
+      let ext;
+      try {
+        ext = computeExtensionAmount(booking.room, booking, newCheckOutDate);
+      } catch {
+        return res.status(400).json({ success: false, message: 'New check-out date must be later than your current check-out date.' });
+      }
+
+      orderRecord = {
+        purpose,
+        amount: ext.additionalAmount,
+        property: booking.property,
+        room: booking.room?._id,
+        booking: booking._id,
+        checkInDate: booking.checkInDate,
+        checkOutDate: ext.targetCheckOut
+      };
+    }
+
     const receipt = `RCPT-${purpose.slice(0, 4)}-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const order = await createRazorpayOrder({
-      amount: Number(amount),
+      amount: orderRecord.amount,
       currency: 'INR',
       receipt,
       notes: {
         userId: req.user._id.toString(),
-        userEmail: req.user.email,
         purpose,
-        referenceId: referenceId || '',
-        ...metadata
+        referenceId: (orderRecord.booking || orderRecord.room || '').toString()
       }
+    });
+
+    await PaymentOrder.create({
+      ...orderRecord,
+      orderId: order.id,
+      user: req.user._id,
+      currency: 'INR',
+      isSimulated: !!order.isSimulated
     });
 
     res.status(200).json({
       success: true,
-      data: order
+      data: { ...order, amountInr: orderRecord.amount }
     });
   } catch (error) {
     next(error);

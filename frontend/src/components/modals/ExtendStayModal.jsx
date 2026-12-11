@@ -57,16 +57,51 @@ const ExtendStayModal = ({ booking, onClose, onSuccess }) => {
     if (!availabilityData?.available) return;
     setSubmitting(true);
     try {
-      const { data } = await API.post(`/bookings/${booking._id}/extend`, {
-        newCheckOutDate: selectedDate
+      // 1. Server prices the extension and creates the payment order
+      const orderRes = await API.post('/payments/create-order', {
+        purpose: 'EXTENSION',
+        referenceId: booking._id,
+        metadata: { newCheckOutDate: selectedDate }
       });
-      const result = data?.data || data;
-      toast.success(`🎉 Stay extended until ${new Date(selectedDate).toLocaleDateString()}! Payment of ₹${availabilityData.additionalAmount.toLocaleString()} confirmed.`);
-      if (onSuccess) onSuccess(result);
-      onClose();
+      const orderData = orderRes.data?.data;
+      if (!orderData) throw new Error('Could not initialize payment order. Please try again.');
+
+      // 2. Collect payment, then confirm the extension with the verified payment
+      await launchRazorpayCheckout({
+        order: orderData,
+        user,
+        name: 'Nestify Co-Living',
+        description: `Stay extension until ${new Date(selectedDate).toLocaleDateString()}`,
+        onSuccess: async (paymentResponse) => {
+          try {
+            const { data } = await API.post(`/bookings/${booking._id}/extend`, {
+              newCheckOutDate: selectedDate,
+              razorpay_order_id: paymentResponse.razorpay_order_id,
+              razorpay_payment_id: paymentResponse.razorpay_payment_id,
+              razorpay_signature: paymentResponse.razorpay_signature
+            });
+            const result = data?.data || data;
+            const paid = orderData.amountInr ?? availabilityData.additionalAmount;
+            toast.success(`🎉 Stay extended until ${new Date(selectedDate).toLocaleDateString()}! Payment of ₹${Number(paid).toLocaleString()} confirmed.`);
+            if (onSuccess) onSuccess(result);
+            onClose();
+          } catch (err) {
+            toast.error(err.response?.data?.message || "Failed to extend stay.");
+          } finally {
+            setSubmitting(false);
+          }
+        },
+        onDismiss: () => {
+          setSubmitting(false);
+          toast.info('Payment window closed. Your stay was not extended.');
+        },
+        onError: (payErr) => {
+          setSubmitting(false);
+          toast.error(payErr?.description || payErr?.message || 'Payment failed. Please try again.');
+        }
+      });
     } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to extend stay.");
-    } finally {
+      toast.error(err.response?.data?.message || err.message || "Failed to extend stay.");
       setSubmitting(false);
     }
   };

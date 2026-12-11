@@ -4,7 +4,8 @@ import Property from '../models/property.model.js';
 import Notification from '../models/notification.model.js';
 import Payment from '../models/payment.model.js';
 import User from '../models/user.model.js';
-import { verifyRazorpayPayment } from '../services/razorpay.service.js';
+import { claimPaymentOrder, releasePaymentOrder } from '../services/paymentOrder.service.js';
+import { computeExtensionAmount, sameDay } from '../services/pricing.service.js';
 import { 
   roomMutex, 
   checkUserDualBookingConflict, 
@@ -105,7 +106,7 @@ export const initiateBooking = async (req, res, next) => {
 export const createBooking = async (req, res, next) => {
   const idempotencyKey = req.headers['idempotency-key'] || req.body.idempotencyKey;
   try {
-    const { property, room, checkInDate, checkOutDate, totalAmount } = req.body;
+    const { room, checkInDate, checkOutDate } = req.body;
 
     if (!room || !checkInDate || !checkOutDate) {
       return res.status(400).json({ success: false, message: "Room, check-in date, and check-out date are required" });
@@ -200,40 +201,47 @@ export const createBooking = async (req, res, next) => {
         };
       }
 
-      // 2.3.1 Razorpay Verification Check (if order/payment provided)
-      if (req.body.razorpay_payment_id && req.body.razorpay_order_id) {
-        const isSignatureValid = verifyRazorpayPayment({
-          razorpay_order_id: req.body.razorpay_order_id,
-          razorpay_payment_id: req.body.razorpay_payment_id,
-          razorpay_signature: req.body.razorpay_signature
-        });
-        if (!isSignatureValid) {
-          return {
-            status: 400,
-            body: { success: false, message: 'Invalid payment signature. Booking cannot be confirmed.' }
-          };
-        }
+      // 2.3.1 Payment: the booking is confirmed only with a verified payment for a
+      // server-priced order covering exactly this room and these dates.
+      const claim = await claimPaymentOrder({
+        userId: req.user._id,
+        purpose: 'BOOKING',
+        payment: req.body,
+        matches: (order) =>
+          order.room?.toString() === roomDoc._id.toString() &&
+          sameDay(order.checkInDate, checkInDate) &&
+          sameDay(order.checkOutDate, checkOutDate)
+      });
+      if (!claim.ok) {
+        return { status: claim.status, body: claim.body };
       }
+      const paidOrder = claim.order;
+      const totalAmount = paidOrder.amount;
 
       // 2.4 Create Booking atomically
-      const booking = await Booking.create({
-        tenant: req.user._id,
-        property,
-        room,
-        checkInDate: new Date(checkInDate),
-        checkOutDate: new Date(checkOutDate),
-        totalAmount,
-        status: 'CONFIRMED',
-        paymentStatus: 'PAID'
-      });
+      let booking;
+      try {
+        booking = await Booking.create({
+          tenant: req.user._id,
+          property: roomDoc.property?._id || roomDoc.property,
+          room,
+          checkInDate: new Date(checkInDate),
+          checkOutDate: new Date(checkOutDate),
+          totalAmount,
+          status: 'CONFIRMED',
+          paymentStatus: 'PAID'
+        });
+      } catch (createErr) {
+        await releasePaymentOrder(paidOrder);
+        throw createErr;
+      }
 
       // 2.5 Record Initial Ledger Payment Transaction
       try {
-        const initTxnId = req.body.razorpay_payment_id || req.body.transactionId || `TXN-INIT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
         const platformFee = Math.round(totalAmount * 0.10);
         await Payment.create({
           booking: booking._id,
-          transactionId: initTxnId,
+          transactionId: req.body.razorpay_payment_id,
           gateway: 'RAZORPAY',
           amount: totalAmount,
           currency: 'INR',
@@ -331,10 +339,8 @@ export const checkExtensionAvailability = async (req, res, next) => {
       return res.status(404).json({ success: false, message: "Room details not found" });
     }
 
-    // Calculate additional days and pricing
-    const additionalDays = Math.max(1, Math.ceil((targetCheckOut - currentCheckOut) / (1000 * 60 * 60 * 24)));
-    const dailyRate = roomDoc.basePrice || Math.round(booking.totalAmount / 30);
-    const additionalAmount = additionalDays * dailyRate;
+    // Calculate additional days and pricing (same server-side formula used for the payment order)
+    const { additionalDays, dailyRate, additionalAmount } = computeExtensionAmount(roomDoc, booking, targetCheckOut);
 
     // Check availability during the extended window, excluding this booking
     const availableUnits = await getAvailableCountForDates(
@@ -410,9 +416,7 @@ export const extendStay = async (req, res, next) => {
     }
 
     const roomDoc = booking.room;
-    const additionalDays = Math.max(1, Math.ceil((targetCheckOut - currentCheckOut) / (1000 * 60 * 60 * 24)));
-    const dailyRate = roomDoc.basePrice || Math.round(booking.totalAmount / 30);
-    const additionalAmount = additionalDays * dailyRate;
+    const { additionalDays } = computeExtensionAmount(roomDoc, booking, targetCheckOut);
 
     // Strict atomic overlap check and extension reservation inside room mutex
     const result = await roomMutex.acquire(`room:${roomDoc._id}`, async () => {
@@ -435,23 +439,23 @@ export const extendStay = async (req, res, next) => {
         };
       }
 
-      // 4.1 Razorpay Verification Check for Stay Extension
-      if (req.body.razorpay_payment_id && req.body.razorpay_order_id) {
-        const isSignatureValid = verifyRazorpayPayment({
-          razorpay_order_id: req.body.razorpay_order_id,
-          razorpay_payment_id: req.body.razorpay_payment_id,
-          razorpay_signature: req.body.razorpay_signature
-        });
-        if (!isSignatureValid) {
-          return {
-            status: 400,
-            body: { success: false, message: 'Invalid payment signature. Extension cannot be confirmed.' }
-          };
-        }
+      // 4.1 Payment: extension requires a verified payment for a server-priced
+      // EXTENSION order on this booking and this new check-out date.
+      const claim = await claimPaymentOrder({
+        userId: req.user._id,
+        purpose: 'EXTENSION',
+        payment: req.body,
+        matches: (order) =>
+          order.booking?.toString() === booking._id.toString() &&
+          sameDay(order.checkOutDate, targetCheckOut)
+      });
+      if (!claim.ok) {
+        return { status: claim.status, body: claim.body };
       }
+      const additionalAmount = claim.order.amount;
 
       // 5. Generate Extension Ledger Transaction
-      const extTransactionId = req.body.razorpay_payment_id || req.body.transactionId || `TXN-EXT-${booking._id.toString().slice(-6).toUpperCase()}-${Date.now().toString().slice(-6)}`;
+      const extTransactionId = req.body.razorpay_payment_id;
       const platformFee = Math.round(additionalAmount * 0.10);
       try {
         await Payment.create({
@@ -490,12 +494,13 @@ export const extendStay = async (req, res, next) => {
       roomDoc.availableInventory = Math.max(0, availableUnits - 1);
       await roomDoc.save();
 
-      return { status: 200, body: null };
+      return { status: 200, body: null, additionalAmount, extTransactionId };
     });
 
     if (result.status !== 200) {
       return res.status(result.status).json(result.body);
     }
+    const { additionalAmount, extTransactionId } = result;
 
     // 9. Notify Owner
     const propOwnerId = booking.property?.owner?._id || booking.property?.owner;
